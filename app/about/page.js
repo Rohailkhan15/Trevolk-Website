@@ -112,8 +112,8 @@ const teamMembers = [
   {
     name: "Ishmal Khalid",
     skills: ["Node.js", "Express", "REST APIs", "AI Automations"],
-    github: "https://github.com/ishmalkhalid",
-    linkedin: "https://www.linkedin.com/in/ishmal-khalid",
+    github: "https://github.com/ishmal-codes",
+    linkedin: "https://www.linkedin.com/in/ishmal-khalid-505424413/?isSelfProfile=true",
   },
   {
     name: "Muhammad Musa",
