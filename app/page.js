@@ -99,7 +99,7 @@ function HeroSection() {
           {[
             { number: "2+", label: "Projects" },
             { number: "3", label: "Team Members" },
-            { number: "2", label: "Core Services" },
+            { number: "6", label: "Core Services" },
           ].map((stat, i) => (
             <div key={i} className="text-center">
               <div className="text-2xl sm:text-3xl font-bold gradient-text">{stat.number}</div>

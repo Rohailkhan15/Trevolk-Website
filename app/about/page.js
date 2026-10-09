@@ -106,6 +106,29 @@ function InstagramIcon() {
   );
 }
 
+/* ─── Team Members ─── */
+
+const teamMembers = [
+  {
+    name: "Ishmal Khalid",
+    skills: ["Node.js", "Express", "REST APIs", "AI Automations"],
+    github: "https://github.com/ishmalkhalid",
+    linkedin: "https://www.linkedin.com/in/ishmal-khalid",
+  },
+  {
+    name: "Muhammad Musa",
+    skills: ["Node.js", "Express", "REST APIs", "AI Automations"],
+    github: " https://github.com/musa8868973-web",
+    linkedin: "https://www.linkedin.com/in/muhammad-musa-b72007304?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+  },
+  {
+    name: "Rohail Khan Shinwari",
+    skills: ["Python", "Django", "REST APIs", "AI Automations"],
+    github: "https://github.com/Rohailkhan15",
+    linkedin: "https://www.linkedin.com/in/rohail-khan-shinwari-968561316/",
+  },
+];
+
 /* ─── Social Platform List ─── */
 
 const socialLinks = [
@@ -212,35 +235,36 @@ export default function AboutPage() {
           </div>
 
           <div className="grid sm:grid-cols-3 gap-8">
-            <div className="glass-card rounded-2xl p-8">
-              <h3 className="text-lg font-bold text-white mb-3">Ishmal Khalid</h3>
-              <div className="flex flex-wrap gap-2">
-                <span className="tech-tag">Node.js</span>
-                <span className="tech-tag">Express</span>
-                <span className="tech-tag">REST APIs</span>
-                <span className="tech-tag">AI Automations</span>
+            {teamMembers.map((member, i) => (
+              <div key={i} className="glass-card rounded-2xl p-8">
+                <h3 className="text-lg font-bold text-white mb-5">{member.name}</h3>
+                <span className="text-[0.65rem] font-mono uppercase tracking-widest text-zinc-500 mb-2 block">Skills</span>
+                <div className="flex flex-wrap gap-2">
+                  {member.skills.map((skill, j) => (
+                    <span key={j} className="tech-tag">{skill}</span>
+                  ))}
+                </div>
+                <span className="text-[0.65rem] font-mono uppercase tracking-widest text-zinc-500 mt-5 mb-2 block">Connect on</span>
+                <div className="flex flex-wrap gap-2">
+                  <a
+                    href={member.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="social-link social-link--github"
+                  >
+                    GitHub
+                  </a>
+                  <a
+                    href={member.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="social-link social-link--github"
+                  >
+                    LinkedIn
+                  </a>
+                </div>
               </div>
-            </div>
-
-            <div className="glass-card rounded-2xl p-8">
-              <h3 className="text-lg font-bold text-white mb-3">Muhammad Musa</h3>
-              <div className="flex flex-wrap gap-2">
-                <span className="tech-tag">Node.js</span>
-                <span className="tech-tag">Express</span>
-                <span className="tech-tag">REST APIs</span>
-                <span className="tech-tag">AI Automations</span>
-              </div>
-            </div>
-
-            <div className="glass-card rounded-2xl p-8">
-              <h3 className="text-lg font-bold text-white mb-3">Rohail Khan Shinwari</h3>
-              <div className="flex flex-wrap gap-2">
-                <span className="tech-tag">Python</span>
-                <span className="tech-tag">Django</span>
-                <span className="tech-tag">REST APIs</span>
-                <span className="tech-tag">AI Automations</span>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
 

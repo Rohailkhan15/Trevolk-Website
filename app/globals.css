@@ -264,6 +264,47 @@ html {
   border-color: rgba(0, 212, 255, 0.4);
 }
 
+/* Social profile link (team cards) */
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.social-link--github {
+  background: rgba(180, 0, 255, 0.08);
+  border: 1px solid rgba(180, 0, 255, 0.25);
+  color: #c084fc;
+}
+
+.social-link--github:hover {
+  background: rgba(180, 0, 255, 0.18);
+  border-color: rgba(180, 0, 255, 0.5);
+  color: #d8b4fe;
+  box-shadow: 0 0 12px rgba(180, 0, 255, 0.2);
+  transform: translateY(-1px);
+}
+
+.social-link--linkedin {
+  background: rgba(255, 0, 170, 0.08);
+  border: 1px solid rgba(255, 0, 170, 0.25);
+  color: #f472b6;
+}
+
+.social-link--linkedin:hover {
+  background: rgba(255, 0, 170, 0.18);
+  border-color: rgba(255, 0, 170, 0.5);
+  color: #f9a8d4;
+  box-shadow: 0 0 12px rgba(255, 0, 170, 0.2);
+  transform: translateY(-1px);
+}
+
 @keyframes fade-in {
   from {
     opacity: 0;
