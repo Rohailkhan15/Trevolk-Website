@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, MessageCircle, Plus } from "lucide-react";
+import { ArrowRight, MessageCircle } from "lucide-react";
 import { client, featuredProjectsQuery, featuredServicesQuery } from "@/lib/sanity";
 import ProjectCard from "@/components/ProjectCard";
 import ServiceCard from "@/components/ServiceCard";
@@ -42,15 +42,13 @@ function HeroSection() {
       <div className="relative z-10 max-w-[1120px] mx-auto px-6 text-center mt-28">
         {/* Main headline */}
         <h1 className="animate-fade-in-up delay-100 text-[32px] sm:text-5xl tracking-tight mb-6" style={{ opacity: 0 }}>
-          We Build{" "}
-          <span className="highlight">Digital Solutions</span>
-          <br />
-          That Drive Growth
+          We build AI automations that take{" "}
+          <span className="highlight">repetitive work</span> off your plate
         </h1>
 
         {/* Sub-line */}
         <p className="animate-fade-in-up delay-200 max-w-2xl mx-auto text-lg text-slate leading-relaxed mb-10" style={{ opacity: 0 }}>
-          Trevolk is a tech startup specializing in modern web development and AI-powered automations. We transform ideas into powerful, scalable digital products.
+          For businesses, creators, and solopreneurs worldwide. You tell us the task you keep doing by hand. We build the automation, and the website around it if you need one.
         </p>
 
         {/* CTA buttons */}
@@ -59,7 +57,7 @@ function HeroSection() {
             href="/services"
             className="btn-primary inline-flex items-center gap-2 px-8 py-4"
           >
-            View Our Services
+            See what we build
             <ArrowRight size={20} strokeWidth={2} aria-hidden="true" />
           </Link>
           <a
@@ -69,23 +67,23 @@ function HeroSection() {
             className="btn-secondary inline-flex items-center gap-2 px-8 py-4"
           >
             <MessageCircle size={20} strokeWidth={2} aria-hidden="true" />
-            Let&apos;s Talk
+            Talk to us on WhatsApp
           </a>
         </div>
 
-        {/* Stats */}
-        <div className="animate-fade-in-up delay-300 mt-16 grid grid-cols-3 gap-8 max-w-lg mx-auto" style={{ opacity: 0 }}>
+        {/* Proof points, no invented numbers (Brand Book v1.1). Swap in a real result once a client case study exists. */}
+        <ul className="animate-fade-in-up delay-300 mt-16 grid sm:grid-cols-3 gap-6 max-w-3xl mx-auto" style={{ opacity: 0 }}>
           {[
-            { number: "2+", label: "Projects" },
-            { number: "3", label: "Team Members" },
-            { number: "6", label: "Core Services" },
-          ].map((stat, i) => (
-            <div key={i} className="text-center">
-              <div className="font-heading text-2xl sm:text-[32px] font-bold text-navy">{stat.number}</div>
-              <div className="text-sm text-slate mt-1">{stat.label}</div>
-            </div>
+            { title: "Working demos", label: "See it run before you commit." },
+            { title: "A clear process", label: "You always know what happens next." },
+            { title: "Plain answers", label: "Including what a bot can't do." },
+          ].map((point) => (
+            <li key={point.title} className="text-center">
+              <div className="font-heading text-lg font-bold text-navy">{point.title}</div>
+              <div className="text-sm text-slate mt-1">{point.label}</div>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
 
       {/* Scroll indicator */}
@@ -107,10 +105,10 @@ function ServicesSection({ services }) {
         <div className="text-center mb-16">
           <span className="eyebrow">What We Do</span>
           <h2 className="text-[28px] sm:text-[32px] mt-3 mb-4">
-            Our <span className="highlight">Services</span>
+            Automations first, <span className="highlight">websites too</span>
           </h2>
           <p className="max-w-xl mx-auto text-slate text-lg">
-            Expertly crafted to help businesses grow in the digital age.
+            We take the repetitive jobs off your team, so they can focus on the work only they can do.
           </p>
         </div>
 
@@ -123,7 +121,7 @@ function ServicesSection({ services }) {
           </div>
         ) : (
           <div className="card p-12 text-center mb-12">
-            <p className="text-slate text-lg">Services coming soon. Stay tuned!</p>
+            <p className="text-slate text-lg">Our service list is being updated. Message us on WhatsApp and we&apos;ll walk you through it.</p>
           </div>
         )}
 
@@ -133,7 +131,7 @@ function ServicesSection({ services }) {
             href="/services"
             className="btn-primary inline-flex items-center gap-2 px-8 py-4"
           >
-            See All Services
+            See all services
             <ArrowRight size={20} strokeWidth={2} aria-hidden="true" />
           </Link>
         </div>
@@ -152,10 +150,10 @@ function FeaturedProjectsSection({ projects }) {
         <div className="text-center mb-16">
           <span className="eyebrow">Our Work</span>
           <h2 className="text-[28px] sm:text-[32px] mt-3 mb-4">
-            Featured <span className="highlight">Projects</span>
+            Proof over <span className="highlight">promises</span>
           </h2>
           <p className="max-w-xl mx-auto text-slate text-lg">
-            A glimpse at what we&apos;ve been building. Real projects, real impact.
+            Things we&apos;ve built that you can open and try, not just read about.
           </p>
         </div>
 
@@ -168,7 +166,7 @@ function FeaturedProjectsSection({ projects }) {
           </div>
         ) : (
           <div className="card p-12 text-center mb-12">
-            <p className="text-slate text-lg">Projects coming soon. Stay tuned!</p>
+            <p className="text-slate text-lg">New projects are on the way. Ask us for a live demo in the meantime.</p>
           </div>
         )}
 
@@ -178,7 +176,7 @@ function FeaturedProjectsSection({ projects }) {
             href="/projects"
             className="btn-primary inline-flex items-center gap-2 px-8 py-4"
           >
-            See All Projects
+            See all projects
             <ArrowRight size={20} strokeWidth={2} aria-hidden="true" />
           </Link>
         </div>
@@ -187,81 +185,48 @@ function FeaturedProjectsSection({ projects }) {
   );
 }
 
-/* Frequently Asked Questions Section */
+/* ─── How It Works Section ─── */
 
-const faqs = [
+const steps = [
   {
-    question: "What exactly is an AI customer support chatbot?",
-    answer:
-      "A smart assistant on your website or store that answers customer questions instantly - order status, shipping, FAQs - using your real business data, not guesses.",
+    title: "Tell us the task",
+    body: "A short call about the work that eats your week. No forms, no jargon.",
   },
   {
-    question: "Will it give customers wrong or made-up answers?",
-    answer:
-      "No. It only answers using your actual store data and policies. If it doesn't know something, it says so or hands off to a human - it never makes things up.",
+    title: "We build and test it",
+    body: "Around your real workflow. You see a working demo before it goes live.",
   },
   {
-    question: "Can it handle refunds or payments?",
-    answer:
-      "Not yet - v1 focuses on order status, shipping/returns info, and product questions. Sensitive actions like refunds stay with your team for safety.",
-  },
-  {
-    question: "Will this replace me answering messages on Instagram/WhatsApp?",
-    answer:
-      "It won't replace you, it'll filter you. Repetitive questions get answered instantly, so you only step in for the ones that actually need you.",
-  },
-  {
-    question: "Do I need a website to use your AI chatbot automation?",
-    answer:
-      "No. Many small sellers run their whole business through Instagram DMs with no website, and we build for them too. Our chatbot automation can work on your website, Instagram, or WhatsApp - wherever your customers already message you.",
-  },
-  {
-    question: "Do you also build websites?",
-    answer: "Yes. We build fast, modern websites for your business, store or brand.",
-  },
-  {
-    question: "How long does it take and what's the process?",
-    answer:
-      "We start with a quick discovery call to understand your business, then build and customize a solution around your real workflow - no generic templates.",
+    title: "It runs, we stay close",
+    body: "We support you after launch, fix what needs fixing, and explain every change.",
   },
 ];
 
-function FAQSection() {
+function HowItWorksSection() {
   return (
-    <section id="faqs" className="relative py-16 sm:py-24 px-6 bg-white">
-      <div className="relative z-10 max-w-4xl mx-auto">
-        <div className="text-center mb-10">
-          <span className="eyebrow">Questions</span>
-          <h2 className="text-[28px] sm:text-[32px] mt-3 mb-3">
-            Frequently Asked <span className="highlight">Questions</span>
+    <section id="how-it-works" className="relative py-16 sm:py-24 px-6 bg-white">
+      <div className="max-w-[1120px] mx-auto">
+        <div className="text-center mb-16">
+          <span className="eyebrow">How It Works</span>
+          <h2 className="text-[28px] sm:text-[32px] mt-3 mb-4">
+            Three steps, <span className="highlight">no surprises</span>
           </h2>
-          <p className="max-w-2xl mx-auto text-slate text-base sm:text-lg">
-            Clear answers about our AI chatbot automation, websites, and how we work with your real business workflow.
+          <p className="max-w-xl mx-auto text-slate text-lg">
+            Most projects go from first call to live in 1 to 2 weeks.
           </p>
         </div>
 
-        <div className="space-y-3">
-          {faqs.map((faq, i) => (
-            <details key={faq.question} className="faq-item card group">
-              <summary className="flex cursor-pointer list-none items-center gap-4 p-5 sm:p-6 rounded-card">
-                <span className="hidden sm:inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-tint text-xs font-medium text-cobalt">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <span className="flex-1 text-left text-sm sm:text-base font-semibold leading-snug text-navy group-hover:text-cobalt transition-colors">
-                  {faq.question}
-                </span>
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-button text-cobalt transition-colors group-hover:bg-blue-tint">
-                  <Plus className="faq-icon" size={20} strokeWidth={2} aria-hidden="true" />
-                </span>
-              </summary>
-              <div className="faq-answer px-5 pb-5 sm:px-6 sm:pb-6 sm:pl-[4.5rem]">
-                <p className="border-t border-border pt-4 text-sm sm:text-base text-slate leading-relaxed">
-                  {faq.answer}
-                </p>
-              </div>
-            </details>
+        <ol className="grid md:grid-cols-3 gap-8">
+          {steps.map((step, i) => (
+            <li key={step.title} className="card p-8">
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-blue-tint text-xs font-medium text-cobalt mb-5">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <h3 className="text-[22px] mb-2">{step.title}</h3>
+              <p className="text-slate leading-relaxed">{step.body}</p>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );
@@ -274,10 +239,10 @@ function CTASection() {
     <section id="cta" className="relative py-16 sm:py-24 px-6 bg-navy">
       <div className="relative z-10 max-w-3xl mx-auto text-center">
         <h2 className="text-[28px] sm:text-[32px] text-white mb-6">
-          Ready to <span className="highlight-on-navy">Build Something</span> Amazing?
+          Got a task you&apos;re <span className="highlight-on-navy">tired of doing</span>?
         </h2>
         <p className="text-white/80 text-lg mb-10 max-w-xl mx-auto">
-          Whether you need a stunning website, a powerful web app, or an AI automation workflow — we&apos;re here to bring your vision to life.
+          Tell us about it. We&apos;ll tell you honestly whether an automation can take it off your plate, and how we&apos;d build it.
         </p>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
           <a
@@ -287,13 +252,13 @@ function CTASection() {
             className="btn-amber inline-flex items-center gap-2 px-8 py-4"
           >
             <MessageCircle size={20} strokeWidth={2} aria-hidden="true" />
-            Start a Conversation
+            Message us on WhatsApp
           </a>
           <a
             href="mailto:trevolk.official@gmail.com"
             className="btn-secondary inline-flex items-center gap-2 px-8 py-4"
           >
-            Email Us
+            Email us
             <ArrowRight size={20} strokeWidth={2} aria-hidden="true" />
           </a>
         </div>
@@ -313,7 +278,7 @@ export default async function Home() {
       <HeroSection />
       <ServicesSection services={services} />
       <FeaturedProjectsSection projects={projects} />
-      <FAQSection />
+      <HowItWorksSection />
       <CTASection />
     </>
   );

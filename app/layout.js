@@ -15,9 +15,9 @@ const body = Inter({
 });
 
 export const metadata = {
-  title: "Trevolk - Web Development & AI Automations",
+  title: "Trevolk - AI Automations for Modern Businesses",
   description:
-    "Trevolk is a tech startup specializing in modern web development and AI-powered automations. We transform ideas into powerful, scalable digital products.",
+    "Trevolk builds AI automations that take repetitive work off busy business owners, plus the websites around them. For businesses, creators, and solopreneurs worldwide.",
   icons: { icon: "/brand/trevolk-icon.svg" },
 };
 

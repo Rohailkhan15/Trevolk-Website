@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowLeft, Sparkles } from "lucide-react";
 import { client, servicesQuery } from "@/lib/sanity";
 import ServiceCard from "@/components/ServiceCard";
+import ChatbotFAQ from "@/components/ChatbotFAQ";
 
 // Re-fetch from Sanity at most once a minute so published edits go live without a redeploy.
 export const revalidate = 60;
@@ -9,7 +10,7 @@ export const revalidate = 60;
 export const metadata = {
   title: "Services — Trevolk",
   description:
-    "Explore the services offered by Trevolk — from modern web development to AI-powered automation systems.",
+    "AI automations that take repetitive work off your team, plus websites built to match. See what Trevolk builds.",
 };
 
 async function getAllServices() {
@@ -32,7 +33,7 @@ function EmptyState() {
       </div>
       <h2 className="text-[22px] mb-3">No Services Yet</h2>
       <p className="text-slate leading-relaxed mb-8">
-        We&apos;re putting the finishing touches on our service lineup. Check back soon!
+        Our service list is being updated. Message us on WhatsApp and we&apos;ll walk you through what we build.
       </p>
       <Link
         href="/"
@@ -51,6 +52,7 @@ export default async function ServicesPage() {
   const services = await getAllServices();
 
   return (
+    <>
     <section className="relative min-h-screen bg-cream">
       <div className="relative z-10 max-w-[1120px] mx-auto px-6 pt-32 pb-24">
         {/* Back link */}
@@ -71,7 +73,7 @@ export default async function ServicesPage() {
             Our <span className="highlight">Services</span>
           </h1>
           <p className="max-w-xl mx-auto text-slate text-lg">
-            Everything we offer — expertly crafted to help businesses grow in the digital age.
+            Everything we build, plus straight answers to the questions people ask before they start.
           </p>
         </div>
 
@@ -99,5 +101,8 @@ export default async function ServicesPage() {
         )}
       </div>
     </section>
+
+    <ChatbotFAQ />
+    </>
   );
 }
