@@ -33,7 +33,7 @@ const faqs = [
   {
     question: "How long does it take and what's the process?",
     answer:
-      "It starts with a short call about your business. Then we build around your real workflow, not a generic template. We'll give you a timeline once we know the job.",
+      "It starts with a short call about your business. Then we build around your real workflow, not a generic template, and show you a working demo before launch. A typical project takes 1 to 2 weeks from that first call to going live, and we stay on for support after launch.",
   },
 ];
 
