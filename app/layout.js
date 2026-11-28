@@ -2,6 +2,7 @@ import { Plus_Jakarta_Sans, Inter } from "next/font/google";
 import Link from "next/link";
 import Logo from "@/components/Logo";
 import SiteFooter from "@/components/SiteFooter";
+import NavCta from "@/components/NavCta";
 import "./globals.css";
 
 const heading = Plus_Jakarta_Sans({
@@ -32,7 +33,7 @@ const navLinks = [
 function Navbar() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-white/90 backdrop-blur">
-      <nav className="mx-auto flex h-20 max-w-[1120px] items-center justify-between px-6" aria-label="Primary navigation">
+      <nav className="mx-auto flex h-20 max-w-[1120px] items-center justify-between gap-2 px-4 sm:px-6" aria-label="Primary navigation">
         <Link href="/" className="flex shrink-0 items-center gap-3 rounded-button">
           <span className="sm:hidden"><Logo variant="icon" height={32} priority /></span>
           <span className="hidden sm:block"><Logo variant="primary" height={32} priority /></span>
@@ -46,11 +47,12 @@ function Navbar() {
             <Link
               key={link.href}
               href={link.href}
-              className="rounded-button py-2 text-[15px] font-medium text-navy transition-colors hover:bg-blue-tint hover:text-cobalt px-2.5 sm:px-4"
+              className={`rounded-button py-2 text-[14px] sm:text-[15px] font-medium text-navy transition-colors hover:bg-blue-tint hover:text-cobalt px-1.5 sm:px-4 ${link.href === "/" ? "hidden sm:inline-block" : ""} ${link.href === "/about" ? "max-[379px]:hidden" : ""}`}
             >
               {link.label}
             </Link>
           ))}
+          <NavCta />
         </div>
       </nav>
     </header>

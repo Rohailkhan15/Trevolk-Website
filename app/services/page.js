@@ -31,7 +31,7 @@ function EmptyState() {
       <div className="flex justify-center mb-6">
         <span className="icon-tile"><Sparkles size={24} strokeWidth={2} aria-hidden="true" /></span>
       </div>
-      <h2 className="text-[22px] mb-3">No Services Yet</h2>
+      <h2 className="text-[22px] mb-3">Nothing here yet</h2>
       <p className="text-slate leading-relaxed mb-8">
         Our service list is being updated. Message us on WhatsApp and we&apos;ll walk you through what we build.
       </p>

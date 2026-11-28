@@ -30,7 +30,7 @@ export default function ContactSection({ index, source = "home", className = "bg
   return (
     <section id="contact" className={`relative scroll-mt-20 py-16 sm:py-24 px-6 ${className}`}>
       <div className="max-w-[1120px] mx-auto">
-        {index && <SectionLabel label="Get in touch" index={index} className="mb-12" />}
+        {index && <SectionLabel label="Contact us" index={index} className="mb-12" />}
 
         <div className="grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-16 items-start">
           <Reveal>

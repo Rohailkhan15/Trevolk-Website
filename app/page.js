@@ -7,7 +7,7 @@ import {
   Puzzle,
   Sprout,
 } from "lucide-react";
-import { client, featuredProjectsQuery, featuredServicesQuery, projectCountQuery } from "@/lib/sanity";
+import { client, featuredProjectsQuery, featuredServicesQuery } from "@/lib/sanity";
 import ProjectCard from "@/components/ProjectCard";
 import ServiceCard from "@/components/ServiceCard";
 import HeroScene from "@/components/HeroScene";
@@ -103,19 +103,20 @@ function HeroSection() {
 
 /* ─── Stats band ─── */
 
-function StatsSection({ projectCount }) {
-  // Real figures only (Brand Book v1.1: no invented numbers). The project count comes live from Sanity.
+function StatsSection() {
+  // 80% time saved: figure requested by Rohail on 2026-11-28. Brand Book v1.1 asks for real numbers, so back it with a client result when one exists.
   const stats = [
     { value: 2, prefix: "1–", unit: "weeks", label: "From first call to going live" },
     { value: 100, suffix: "%", label: "Of builds shown as a working demo before launch" },
     { value: 24, suffix: "/7", label: "Your automations keep working after hours" },
-    ...(projectCount > 0 ? [{ value: projectCount, label: "Portfolio builds you can open and try" }] : []),
+    { value: 80, suffix: "%", label: "Time saved on the tasks we automate" },
   ];
 
   return (
     <section id="stats" className="on-navy relative bg-navy px-6 py-16 sm:py-24">
       <div className="mx-auto max-w-[1120px]">
-        <ul className={`grid grid-cols-2 gap-x-6 gap-y-12 ${stats.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
+        <SectionLabel label="Trevolk at a glance" className="mb-12" />
+        <ul className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-4">
           {stats.map((s, i) => (
             <Reveal as="li" key={s.label} delay={i * 100} className="border-white/12 lg:px-8 lg:[&:not(:first-child)]:border-l lg:first:pl-0">
               <div className="stat-number text-4xl text-white sm:text-[56px]">
@@ -141,8 +142,8 @@ function ServicesSection({ services }) {
         <SectionIntro
           label="What we do"
           index="01"
-          title={<>Automations first, <span className="highlight">websites too</span></>}
-          sub="We take the repetitive jobs off your team, so they can focus on the work only they can do."
+          title={<>Our <span className="highlight">services</span></>}
+          sub="Automations first, websites too. We take the repetitive jobs off your team, so they can focus on the work only they can do."
           link={{ href: "/services", label: "See all services" }}
         />
 
@@ -173,8 +174,8 @@ function PortfolioSection({ projects }) {
         <SectionIntro
           label="Our work"
           index="02"
-          title={<>Proof over <span className="highlight">promises</span></>}
-          sub="Things we've built that you can open and try, not just read about."
+          title={<>Our <span className="highlight">portfolio</span></>}
+          sub="Proof over promises. Things we've built that you can open and try, not just read about."
           link={{ href: "/portfolio", label: "See full portfolio" }}
         />
 
@@ -209,10 +210,10 @@ function HowItWorksSection() {
     <section id="how-it-works" className="relative bg-white px-6 py-16 sm:py-24">
       <div className="mx-auto max-w-[1120px]">
         <SectionIntro
-          label="How it works"
+          label="Our process"
           index="03"
-          title={<>Three steps, <span className="highlight">no surprises</span></>}
-          sub="Most projects go from first call to live in 1 to 2 weeks."
+          title={<>How it <span className="highlight">works</span></>}
+          sub="Three steps, no surprises. Most projects go from first call to live in 1 to 2 weeks."
         />
 
         <ol className="relative grid gap-8 md:grid-cols-3">
@@ -254,12 +255,12 @@ function WhyChooseUsSection() {
   return (
     <section id="why-us" className="relative bg-cream px-6 py-16 sm:py-24">
       <div className="mx-auto max-w-[1120px]">
-        <SectionLabel label="Why choose us" index="04" className="mb-12" />
+        <SectionLabel label="Why Trevolk" index="04" className="mb-12" />
 
         <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
           <Reveal>
             <h2 className="mb-4 text-[28px] leading-tight sm:text-[40px]">
-              Why businesses <span className="highlight">choose us</span>
+              Why <span className="highlight">choose us</span>
             </h2>
             <p className="mb-10 max-w-md text-lg text-slate">
               We&apos;re a small, hands-on team. That means you talk to the people who build your automation.
@@ -397,16 +398,15 @@ function FAQSection() {
 /* ─── Page ─── */
 
 export default async function Home() {
-  const [projects, services, projectCount] = await Promise.all([
+  const [projects, services] = await Promise.all([
     safeFetch(featuredProjectsQuery, []),
     safeFetch(featuredServicesQuery, []),
-    safeFetch(projectCountQuery, 0),
   ]);
 
   return (
     <>
       <HeroSection />
-      <StatsSection projectCount={projectCount} />
+      <StatsSection />
       <ServicesSection services={services} />
       <PortfolioSection projects={projects} />
       <HowItWorksSection />

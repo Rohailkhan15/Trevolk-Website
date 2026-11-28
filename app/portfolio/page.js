@@ -30,9 +30,9 @@ function EmptyState() {
       <div className="flex justify-center mb-6">
         <span className="icon-tile"><FolderOpen size={24} strokeWidth={2} aria-hidden="true" /></span>
       </div>
-      <h2 className="text-[22px] mb-3">No Projects Yet</h2>
+      <h2 className="text-[22px] mb-3">Nothing here yet</h2>
       <p className="text-slate leading-relaxed mb-8">
-        We&apos;re working on exciting projects behind the scenes. Check back soon!
+        New projects are on the way. Message us on WhatsApp and we&apos;ll show you a live demo in the meantime.
       </p>
       <Link
         href="/"

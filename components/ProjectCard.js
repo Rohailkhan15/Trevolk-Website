@@ -54,8 +54,7 @@ export default function ProjectCard({ project, index, tall = false }) {
           <span className="eyebrow text-xs">
             PROJECT {String(index + 1).padStart(2, "0")}
           </span>
-          <div className="flex-1 h-px bg-border" />
-          <span className="card-arrow" aria-hidden="true">
+          <span className="card-arrow ml-auto" aria-hidden="true">
             <ArrowRight size={18} strokeWidth={2} />
           </span>
         </div>
