@@ -41,7 +41,7 @@ export default function ContactSection({ index, source = "home", className = "bg
           <Reveal>
             {!index && <span className="eyebrow">Get in touch</span>}
             <h2 className="text-[28px] sm:text-[40px] leading-tight mt-3 mb-4">
-              Ready to build something amazing? Let&apos;s <span className="highlight">get in touch</span>
+              Ready to build something amazing? Let&apos;s <span className="highlight">Get In Touch</span>
             </h2>
             <p className="text-slate text-lg max-w-md mb-10">
               {intros[source] ?? intros.home}

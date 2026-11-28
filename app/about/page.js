@@ -135,7 +135,7 @@ export default function AboutPage() {
             About <span className="highlight">Trevolk</span>
           </h1>
           <p className="max-w-2xl mx-auto text-slate text-lg leading-relaxed">
-            Trevolk started with three university classmates and friends. Today we build AI automations and websites for clients worldwide, with one goal in mind: a leading AI agency, from Pakistan to the world.
+            Trevolk started one year ago from a university classroom. Today we build AI automations and websites for clients worldwide, with one goal in mind: a leading AI agency, from Pakistan to the world.
           </p>
         </div>
 
@@ -166,7 +166,7 @@ export default function AboutPage() {
               The team
             </span>
             <h2 className="text-[28px] sm:text-[32px] mt-2">
-              Meet the <span className="highlight">founders</span>
+              Meet the <span className="highlight">Founders</span>
             </h2>
           </div>
 
@@ -211,7 +211,7 @@ export default function AboutPage() {
               Our work
             </span>
             <h2 className="text-[28px] sm:text-[32px] mt-2">
-              What we <span className="highlight">do</span>
+              What We <span className="highlight">Do</span>
             </h2>
           </div>
 
@@ -265,7 +265,7 @@ export default function AboutPage() {
               Social
             </span>
             <h2 className="text-[28px] sm:text-[32px] mt-2">
-              Follow <span className="highlight">our work</span>
+              Follow <span className="highlight">Our Work</span>
             </h2>
           </div>
 

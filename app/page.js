@@ -78,7 +78,7 @@ function HeroSection() {
               <ArrowRight size={20} strokeWidth={2} aria-hidden="true" />
             </a>
             <Link href="/services" className="btn-secondary inline-flex items-center gap-2 px-8 py-4">
-              See our services
+              See Our Services
             </Link>
           </div>
         </div>
@@ -142,7 +142,7 @@ function ServicesSection({ services }) {
         <SectionIntro
           label="What we do"
           index="01"
-          title={<>Our <span className="highlight">services</span></>}
+          title={<>Our <span className="highlight">Services</span></>}
           sub="Most of what we build is automation. When a business needs a home online to go with it, we build the website too."
           link={{ href: "/services", label: "See all services" }}
         />
@@ -174,8 +174,8 @@ function PortfolioSection({ projects }) {
         <SectionIntro
           label="What We Have Built"
           index="02"
-          title={<>Our <span className="highlight">portfolio</span></>}
-          sub="A few things we've shipped, with links to the live version or the code."
+          title={<>Our <span className="highlight">Portfolio</span></>}
+          sub="Things we've shipped, with links to the live version or the code."
           link={{ href: "/portfolio", label: "See full portfolio" }}
         />
 
@@ -239,9 +239,9 @@ function HowItWorksSection() {
 // From Brand Book v1.1: "What makes us different" and the four values.
 const reasons = [
   { title: "You try it before you trust it", body: "Nothing goes live until you've clicked through it yourself." },
-  { title: "Honest about limits", body: "If a bot isn't the right fix for your problem, we'll say so upfront." },
+  { title: "Honest about limits", body: "If an automation isn't the right fix for your problem, we'll say so upfront." },
   { title: "Built for your setup", body: "We work with the tools and channels you already use, so nothing changes for your customers." },
-  { title: "A person on the other end", body: "Message us on WhatsApp and you get a founder, not a ticket number." },
+  { title: "Expert Team", body: "Specialists with deep expertise in their fields." },
 ];
 
 const values = [
@@ -260,10 +260,10 @@ function WhyChooseUsSection() {
         <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
           <Reveal>
             <h2 className="mb-4 text-[28px] leading-tight sm:text-[40px]">
-              Why <span className="highlight">choose us</span>
+              Why <span className="highlight">Businesses Choose Us</span>
             </h2>
             <p className="mb-10 max-w-md text-lg text-slate">
-              Plenty of agencies can build a bot. Here&apos;s what working with us feels like.
+              Plenty of agencies can build automations. Here&apos;s what working with us feels like.
             </p>
 
             <ul className="space-y-6">
@@ -307,7 +307,7 @@ function ExpertsSection() {
         <SectionIntro
           label="Our team"
           index="05"
-          title={<>Meet our <span className="highlight">experts</span></>}
+          title={<>Meet our <span className="highlight">Experts</span></>}
           sub="The people who plan, build, and look after your automations."
           link={{ href: "/about", label: "More about us" }}
         />
@@ -327,7 +327,6 @@ function ExpertsSection() {
                 )}
               </div>
               <h3 className="text-base sm:text-[22px]">{person.name}</h3>
-              <p className="mt-1 text-sm text-slate">{person.role}</p>
               <div className="mt-4 hidden flex-wrap justify-center gap-2 sm:flex">
                 {person.skills.map((skill, j) => (
                   <span key={j} className={`chip ${person.placeholder ? "border border-dashed border-[#c9d3e3] bg-white! text-slate!" : ""}`}>
@@ -381,7 +380,7 @@ function FAQSection() {
         <div className="grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
           <Reveal>
             <h2 className="mb-4 text-[28px] leading-tight sm:text-[40px]">
-              Frequently asked <span className="highlight">questions</span>
+              Frequently Asked <span className="highlight">Questions</span>
             </h2>
             <p className="max-w-sm text-lg text-slate">
               What people usually ask us on the first call. Asking about chatbots?{" "}
