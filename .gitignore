@@ -43,3 +43,6 @@ next-env.d.ts
 
 trevolk_website_plan.md
 startup_document_2.md
+
+# local dev server logs
+next-dev.*.log

@@ -1,3 +1,5 @@
+import { Plus } from "lucide-react";
+
 /* Chatbot FAQ. Lives on the Services page, not Home: the home page stays broad (Brand Book v1.1, section 1). */
 
 const faqs = [
@@ -37,50 +39,36 @@ const faqs = [
   },
 ];
 
-function PlusIcon() {
-  return (
-    <svg className="faq-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <line x1="12" y1="5" x2="12" y2="19" />
-      <line x1="5" y1="12" x2="19" y2="12" />
-    </svg>
-  );
-}
-
 export default function ChatbotFAQ() {
   return (
-    <section id="faqs" className="relative py-20 px-6 section-glow overflow-hidden">
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-20 left-1/2 h-64 w-64 -translate-x-1/2 rounded-full bg-neon-purple/5 blur-[120px]" />
-        <div className="absolute bottom-12 right-8 h-72 w-72 rounded-full bg-neon-blue/5 blur-[140px]" />
-      </div>
-
+    <section id="faqs" className="relative py-16 sm:py-24 px-6 bg-white">
       <div className="relative z-10 max-w-4xl mx-auto">
         <div className="text-center mb-10">
-          <span className="text-sm font-semibold text-neon-blue tracking-widest uppercase">Before You Ask</span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mt-3 mb-3">
-            Questions about our <span className="gradient-text">chatbots</span>
+          <span className="eyebrow">Before You Ask</span>
+          <h2 className="text-[28px] sm:text-[32px] mt-3 mb-3">
+            Questions about our <span className="highlight">chatbots</span>
           </h2>
-          <p className="max-w-2xl mx-auto text-zinc-400 text-base sm:text-lg">
+          <p className="max-w-2xl mx-auto text-slate text-base sm:text-lg">
             Straight answers on what our support chatbots can do, and what they can&apos;t.
           </p>
         </div>
 
         <div className="space-y-3">
           {faqs.map((faq, i) => (
-            <details key={faq.question} className="faq-item glass-card rounded-2xl group">
-              <summary className="flex cursor-pointer list-none items-center gap-4 p-5 sm:p-6 focus:outline-none focus-visible:ring-2 focus-visible:ring-neon-blue/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background">
-                <span className="hidden sm:inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-neon-blue/20 bg-neon-blue/5 text-[0.7rem] font-mono text-neon-blue/70">
+            <details key={faq.question} className="faq-item card group">
+              <summary className="flex cursor-pointer list-none items-center gap-4 p-5 sm:p-6 rounded-card">
+                <span className="hidden sm:inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-tint text-xs font-medium text-cobalt">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <span className="flex-1 text-left text-sm sm:text-base font-semibold leading-snug text-white group-hover:text-neon-blue transition-colors">
+                <span className="flex-1 text-left text-sm sm:text-base font-semibold leading-snug text-navy group-hover:text-cobalt transition-colors">
                   {faq.question}
                 </span>
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-neon-blue/25 text-neon-blue transition-colors group-hover:bg-neon-blue/10">
-                  <PlusIcon />
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-button text-cobalt transition-colors group-hover:bg-blue-tint">
+                  <Plus className="faq-icon" size={20} strokeWidth={2} aria-hidden="true" />
                 </span>
               </summary>
               <div className="faq-answer px-5 pb-5 sm:px-6 sm:pb-6 sm:pl-[4.5rem]">
-                <p className="border-t border-white/10 pt-4 text-sm sm:text-base text-zinc-400 leading-relaxed">
+                <p className="border-t border-border pt-4 text-sm sm:text-base text-slate leading-relaxed">
                   {faq.answer}
                 </p>
               </div>
