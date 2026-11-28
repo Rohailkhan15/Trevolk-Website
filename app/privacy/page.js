@@ -33,7 +33,7 @@ export default function PrivacyPage() {
         <h2>Your choices</h2>
         <p>
           You can ask us to show, correct, or delete what you&apos;ve sent us at any time. Email{" "}
-          <a href={`mailto:${contact.email}`}>{contact.email}</a> and we&apos;ll handle it.
+          <a href={`mailto:${contact.email}`}>{contact.email}</a> {" "}and we&apos;ll handle it.
         </p>
       </div>
       <div>
