@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { client, servicesQuery } from "@/lib/sanity";
 import ServiceCard from "@/components/ServiceCard";
+import ChatbotFAQ from "@/components/ChatbotFAQ";
 
 export const revalidate = false; // fully static
 
 export const metadata = {
   title: "Services — Trevolk",
   description:
-    "Explore the services offered by Trevolk — from modern web development to AI-powered automation systems.",
+    "AI automations that take repetitive work off your team, plus websites built to match. See what Trevolk builds.",
 };
 
 async function getAllServices() {
@@ -53,7 +54,7 @@ function EmptyState() {
       </div>
       <h2 className="text-xl font-bold text-white mb-3">No Services Yet</h2>
       <p className="text-zinc-400 leading-relaxed mb-8">
-        We&apos;re putting the finishing touches on our service lineup. Check back soon!
+        Our service list is being updated. Message us on WhatsApp and we&apos;ll walk you through what we build.
       </p>
       <Link
         href="/"
@@ -96,7 +97,7 @@ export default async function ServicesPage() {
             Our <span className="gradient-text">Services</span>
           </h1>
           <p className="max-w-xl mx-auto text-zinc-400 text-lg">
-            Everything we offer — expertly crafted to help businesses grow in the digital age.
+            Everything we build, plus straight answers to the questions people ask before they start.
           </p>
         </div>
 
@@ -123,6 +124,8 @@ export default async function ServicesPage() {
           <EmptyState />
         )}
       </div>
+
+      <ChatbotFAQ />
     </section>
   );
 }
