@@ -10,7 +10,7 @@ export const revalidate = 60;
 export const metadata = {
   title: "Services — Trevolk",
   description:
-    "AI automations that take repetitive work off your team, plus websites built to match. See what Trevolk builds.",
+    "AI automations, customer support chatbots, and websites from Trevolk, with what each one includes.",
 };
 
 async function getAllServices() {
@@ -73,7 +73,7 @@ export default async function ServicesPage() {
             Our <span className="highlight">Services</span>
           </h1>
           <p className="max-w-xl mx-auto text-slate text-lg">
-            Everything we build, plus straight answers to the questions people ask before they start.
+            Each service in detail. Tap a card to see what it includes.
           </p>
         </div>
 

@@ -135,7 +135,7 @@ export default function AboutPage() {
             About <span className="highlight">Trevolk</span>
           </h1>
           <p className="max-w-2xl mx-auto text-slate text-lg leading-relaxed">
-            We build AI automations that take repetitive work off busy business owners, so they can grow. We&apos;re three co-founders, and you talk directly to the people who build your project.
+            Trevolk started with three university classmates and friends. Today we build AI automations and websites for clients worldwide, with one goal in mind: a leading AI agency, from Pakistan to the world.
           </p>
         </div>
 
@@ -222,7 +222,7 @@ export default function AboutPage() {
               </span>
               <h3 className="text-[22px] mb-3">Client work</h3>
               <p className="text-slate leading-relaxed mb-4">
-                You tell us the task you keep doing by hand. We build the automation, and the website around it if you need one.
+                Automations that take over routine work, and websites that give a business a proper home online.
               </p>
               <ul className="space-y-2 text-sm text-navy">
                 <li className="flex items-center gap-2">

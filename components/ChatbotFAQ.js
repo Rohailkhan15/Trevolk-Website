@@ -29,13 +29,9 @@ const faqs = [
       "No. Plenty of small sellers run everything through Instagram DMs, and we build for them too. The bot can live on your website, Instagram, or WhatsApp, wherever your customers already message you.",
   },
   {
-    question: "Do you also build websites?",
-    answer: "Yes. We build fast, clean websites for businesses, stores, and creators.",
-  },
-  {
-    question: "How long does it take and what's the process?",
+    question: "Which languages can it reply in?",
     answer:
-      "It starts with a short call about your business. Then we build around your real workflow, not a generic template, and show you a working demo before launch. A typical project takes 1 to 2 weeks from that first call to going live, and we stay on for support after launch.",
+      "We decide that with you during the build, based on how your customers write to you. English, Urdu, Roman Urdu, or a mix.",
   },
 ];
 
@@ -44,7 +40,7 @@ export default function ChatbotFAQ() {
     <FAQ
       eyebrow="Before You Ask"
       title={<>Questions about our <span className="highlight">chatbots</span></>}
-      subtitle="Straight answers on what our support chatbots can do, and what they can't."
+      subtitle="What our support chatbots can do, and where a person still needs to step in."
       faqs={faqs}
     />
   );

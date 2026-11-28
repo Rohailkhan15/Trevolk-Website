@@ -90,7 +90,7 @@ export default function ContactForm({ source = "home" }) {
           <Field id={`${source}-company`} name="company" label="Company" optional autoComplete="organization" value={values.company} onChange={update("company")} />
         </div>
         <div className="sm:col-span-2">
-          <Field id={`${source}-message`} name="message" label="Your message" textarea placeholder="Tell us about the task you keep doing by hand." value={values.message} onChange={update("message")} error={errors.message} />
+          <Field id={`${source}-message`} name="message" label="Your message" textarea placeholder="For example: we answer the same 20 questions on WhatsApp every day." value={values.message} onChange={update("message")} error={errors.message} />
         </div>
       </div>
 

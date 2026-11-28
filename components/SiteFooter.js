@@ -34,7 +34,7 @@ export default function SiteFooter() {
               <Logo variant="dark" height={32} />
             </Link>
             <p className="mt-6 max-w-sm text-sm leading-relaxed">
-              We build AI automations for businesses, creators, and solopreneurs, plus the websites around them.
+              We build AI automations for businesses, creators, and solopreneurs.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-2">
               {socialLinks.map((social) => (

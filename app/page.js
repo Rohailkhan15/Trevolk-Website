@@ -69,7 +69,7 @@ function HeroSection() {
           </h1>
 
           <p className="animate-fade-in-up delay-200 mx-auto mb-10 max-w-xl text-lg leading-relaxed text-slate lg:mx-0" style={{ opacity: 0 }}>
-            For businesses, creators, and solopreneurs worldwide. You tell us the task you keep doing by hand. We build the automation, and the website around it if you need one.
+            For businesses, creators, and solopreneurs worldwide. Replies, bookings, reports, data entry: if your team does it the same way every day, we can automate it.
           </p>
 
           <div className="animate-fade-in-up delay-300 flex flex-col items-center justify-center gap-4 sm:flex-row lg:justify-start" style={{ opacity: 0 }}>
@@ -106,10 +106,10 @@ function HeroSection() {
 function StatsSection() {
   // 80% time saved: figure requested by Rohail on 2026-11-28. Brand Book v1.1 asks for real numbers, so back it with a client result when one exists.
   const stats = [
-    { value: 2, prefix: "1–", unit: "weeks", label: "From first call to going live" },
-    { value: 100, suffix: "%", label: "Of builds shown as a working demo before launch" },
-    { value: 24, suffix: "/7", label: "Your automations keep working after hours" },
-    { value: 80, suffix: "%", label: "Time saved on the tasks we automate" },
+    { value: 2, prefix: "1–", unit: "weeks", label: "From first call to launch" },
+    { value: 100, suffix: "%", label: "Of projects you test before launch" },
+    { value: 24, suffix: "/7", label: "Running while your team is offline" },
+    { value: 80, suffix: "%", label: "Less time on the tasks we take over" },
   ];
 
   return (
@@ -143,7 +143,7 @@ function ServicesSection({ services }) {
           label="What we do"
           index="01"
           title={<>Our <span className="highlight">services</span></>}
-          sub="Automations first, websites too. We take the repetitive jobs off your team, so they can focus on the work only they can do."
+          sub="Most of what we build is automation. When a business needs a home online to go with it, we build the website too."
           link={{ href: "/services", label: "See all services" }}
         />
 
@@ -175,7 +175,7 @@ function PortfolioSection({ projects }) {
           label="Our work"
           index="02"
           title={<>Our <span className="highlight">portfolio</span></>}
-          sub="Proof over promises. Things we've built that you can open and try, not just read about."
+          sub="A few things we've shipped, with links to the live version or the code."
           link={{ href: "/portfolio", label: "See full portfolio" }}
         />
 
@@ -200,9 +200,9 @@ function PortfolioSection({ projects }) {
 /* ─── How it works ─── */
 
 const steps = [
-  { title: "Tell us the task", body: "A short call about the work that eats your week. No forms, no jargon." },
-  { title: "We build and test it", body: "Around your real workflow. You see a working demo before it goes live." },
-  { title: "It runs, we stay close", body: "We support you after launch, fix what needs fixing, and explain every change." },
+  { title: "Tell us the task", body: "A short call about the work that eats your week. No forms to fill in." },
+  { title: "We build and test it", body: "We shape it around how your business already runs, then hand you a demo to try." },
+  { title: "It goes live, we stay close", body: "Once it launches, we keep an eye on it. Something off? Message us and we sort it." },
 ];
 
 function HowItWorksSection() {
@@ -213,7 +213,7 @@ function HowItWorksSection() {
           label="Our process"
           index="03"
           title={<>How it <span className="highlight">works</span></>}
-          sub="Three steps, no surprises. Most projects go from first call to live in 1 to 2 weeks."
+          sub="Three steps, no surprises. Usually 1 to 2 weeks from start to finish."
         />
 
         <ol className="relative grid gap-8 md:grid-cols-3">
@@ -238,10 +238,10 @@ function HowItWorksSection() {
 
 // From Brand Book v1.1: "What makes us different" and the four values.
 const reasons = [
-  { title: "Working demos", body: "You see it run on your real workflow before anything goes live." },
-  { title: "A clear process", body: "First call to live in 1 to 2 weeks, and you always know what happens next." },
-  { title: "Plain explanations", body: "No jargon. We tell you what a bot can do, and what it can't." },
-  { title: "Support after launch", body: "We stay close, fix what needs fixing, and explain every change." },
+  { title: "You try it before you trust it", body: "Nothing goes live until you've clicked through it yourself." },
+  { title: "Honest about limits", body: "If a bot isn't the right fix for your problem, we'll say so upfront." },
+  { title: "Built for your setup", body: "We work with the tools and channels you already use, so nothing changes for your customers." },
+  { title: "A person on the other end", body: "Message us on WhatsApp and you get a founder, not a ticket number." },
 ];
 
 const values = [
@@ -263,7 +263,7 @@ function WhyChooseUsSection() {
               Why <span className="highlight">choose us</span>
             </h2>
             <p className="mb-10 max-w-md text-lg text-slate">
-              We&apos;re a small, hands-on team. That means you talk to the people who build your automation.
+              Plenty of agencies can build a bot. Here&apos;s what working with us feels like.
             </p>
 
             <ul className="space-y-6">
@@ -345,31 +345,31 @@ function ExpertsSection() {
 
 /* ─── FAQ ─── */
 
-// Answers use only facts Rohail has confirmed (timeline, demo before launch, support after launch).
+// Answers use only facts Rohail has confirmed (timeline, demo before launch, support after launch). Each one is worded differently from the rest of the page on purpose.
 const faqs = [
   {
     question: "How long does a project take?",
-    answer: "Most projects go from the first call to live in 1 to 2 weeks. If yours needs longer, we tell you upfront.",
+    answer: "Usually 1 to 2 weeks. Bigger builds take longer, and you'll know the timeline before we start.",
   },
   {
     question: "Will I see it working before it goes live?",
-    answer: "Yes. You see a working demo built around your real workflow before anything launches.",
+    answer: "Yes. You get a demo to test with your own examples, and we adjust it based on what you find.",
   },
   {
     question: "Do you support it after launch?",
-    answer: "Yes. We stay on after launch, fix what needs fixing, and explain every change in plain words.",
+    answer: "Yes. If something breaks or your process changes, tell us and we'll update it.",
   },
   {
     question: "Who do you work with?",
-    answer: "Businesses, content creators, and solopreneurs, anywhere in the world. If there's a task you keep doing by hand, we'd like to hear about it.",
+    answer: "Businesses, content creators, and solopreneurs, anywhere in the world. We work with clients remotely, mostly over WhatsApp.",
   },
   {
     question: "Do I need to be technical?",
-    answer: "No. Tell us the task in your own words. We handle the technical side and explain it without jargon.",
+    answer: "Not at all. If you can describe the problem, that's enough. The setup is our job.",
   },
   {
     question: "Do you also build websites?",
-    answer: "Yes. We build fast, clean websites, on their own or around an automation.",
+    answer: "Yes, either on their own or as part of an automation project.",
   },
 ];
 
@@ -384,7 +384,7 @@ function FAQSection() {
               Frequently asked <span className="highlight">questions</span>
             </h2>
             <p className="max-w-sm text-lg text-slate">
-              Straight answers before you get in touch. Asking about chatbots?{" "}
+              What people usually ask us on the first call. Asking about chatbots?{" "}
               <Link href="/services#faqs" className="text-link">See the chatbot FAQ</Link>
             </p>
           </Reveal>

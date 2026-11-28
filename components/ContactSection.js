@@ -26,6 +26,11 @@ const channels = [
 ];
 
 /* "Ready to build something amazing?" contact block: details on the left, form on the right. */
+const intros = {
+  home: "Describe what's slowing you down. We'll reply with an honest take on whether automation fits, and what building it would involve.",
+  about: "Want to work with us, or ask about our internships? Send a message and one of the founders will get back to you.",
+};
+
 export default function ContactSection({ index, source = "home", className = "bg-white" }) {
   return (
     <section id="contact" className={`relative scroll-mt-20 py-16 sm:py-24 px-6 ${className}`}>
@@ -39,7 +44,7 @@ export default function ContactSection({ index, source = "home", className = "bg
               Ready to build something amazing? Let&apos;s <span className="highlight">get in touch</span>
             </h2>
             <p className="text-slate text-lg max-w-md mb-10">
-              Tell us the task you keep doing by hand. We&apos;ll tell you honestly whether an automation can take it off your plate, and how we&apos;d build it.
+              {intros[source] ?? intros.home}
             </p>
 
             <ul className="space-y-6">

@@ -9,7 +9,7 @@ export const revalidate = 60;
 export const metadata = {
   title: "Portfolio — Trevolk",
   description:
-    "Things Trevolk has built that you can open and try: AI automations and the websites around them.",
+    "Projects built by Trevolk: AI automations, AI agents, and websites, with live links and code.",
 };
 
 async function getAllProjects() {
@@ -71,7 +71,7 @@ export default async function PortfolioPage() {
             Our <span className="highlight">Portfolio</span>
           </h1>
           <p className="max-w-xl mx-auto text-slate text-lg">
-            Things we&apos;ve built that you can open and try, from client work to our own tools.
+            Client work and our own tools. Open any project to see the stack and the links.
           </p>
         </div>
 
