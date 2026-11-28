@@ -470,8 +470,9 @@
     transform: none;
   }
 
-  /* Cards that StaggerIn (components/StaggerIn.js) lifts in with motion. */
-  .stagger-in > :not(.is-in) {
+  /* Cards that StaggerIn (components/StaggerIn.js) lifts in with motion.
+     Decorative children (aria-hidden, like the How it works connector) stay put. */
+  .stagger-in > :not(.is-in, [aria-hidden="true"]) {
     opacity: 0;
     transform: translateY(24px);
   }
