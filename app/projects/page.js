@@ -3,7 +3,8 @@ import { ArrowLeft, FolderOpen } from "lucide-react";
 import { client, projectsQuery } from "@/lib/sanity";
 import ProjectCard from "@/components/ProjectCard";
 
-export const revalidate = false; // fully static
+// Re-fetch from Sanity at most once a minute so published edits go live without a redeploy.
+export const revalidate = 60;
 
 export const metadata = {
   title: "Projects — Trevolk",

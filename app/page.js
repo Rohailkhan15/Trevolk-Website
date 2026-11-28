@@ -4,6 +4,9 @@ import { client, featuredProjectsQuery, featuredServicesQuery } from "@/lib/sani
 import ProjectCard from "@/components/ProjectCard";
 import ServiceCard from "@/components/ServiceCard";
 
+// Re-fetch featured Sanity content at most once a minute so published edits go live without a redeploy.
+export const revalidate = 60;
+
 async function getFeaturedProjects() {
   try {
     const projects = await client.fetch(featuredProjectsQuery);

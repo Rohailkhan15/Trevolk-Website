@@ -3,7 +3,8 @@ import { ArrowLeft, Sparkles } from "lucide-react";
 import { client, servicesQuery } from "@/lib/sanity";
 import ServiceCard from "@/components/ServiceCard";
 
-export const revalidate = false; // fully static
+// Re-fetch from Sanity at most once a minute so published edits go live without a redeploy.
+export const revalidate = 60;
 
 export const metadata = {
   title: "Services — Trevolk",
