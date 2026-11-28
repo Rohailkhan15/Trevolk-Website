@@ -57,7 +57,7 @@ function HeroSection() {
             href="/services"
             className="btn-primary inline-flex items-center gap-2 px-8 py-4"
           >
-            See what we build
+            See our services
             <ArrowRight size={20} strokeWidth={2} aria-hidden="true" />
           </Link>
           <a
@@ -148,7 +148,7 @@ function FeaturedProjectsSection({ projects }) {
       <div className="max-w-[1120px] mx-auto">
         {/* Section header */}
         <div className="text-center mb-16">
-          <span className="eyebrow">Our Work</span>
+          <span className="eyebrow">What We Have Built</span>
           <h2 className="text-[28px] sm:text-[32px] mt-3 mb-4">
             Proof over <span className="highlight">promises</span>
           </h2>
