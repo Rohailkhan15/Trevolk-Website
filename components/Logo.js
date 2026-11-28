@@ -25,7 +25,7 @@ export default function Logo({ variant = "primary", height = 32, priority = fals
     <Image
       src={src}
       alt="Trevolk"
-      width={Math.round(height * 4.375)}
+      width={Math.round(height * 4.16)}
       height={height}
       priority={priority}
       unoptimized
