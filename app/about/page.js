@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowLeft, Heart, Code, Workflow, MessageCircle, Mail } from "lucide-react";
 
 export const metadata = {
   title: "About Us — Trevolk",
@@ -7,62 +8,6 @@ export const metadata = {
 };
 
 /* ─── SVG Icons ─── */
-
-function ArrowLeftIcon() {
-  return (
-    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <line x1="19" y1="12" x2="5" y2="12" />
-      <polyline points="12 19 5 12 12 5" />
-    </svg>
-  );
-}
-
-function HeartIcon() {
-  return (
-    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-neon-magenta">
-      <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
-    </svg>
-  );
-}
-
-function CodeIcon() {
-  return (
-    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-neon-blue">
-      <polyline points="16 18 22 12 16 6" />
-      <polyline points="8 6 2 12 8 18" />
-    </svg>
-  );
-}
-
-function BotIcon() {
-  return (
-    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-neon-purple">
-      <path d="M12 8V4H8" />
-      <rect width="16" height="12" x="4" y="8" rx="2" />
-      <path d="M2 14h2" />
-      <path d="M20 14h2" />
-      <path d="M15 13v2" />
-      <path d="M9 13v2" />
-    </svg>
-  );
-}
-
-function WhatsAppIcon() {
-  return (
-    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
-    </svg>
-  );
-}
-
-function MailIcon() {
-  return (
-    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <rect width="20" height="16" x="2" y="4" rx="2" />
-      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-    </svg>
-  );
-}
 
 /* Social Media Icons */
 
@@ -137,35 +82,30 @@ const socialLinks = [
     icon: <YouTubeIcon />,
     description: "Tech news, opinions & general tech updates",
     url: "https://youtube.com/@trevolk-official?si=U8mOrgHAmhg15GJ_",
-    color: "hover:text-red-500 hover:border-red-500/40",
   },
   {
     name: "LinkedIn",
     icon: <LinkedInIcon />,
     description: "Professional updates & startup milestones",
     url: "https://www.linkedin.com/in/trevolk-team-85759b423/?skipRedirect=true",
-    color: "hover:text-blue-400 hover:border-blue-400/40",
   },
   {
     name: "X (Twitter)",
     icon: <XIcon />,
     description: "Real-time tech commentary & thoughts",
     url: "https://x.com/trevolkOfficial",
-    color: "hover:text-zinc-200 hover:border-zinc-400/40",
   },
   {
     name: "Facebook",
     icon: <FacebookIcon />,
     description: "Community updates & project highlights",
     url: "https://www.facebook.com/profile.php?id=61592346680742&sfnsn=wa",
-    color: "hover:text-blue-500 hover:border-blue-500/40",
   },
   {
     name: "Instagram",
     icon: <InstagramIcon />,
     description: "Behind the scenes & visual stories",
     url: "https://www.instagram.com/trevolk_official?igsh=MWNwbXRmbjB2eXhyZA==",
-    color: "hover:text-pink-400 hover:border-pink-400/40",
   },
 ];
 
@@ -173,50 +113,44 @@ const socialLinks = [
 
 export default function AboutPage() {
   return (
-    <section className="relative min-h-screen grid-bg overflow-hidden">
-      {/* Background Orbs */}
-      <div className="absolute top-28 left-1/4 w-96 h-96 bg-neon-blue/5 rounded-full blur-[160px]" />
-      <div className="absolute bottom-20 right-10 w-80 h-80 bg-neon-purple/5 rounded-full blur-[140px]" />
-      <div className="absolute top-1/2 right-1/4 w-72 h-72 bg-neon-magenta/5 rounded-full blur-[150px]" />
-
-      <div className="relative z-10 max-w-5xl mx-auto px-6 pt-28 pb-24">
+    <section className="relative min-h-screen bg-white">
+      <div className="relative z-10 max-w-[1120px] mx-auto px-6 pt-32 pb-24">
         {/* Back Link */}
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-sm text-zinc-500 hover:text-neon-blue transition-colors mb-9 group"
+          className="text-link text-sm mb-8 group"
         >
-          <ArrowLeftIcon />
-          <span className="group-hover:underline">Back to Home</span>
+          <ArrowLeft size={20} strokeWidth={2} aria-hidden="true" />
+          <span>Back to Home</span>
         </Link>
 
         {/* Page Header */}
         <div className="text-center mb-20">
-          <span className="text-sm font-semibold text-neon-blue tracking-widest uppercase">
+          <span className="eyebrow">
             Who We Are
           </span>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mt-3 mb-6">
-            About <span className="gradient-text">Trevolk</span>
+          <h1 className="text-[32px] sm:text-5xl mt-3 mb-6">
+            About <span className="highlight">Trevolk</span>
           </h1>
-          <p className="max-w-2xl mx-auto text-zinc-400 text-lg sm:text-xl leading-relaxed">
+          <p className="max-w-2xl mx-auto text-slate text-lg leading-relaxed">
             A technology startup driven by passion, engineering excellence, and a purpose to empower talent and build impactful digital products.
           </p>
         </div>
 
         {/* Mission Statement */}
-        <div className="glass-card rounded-2xl p-8 sm:p-12 mb-16 relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-40 h-40 bg-neon-magenta/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="rounded-card border border-[#F3E4C2] bg-cream p-8 sm:p-12 mb-16">
           <div className="flex flex-col sm:flex-row gap-6 items-start">
-            <div className="w-14 h-14 rounded-2xl bg-neon-magenta/10 flex items-center justify-center shrink-0">
-              <HeartIcon />
-            </div>
+            <span className="icon-tile bg-amber! text-navy!">
+              <Heart size={24} strokeWidth={2} aria-hidden="true" />
+            </span>
             <div>
-              <span className="text-xs font-mono text-neon-magenta uppercase tracking-wider">
+              <span className="badge">
                 Our Purpose
               </span>
-              <h2 className="text-2xl sm:text-3xl font-bold text-white mt-1 mb-4">
+              <h2 className="text-[28px] sm:text-[32px] mt-3 mb-4">
                 Our Mission
               </h2>
-              <p className="text-zinc-300 text-base sm:text-lg leading-relaxed">
+              <p className="text-slate text-base sm:text-lg leading-relaxed">
                 Empowering talented people by giving them access to modern tech education, project support, internships, and opportunities to grow. We believe technology should be a equalizer, not a privilege. Through our work in web development and AI, we build solutions that push boundaries and create real impact.
               </p>
             </div>
@@ -226,31 +160,31 @@ export default function AboutPage() {
         {/* The Team */}
         <div className="mb-20">
           <div className="text-center mb-12">
-            <span className="text-sm font-semibold text-neon-blue tracking-widest uppercase">
+            <span className="eyebrow">
               The Team
             </span>
-            <h2 className="text-3xl sm:text-4xl font-bold mt-2">
-              The <span className="gradient-text">Team</span>
+            <h2 className="text-[28px] sm:text-[32px] mt-2">
+              The <span className="highlight">Team</span>
             </h2>
           </div>
 
           <div className="grid sm:grid-cols-3 gap-8">
             {teamMembers.map((member, i) => (
-              <div key={i} className="glass-card rounded-2xl p-8">
-                <h3 className="text-lg font-bold text-white mb-5">{member.name}</h3>
-                <span className="text-[0.65rem] font-mono uppercase tracking-widest text-zinc-500 mb-2 block">Skills</span>
+              <div key={i} className="card p-8">
+                <h3 className="text-[22px] mb-5">{member.name}</h3>
+                <span className="text-xs font-medium uppercase tracking-widest text-slate mb-2 block">Skills</span>
                 <div className="flex flex-wrap gap-2">
                   {member.skills.map((skill, j) => (
-                    <span key={j} className="tech-tag">{skill}</span>
+                    <span key={j} className="chip">{skill}</span>
                   ))}
                 </div>
-                <span className="text-[0.65rem] font-mono uppercase tracking-widest text-zinc-500 mt-5 mb-2 block">Connect on</span>
+                <span className="text-xs font-medium uppercase tracking-widest text-slate mt-5 mb-2 block">Connect on</span>
                 <div className="flex flex-wrap gap-2">
                   <a
                     href={member.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="social-link social-link--github"
+                    className="text-link text-sm"
                   >
                     GitHub
                   </a>
@@ -258,7 +192,7 @@ export default function AboutPage() {
                     href={member.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="social-link social-link--github"
+                    className="text-link text-sm"
                   >
                     LinkedIn
                   </a>
@@ -271,50 +205,50 @@ export default function AboutPage() {
         {/* What We Do */}
         <div className="mb-20">
           <div className="text-center mb-12">
-            <span className="text-sm font-semibold text-neon-blue tracking-widest uppercase">
+            <span className="eyebrow">
               Our Capabilities
             </span>
-            <h2 className="text-3xl sm:text-4xl font-bold mt-2">
-              What We <span className="gradient-text">Do</span>
+            <h2 className="text-[28px] sm:text-[32px] mt-2">
+              What We <span className="highlight">Do</span>
             </h2>
           </div>
 
           <div className="grid sm:grid-cols-2 gap-8">
-            <div className="glass-card rounded-2xl p-8">
-              <div className="w-12 h-12 rounded-xl bg-neon-blue/10 flex items-center justify-center mb-6">
-                <CodeIcon />
-              </div>
-              <h3 className="text-xl font-bold text-white mb-3">1. Services</h3>
-              <p className="text-zinc-400 leading-relaxed mb-4">
+            <div className="card p-8">
+              <span className="icon-tile mb-6">
+                <Code size={24} strokeWidth={2} aria-hidden="true" />
+              </span>
+              <h3 className="text-[22px] mb-3">1. Services</h3>
+              <p className="text-slate leading-relaxed mb-4">
                 We build high-performance modern websites and intelligent AI automations for clients looking to establish a strong digital presence.
               </p>
-              <ul className="space-y-2 text-sm text-zinc-300">
+              <ul className="space-y-2 text-sm text-navy">
                 <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-neon-blue" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-cobalt" />
                   Web Development (Next.js, Django, Node.js)
                 </li>
                 <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-neon-blue" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-cobalt" />
                   AI Automations & Agents
                 </li>
               </ul>
             </div>
 
-            <div className="glass-card rounded-2xl p-8">
-              <div className="w-12 h-12 rounded-xl bg-neon-purple/10 flex items-center justify-center mb-6">
-                <BotIcon />
-              </div>
-              <h3 className="text-xl font-bold text-white mb-3">2. Own Products</h3>
-              <p className="text-zinc-400 leading-relaxed mb-4">
+            <div className="card p-8">
+              <span className="icon-tile mb-6">
+                <Workflow size={24} strokeWidth={2} aria-hidden="true" />
+              </span>
+              <h3 className="text-[22px] mb-3">2. Own Products</h3>
+              <p className="text-slate leading-relaxed mb-4">
                 We design and launch original online products that solve specific real-world problems.
               </p>
-              <ul className="space-y-2 text-sm text-zinc-300">
+              <ul className="space-y-2 text-sm text-navy">
                 <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-neon-purple" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-cobalt" />
                   Solving Real-World Problems
                 </li>
                 <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-neon-purple" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-cobalt" />
                   Funding Our Social Impact Mission
                 </li>
               </ul>
@@ -323,15 +257,15 @@ export default function AboutPage() {
         </div>
 
         {/* Contact Section */}
-        <div className="glass-card rounded-2xl p-8 sm:p-12 mb-20">
+        <div className="rounded-card border border-[#F3E4C2] bg-cream p-8 sm:p-12 mb-20">
           <div className="text-center max-w-xl mx-auto mb-10">
-            <span className="text-sm font-semibold text-neon-blue tracking-widest uppercase">
+            <span className="eyebrow">
               Get In Touch
             </span>
-            <h2 className="text-3xl font-bold text-white mt-2 mb-3">
-              Contact <span className="gradient-text">Details</span>
+            <h2 className="text-[28px] sm:text-[32px] mt-2 mb-3">
+              Contact <span className="highlight">Details</span>
             </h2>
-            <p className="text-zinc-400 text-sm sm:text-base">
+            <p className="text-slate text-sm sm:text-base">
               Have a project in mind or want to collaborate? Reach out to us directly through WhatsApp or email.
             </p>
           </div>
@@ -342,13 +276,13 @@ export default function AboutPage() {
               href="https://wa.me/923158674564"
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-gradient rounded-xl p-6 flex items-center gap-4 text-white group"
+              className="btn-primary p-6 flex items-center gap-4 group"
             >
-              <div className="w-12 h-12 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
-                <WhatsAppIcon />
+              <div className="w-12 h-12 rounded-button bg-white/15 flex items-center justify-center shrink-0">
+                <MessageCircle size={24} strokeWidth={2} aria-hidden="true" />
               </div>
               <div>
-                <div className="text-xs uppercase tracking-wider text-white/80">WhatsApp</div>
+                <div className="text-xs uppercase tracking-wider text-white/85">WhatsApp</div>
                 <div className="font-semibold text-base sm:text-lg">0315 8674564</div>
               </div>
             </a>
@@ -356,13 +290,13 @@ export default function AboutPage() {
             {/* Email */}
             <a
               href="mailto:trevolk.official@gmail.com"
-              className="btn-outline rounded-xl p-6 flex items-center gap-4 text-neon-blue hover:text-white group"
+              className="btn-secondary p-6 flex items-center gap-4 group"
             >
-              <div className="w-12 h-12 rounded-lg bg-neon-blue/10 flex items-center justify-center shrink-0">
-                <MailIcon />
+              <div className="icon-tile w-12! h-12!">
+                <Mail size={24} strokeWidth={2} aria-hidden="true" />
               </div>
               <div className="overflow-hidden">
-                <div className="text-xs uppercase tracking-wider text-zinc-400">Email</div>
+                <div className="text-xs uppercase tracking-wider text-slate">Email</div>
                 <div className="font-semibold text-sm sm:text-base truncate">trevolk.official@gmail.com</div>
               </div>
             </a>
@@ -372,11 +306,11 @@ export default function AboutPage() {
         {/* Social Media Links */}
         <div className="mb-20">
           <div className="text-center mb-10">
-            <span className="text-sm font-semibold text-neon-blue tracking-widest uppercase">
+            <span className="eyebrow">
               Connect With Us
             </span>
-            <h2 className="text-3xl font-bold text-white mt-2">
-              Social <span className="gradient-text">Platforms</span>
+            <h2 className="text-[28px] sm:text-[32px] mt-2">
+              Social <span className="highlight">Platforms</span>
             </h2>
           </div>
 
@@ -385,14 +319,16 @@ export default function AboutPage() {
               <a
                 key={i}
                 href={social.url}
-                className={`glass-card rounded-xl p-6 flex items-start gap-4 transition-all ${social.color}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="card card-interactive p-6 flex items-start gap-4"
               >
-                <div className="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center shrink-0">
+                <div className="icon-tile">
                   {social.icon}
                 </div>
                 <div>
-                  <h3 className="font-bold text-white text-base">{social.name}</h3>
-                  <p className="text-zinc-400 text-xs mt-1 leading-relaxed">{social.description}</p>
+                  <h3 className="text-base">{social.name}</h3>
+                  <p className="text-slate text-sm mt-1 leading-relaxed">{social.description}</p>
                 </div>
               </a>
             ))}
@@ -403,8 +339,8 @@ export default function AboutPage() {
         {/*
         <div className="mb-20">
           <div className="text-center mb-12">
-            <span className="text-sm font-semibold text-neon-blue tracking-widest uppercase">Founders</span>
-            <h2 className="text-3xl sm:text-4xl font-bold mt-2">Meet the <span className="gradient-text">Team</span></h2>
+            <span className="eyebrow">Founders</span>
+            <h2 className="text-[28px] sm:text-[32px] mt-2">Meet the <span className="highlight">Team</span></h2>
           </div>
 
           <div className="grid sm:grid-cols-3 gap-8">

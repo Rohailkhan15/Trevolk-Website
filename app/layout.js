@@ -1,15 +1,16 @@
-import { Geist, Geist_Mono } from "next/font/google";
-import Image from "next/image";
+import { Plus_Jakarta_Sans, Inter } from "next/font/google";
 import Link from "next/link";
+import Logo from "@/components/Logo";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const heading = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
   subsets: ["latin"],
+  weight: "700",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const body = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
 });
 
@@ -17,6 +18,7 @@ export const metadata = {
   title: "Trevolk - Web Development & AI Automations",
   description:
     "Trevolk is a tech startup specializing in modern web development and AI-powered automations. We transform ideas into powerful, scalable digital products.",
+  icons: { icon: "/brand/trevolk-icon.svg" },
 };
 
 const navLinks = [
@@ -76,35 +78,22 @@ const socialLinks = [
 
 function Navbar() {
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-neon-blue/10 bg-background/75 backdrop-blur-xl">
-      <nav className="mx-auto flex h-20 max-w-6xl items-center justify-between px-6" aria-label="Primary navigation">
-        <Link href="/" className="flex min-w-0 items-center gap-3">
-          <span className="relative flex h-11 w-11 shrink-0 overflow-hidden rounded-lg border border-neon-blue/20 bg-white/5">
-            <Image
-              src="/Trevolk_icon.png"
-              alt="Trevolk logo"
-              width={44}
-              height={44}
-              className="h-full w-full object-cover"
-              priority
-            />
-          </span>
-          <span className="min-w-0">
-            <span className="block truncate text-sm font-bold uppercase tracking-[0.24em] text-white">
-              Trevolk
-            </span>
-            <span className="hidden text-xs text-zinc-500 sm:block">
-              Web Development & AI Automations
-            </span>
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-white/90 backdrop-blur">
+      <nav className="mx-auto flex h-20 max-w-[1120px] items-center justify-between px-6" aria-label="Primary navigation">
+        <Link href="/" className="flex shrink-0 items-center gap-3 rounded-button">
+          <span className="sm:hidden"><Logo variant="icon" height={32} priority /></span>
+          <span className="hidden sm:block"><Logo variant="primary" height={32} priority /></span>
+          <span className="hidden border-l border-border pl-3 text-xs text-slate lg:block">
+            Web Development & AI Automations
           </span>
         </Link>
 
-        <div className="flex items-center gap-1 sm:gap-2">
+        <div className="flex items-center gap-0 sm:gap-2">
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="rounded-full px-3 py-2 text-sm font-medium text-zinc-400 transition-colors hover:bg-neon-blue/10 hover:text-neon-blue sm:px-4"
+              className="rounded-button py-2 text-[15px] font-medium text-navy transition-colors hover:bg-blue-tint hover:text-cobalt px-2.5 sm:px-4"
             >
               {link.label}
             </Link>
@@ -117,24 +106,13 @@ function Navbar() {
 
 function Footer() {
   return (
-    <footer className="border-t border-neon-blue/10 bg-background">
-      <div className="mx-auto flex max-w-6xl flex-col gap-8 px-6 py-10 sm:flex-row sm:items-center sm:justify-between">
+    <footer className="bg-navy">
+      <div className="mx-auto flex max-w-[1120px] flex-col gap-8 px-6 py-12 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <Link href="/" className="inline-flex items-center gap-3">
-            <span className="relative flex h-9 w-9 overflow-hidden rounded-lg border border-neon-blue/20 bg-white/5">
-              <Image
-                src="/Trevolk_icon.png"
-                alt="Trevolk logo"
-                width={36}
-                height={36}
-                className="h-full w-full object-cover"
-              />
-            </span>
-            <span className="text-sm font-bold uppercase tracking-[0.2em] text-white">
-              Trevolk
-            </span>
+          <Link href="/" className="inline-flex items-center rounded-button">
+            <Logo variant="dark" height={32} />
           </Link>
-          <p className="mt-3 max-w-md text-sm leading-relaxed text-zinc-500">
+          <p className="mt-4 max-w-md text-sm leading-relaxed text-white/70">
             Building modern web products and AI automations with a mission to help talented people grow.
           </p>
         </div>
@@ -149,13 +127,13 @@ function Footer() {
                 rel="noopener noreferrer"
                 aria-label={social.name}
                 title={social.name}
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-neon-blue/15 text-zinc-400 transition-colors hover:border-neon-blue/50 hover:bg-neon-blue/10 hover:text-neon-blue"
+                className="flex h-10 w-10 items-center justify-center rounded-button border border-white/15 text-white transition-colors hover:border-white/40 hover:bg-white/10"
               >
                 {social.icon}
               </a>
             ))}
           </div>
-          <p className="text-sm text-zinc-600">
+          <p className="text-sm text-white/60">
             (c) 2026 Trevolk. All rights reserved.
           </p>
         </div>
@@ -168,9 +146,9 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${heading.variable} ${body.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full flex flex-col bg-white">
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
