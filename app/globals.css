@@ -865,3 +865,164 @@
     transform: none !important;
   }
 }
+
+/* ─── Navy feature cards: How it works and Meet our experts ───
+ * Ink Navy card, white text, one Amber icon tile or ring as the spark.
+ * A soft Cobalt glow and a faint node-and-line corner give depth without
+ * adding more colour. Hover lifts the card and draws an Amber line across
+ * the top, the navy twin of .card-lift.
+ */
+.card-navy {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--color-navy);
+  color: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-card);
+  box-shadow: 0 12px 32px rgba(11, 27, 58, 0.18);
+  transition:
+    transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.4s ease,
+    border-color 0.4s ease;
+}
+
+.card-navy h3 {
+  color: #ffffff;
+}
+
+/* Cobalt glow in the top right corner, brighter on hover */
+.card-navy::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -40%;
+  right: -30%;
+  width: 80%;
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.45) 0%, rgba(37, 99, 235, 0) 70%);
+  opacity: 0.55;
+  transition: opacity 0.4s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Amber line that draws across the top on hover */
+.card-navy::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 24px;
+  right: 24px;
+  height: 3px;
+  border-radius: 0 0 9999px 9999px;
+  background: var(--color-amber);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.card-navy:hover,
+.card-navy:focus-within {
+  transform: translateY(-8px);
+  border-color: rgba(37, 99, 235, 0.5);
+  box-shadow: 0 20px 40px rgba(11, 27, 58, 0.28);
+}
+
+.card-navy:hover::before,
+.card-navy:focus-within::before {
+  opacity: 1;
+  transform: scale(1.15);
+}
+
+.card-navy:hover::after,
+.card-navy:focus-within::after {
+  transform: scaleX(1);
+}
+
+/* Amber icon tile with a navy icon, for use on navy cards */
+.icon-tile-amber {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: var(--radius-button);
+  background: var(--color-amber);
+  color: var(--color-navy);
+  box-shadow: 0 6px 16px rgba(245, 158, 11, 0.25);
+}
+
+/* Large outlined step number in the corner of a process card */
+.step-numeral {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  font-family: var(--font-jakarta), sans-serif;
+  font-weight: 700;
+  font-size: 56px;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.18);
+  pointer-events: none;
+}
+
+/* Faint node-and-line motif in the bottom right corner */
+.card-node {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  width: 44px;
+  height: 2px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.14);
+  transform: rotate(-35deg);
+  transform-origin: right center;
+  pointer-events: none;
+}
+
+.card-node::before,
+.card-node::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  transform: translateY(-50%);
+}
+
+.card-node::before {
+  left: -3px;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.card-node::after {
+  right: -3px;
+  background: var(--color-amber);
+}
+
+/* Skill chips on navy */
+.chip-navy {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-navy,
+  .card-navy::before,
+  .card-navy::after {
+    transition: none;
+  }
+  .card-navy:hover,
+  .card-navy:focus-within {
+    transform: none;
+  }
+}

@@ -6,6 +6,9 @@ import {
   Gem,
   Puzzle,
   Sprout,
+  MessageCircle,
+  FlaskConical,
+  Rocket,
 } from "lucide-react";
 import { client, featuredProjectsQuery, featuredServicesQuery } from "@/lib/sanity";
 import ProjectCard from "@/components/ProjectCard";
@@ -200,9 +203,9 @@ function PortfolioSection({ projects }) {
 /* ─── How it works ─── */
 
 const steps = [
-  { title: "Tell us the task", body: "A short call about the work that eats your week. No forms to fill in." },
-  { title: "We build and test it", body: "We shape it around how your business already runs, then hand you a demo to try." },
-  { title: "It goes live, we stay close", body: "Once it launches, we keep an eye on it. Something off? Message us and we sort it." },
+  { icon: MessageCircle, title: "Tell us the task", body: "A short call about the work that eats your week. No forms to fill in." },
+  { icon: FlaskConical, title: "We build and test it", body: "We shape it around how your business already runs, then hand you a demo to try." },
+  { icon: Rocket, title: "It goes live, we stay close", body: "Once it launches, we keep an eye on it. Something off? Message us and we sort it." },
 ];
 
 function HowItWorksSection() {
@@ -216,16 +219,19 @@ function HowItWorksSection() {
           sub="Three steps, no surprises. Usually 1 to 2 weeks from start to finish."
         />
 
-        <ol className="relative grid gap-8 md:grid-cols-3">
-          {/* Node-and-line connector between steps */}
-          <span className="absolute left-[16.66%] right-[16.66%] top-[52px] hidden h-0.5 bg-[#c7d6f7] md:block" aria-hidden="true" />
-          {steps.map((step, i) => (
-            <Reveal as="li" key={step.title} delay={i * 120} className="card relative p-8">
-              <span className="relative z-10 mb-6 inline-flex h-10 w-10 items-center justify-center rounded-full border-2 border-cobalt bg-white text-sm font-medium text-cobalt">
-                {String(i + 1).padStart(2, "0")}
+        <ol className="relative grid gap-6 md:grid-cols-3 md:gap-8">
+          {/* Node-and-line connector between the steps, behind the cards */}
+          <span className="absolute left-[16.66%] right-[16.66%] top-[56px] hidden border-t-2 border-dashed border-[#c7d6f7] md:block" aria-hidden="true" />
+          {steps.map(({ icon: Icon, title, body }, i) => (
+            <Reveal as="li" key={title} delay={i * 120} className="card-navy p-8 pb-12">
+              <span className="step-numeral" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+              <span className="icon-tile-amber mb-8">
+                <Icon size={24} strokeWidth={2} aria-hidden="true" />
               </span>
-              <h3 className="mb-2 text-[22px]">{step.title}</h3>
-              <p className="leading-relaxed text-slate">{step.body}</p>
+              <p className="mb-2 text-xs font-medium uppercase tracking-[0.12em] text-white/50">Step {i + 1}</p>
+              <h3 className="mb-3 text-[22px]">{title}</h3>
+              <p className="leading-relaxed">{body}</p>
+              <span className="card-node" aria-hidden="true" />
             </Reveal>
           ))}
         </ol>
@@ -300,6 +306,12 @@ function WhyChooseUsSection() {
 
 /* ─── Meet our experts ─── */
 
+// First and last initial, shown until a photo is added.
+const initials = (name) => {
+  const words = name.trim().split(/\s+/);
+  return (words[0][0] + (words.length > 1 ? words[words.length - 1][0] : "")).toUpperCase();
+};
+
 function ExpertsSection() {
   return (
     <section id="experts" className="relative bg-white px-6 py-16 sm:py-24">
@@ -314,26 +326,28 @@ function ExpertsSection() {
 
         <ul className="grid grid-cols-2 gap-4 sm:gap-8 lg:grid-cols-3">
           {experts.slice(0, 6).map((person, i) => (
-            <Reveal as="li" key={i} delay={(i % 3) * 100} className="card card-lift p-6 text-center sm:p-8">
-              {person.placeholder && (
-                <span className="absolute right-4 top-4 hidden rounded-full border border-dashed border-[#c9d3e3] px-2 py-0.5 text-[11px] text-slate sm:inline-block">
-                  Placeholder
-                </span>
-              )}
-              <div className="mx-auto mb-6 h-20 w-20 overflow-hidden rounded-full bg-[#D9DEE7] ring-4 ring-cloud sm:h-28 sm:w-28">
-                {person.photo && (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={person.photo} alt={person.name} className="h-full w-full object-cover" />
-                )}
+            <Reveal as="li" key={person.name} delay={(i % 3) * 100} className="card-navy px-4 py-8 text-center sm:p-8">
+              <div className="relative mx-auto mb-6 h-20 w-20 sm:h-28 sm:w-28">
+                {/* Amber ring: the one spark on each profile card */}
+                <span className="absolute -inset-1.5 rounded-full border-2 border-amber" aria-hidden="true" />
+                <div className="flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-white/10">
+                  {person.photo ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={person.photo} alt={person.name} className="h-full w-full object-cover" />
+                  ) : (
+                    <span className="font-heading text-2xl text-white/80 sm:text-[32px]" aria-hidden="true">
+                      {initials(person.name)}
+                    </span>
+                  )}
+                </div>
               </div>
               <h3 className="text-base sm:text-[22px]">{person.name}</h3>
               <div className="mt-4 hidden flex-wrap justify-center gap-2 sm:flex">
-                {person.skills.map((skill, j) => (
-                  <span key={j} className={`chip ${person.placeholder ? "border border-dashed border-[#c9d3e3] bg-white! text-slate!" : ""}`}>
-                    {skill}
-                  </span>
+                {person.skills.map((skill) => (
+                  <span key={skill} className="chip-navy">{skill}</span>
                 ))}
               </div>
+              <p className="mt-2 text-xs text-white/60 sm:hidden">{person.skills.join(" · ")}</p>
             </Reveal>
           ))}
         </ul>
