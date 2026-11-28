@@ -17,6 +17,7 @@ import HeroScene from "@/components/HeroScene";
 import StatCounter from "@/components/StatCounter";
 import SectionLabel from "@/components/SectionLabel";
 import Reveal from "@/components/Reveal";
+import StaggerIn from "@/components/StaggerIn";
 import { FAQList } from "@/components/FAQ";
 import ContactSection from "@/components/ContactSection";
 import { experts } from "@/lib/experts";
@@ -151,13 +152,13 @@ function ServicesSection({ services }) {
         />
 
         {services.length > 0 ? (
-          <div className="grid gap-8 md:grid-cols-2">
+          <StaggerIn className="grid gap-8 md:grid-cols-2">
             {services.map((service, i) => (
-              <Reveal key={i} delay={i * 100}>
+              <div key={i}>
                 <ServiceCard service={service} index={i} />
-              </Reveal>
+              </div>
             ))}
-          </div>
+          </StaggerIn>
         ) : (
           <div className="card p-12 text-center">
             <p className="text-lg text-slate">Our service list is being updated. Message us on WhatsApp and we&apos;ll walk you through it.</p>
@@ -183,13 +184,13 @@ function PortfolioSection({ projects }) {
         />
 
         {projects.length > 0 ? (
-          <div className="grid gap-8 md:grid-cols-2">
+          <StaggerIn className="grid gap-8 md:grid-cols-2">
             {projects.map((project, i) => (
-              <Reveal key={i} delay={i * 100}>
+              <div key={i}>
                 <ProjectCard project={project} index={i} tall />
-              </Reveal>
+              </div>
             ))}
-          </div>
+          </StaggerIn>
         ) : (
           <div className="card p-12 text-center">
             <p className="text-lg text-slate">New projects are on the way. Ask us for a live demo in the meantime.</p>
@@ -219,11 +220,12 @@ function HowItWorksSection() {
           sub="Three steps, no surprises. Usually 1 to 2 weeks from start to finish."
         />
 
-        <ol className="relative grid gap-6 md:grid-cols-3 md:gap-8">
+        {/* Steps come in one after another, slower than the other grids, so the order reads as a sequence. */}
+        <StaggerIn as="ol" items=":scope > li" step={0.16} className="relative grid gap-6 md:grid-cols-3 md:gap-8">
           {/* Node-and-line connector between the steps, behind the cards */}
           <span className="absolute left-[16.66%] right-[16.66%] top-[56px] hidden border-t-2 border-dashed border-[#c7d6f7] md:block" aria-hidden="true" />
           {steps.map(({ icon: Icon, title, body }, i) => (
-            <Reveal as="li" key={title} delay={i * 120} className="card-navy p-8 pb-12">
+            <li key={title} className="card-navy p-8 pb-12">
               <span className="step-numeral" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
               <span className="icon-tile-amber mb-8">
                 <Icon size={24} strokeWidth={2} aria-hidden="true" />
@@ -232,9 +234,9 @@ function HowItWorksSection() {
               <h3 className="mb-3 text-[22px]">{title}</h3>
               <p className="leading-relaxed">{body}</p>
               <span className="card-node" aria-hidden="true" />
-            </Reveal>
+            </li>
           ))}
-        </ol>
+        </StaggerIn>
       </div>
     </section>
   );
@@ -324,9 +326,9 @@ function ExpertsSection() {
           link={{ href: "/about", label: "More about us" }}
         />
 
-        <ul className="grid grid-cols-2 gap-4 sm:gap-8 lg:grid-cols-3">
-          {experts.slice(0, 6).map((person, i) => (
-            <Reveal as="li" key={person.name} delay={(i % 3) * 100} className="card-navy px-4 py-8 text-center sm:p-8">
+        <StaggerIn as="ul" step={0.06} distance={16} className="grid grid-cols-2 gap-4 sm:gap-8 lg:grid-cols-3">
+          {experts.slice(0, 6).map((person) => (
+            <li key={person.name} className="card-navy px-4 py-8 text-center sm:p-8">
               <div className="relative mx-auto mb-6 h-20 w-20 sm:h-28 sm:w-28">
                 {/* Amber ring: the one spark on each profile card */}
                 <span className="absolute -inset-1.5 rounded-full border-2 border-amber" aria-hidden="true" />
@@ -348,9 +350,9 @@ function ExpertsSection() {
                 ))}
               </div>
               <p className="mt-2 text-xs text-white/60 sm:hidden">{person.skills.join(" · ")}</p>
-            </Reveal>
+            </li>
           ))}
-        </ul>
+        </StaggerIn>
       </div>
     </section>
   );
