@@ -321,3 +321,547 @@
   background: var(--color-blue-tint);
   color: var(--color-navy);
 }
+
+::selection {
+  background: var(--color-blue-tint);
+  color: var(--color-navy);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Section label: eyebrow with an Amber node dot, plus an index
+   number on the right (detail borrowed in spirit from editorial sites)
+   ───────────────────────────────────────────────────────────── */
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.section-label .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: var(--color-amber);
+  flex-shrink: 0;
+}
+
+.section-label .index {
+  margin-left: auto;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-slate);
+}
+
+.on-navy .section-label {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.on-navy .section-label .eyebrow {
+  color: #ffffff;
+}
+
+.on-navy .section-label .index {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* Arrow link: the arrow slides a little on hover */
+.arrow-link svg {
+  transition: transform 0.25s ease;
+}
+
+.arrow-link:hover svg {
+  transform: translateX(4px);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Lift-and-color hover for service, project and expert cards
+   ───────────────────────────────────────────────────────────── */
+.card-lift {
+  position: relative;
+  isolation: isolate;
+  transition:
+    transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.4s ease,
+    border-color 0.4s ease;
+}
+
+/* Light Blue wash that rises from the bottom */
+.card-lift::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(234, 240, 253, 0) 0%, var(--color-blue-tint) 100%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+/* Cobalt bar that draws across the top */
+.card-lift::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 24px;
+  right: 24px;
+  height: 3px;
+  border-radius: 0 0 9999px 9999px;
+  background: var(--color-cobalt);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.card-lift:hover,
+.card-lift:focus-visible {
+  transform: translateY(-8px);
+  border-color: rgba(37, 99, 235, 0.35);
+  box-shadow: 0 16px 32px rgba(37, 99, 235, 0.12);
+}
+
+.card-lift:hover::before,
+.card-lift:focus-visible::before {
+  opacity: 1;
+}
+
+.card-lift:hover::after,
+.card-lift:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Round arrow button inside lift cards */
+.card-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  background: var(--color-cloud);
+  color: var(--color-navy);
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.card-lift:hover .card-arrow,
+.card-lift:focus-visible .card-arrow {
+  background: var(--color-cobalt);
+  color: #ffffff;
+  transform: rotate(-45deg);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Scroll reveal. Content is only hidden when scripts run, so the
+   page still reads fine without JavaScript.
+   ───────────────────────────────────────────────────────────── */
+@media (scripting: enabled) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 0.7s ease,
+      transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Form inputs: 12px radius, 1px border, Cobalt focus ring
+   ───────────────────────────────────────────────────────────── */
+.field-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-navy);
+}
+
+.field {
+  width: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-button);
+  background: #ffffff;
+  padding: 12px 16px;
+  font-size: 16px;
+  color: var(--color-navy);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.field::placeholder {
+  color: #94a3b8;
+}
+
+.field:hover {
+  border-color: #c9d3e3;
+}
+
+.field:focus {
+  outline: none;
+  border-color: var(--color-cobalt);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.field[aria-invalid="true"] {
+  border-color: #dc2626;
+}
+
+/* Hero dot grid, fading out toward the edges */
+.dot-grid {
+  background-image: radial-gradient(rgba(37, 99, 235, 0.18) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(ellipse 70% 60% at 60% 45%, #000 20%, transparent 75%);
+}
+
+/* Stats band number roll */
+.stat-number {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+/* Scroll cue line in the hero */
+@keyframes scroll-cue {
+  0% { transform: scaleY(0); transform-origin: top; }
+  45% { transform: scaleY(1); transform-origin: top; }
+  55% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+.scroll-cue-line {
+  animation: scroll-cue 2.4s ease-in-out infinite;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Hero 3D scene (components/HeroScene.js)
+   ───────────────────────────────────────────────────────────── */
+.hero-scene {
+  --px: 0;
+  --py: 0;
+  --scale: 0.56;
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  aspect-ratio: 1 / 0.82;
+  margin-inline: auto;
+}
+
+@media (min-width: 640px) {
+  .hero-scene { --scale: 0.86; aspect-ratio: 1 / 1; }
+}
+
+@media (min-width: 1024px) {
+  .hero-scene { --scale: 0.9; }
+}
+
+@media (min-width: 1280px) {
+  .hero-scene { --scale: 0.98; }
+}
+
+.hs-viewport {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1600px;
+}
+
+.hs-enter {
+  width: 440px;
+  height: 440px;
+  flex-shrink: 0;
+  scale: var(--scale);
+  transform-style: preserve-3d;
+  animation: hs-enter 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.hs-stage {
+  position: relative;
+  width: 440px;
+  height: 440px;
+  transform-style: preserve-3d;
+  transform: rotateX(calc(56deg - var(--py) * 6deg)) rotateZ(calc(-42deg + var(--px) * 8deg));
+  animation: hs-sway 14s ease-in-out infinite;
+}
+
+/* On fine pointers the tilt follows the mouse instead of swaying */
+@media (pointer: fine) {
+  .hs-stage { animation: none; }
+}
+
+.hs-platform,
+.hs-tile,
+.hs-drop,
+.hs-bob {
+  transform-style: preserve-3d;
+}
+
+.hs-platform {
+  position: absolute;
+  inset: 0;
+}
+
+.hs-platform-layer {
+  position: absolute;
+  inset: 0;
+  border-radius: 40px;
+  background: #d6e0f2;
+  transform: translateZ(calc((var(--i) + 1) * -5px));
+}
+
+.hs-platform-layer:last-child {
+  background: #c3d1ea;
+  box-shadow: 0 40px 80px rgba(11, 27, 58, 0.12);
+}
+
+.hs-platform-top {
+  position: absolute;
+  inset: 0;
+  border-radius: 40px;
+  background-color: #ffffff;
+  background-image: radial-gradient(rgba(37, 99, 235, 0.14) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+  border: 1px solid var(--color-border);
+}
+
+.hs-svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+
+.hs-ring {
+  fill: none;
+  stroke: #c7d6f7;
+  stroke-width: 1.5;
+}
+
+.hs-ring--dash {
+  stroke-dasharray: 3 9;
+  stroke-linecap: round;
+  transform-box: view-box;
+  transform-origin: center;
+  animation: hs-spin 60s linear infinite;
+}
+
+.hs-ring--faint {
+  stroke: #e3e8f0;
+}
+
+.hs-link {
+  stroke: #9db6ee;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 2 8;
+  animation: hs-flow 1.4s linear infinite;
+}
+
+.hs-pulse {
+  fill: var(--color-cobalt);
+}
+
+.hs-pulse--amber {
+  fill: var(--color-amber);
+}
+
+.hs-node {
+  fill: #ffffff;
+  stroke: var(--color-cobalt);
+  stroke-width: 2;
+}
+
+.hs-tile {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  height: var(--w);
+  margin-left: calc(var(--w) / -2);
+  margin-top: calc(var(--w) / -2);
+  --side: #d3ddf0;
+  --face: #ffffff;
+  --radius: 16px;
+}
+
+.hs-tile--hub {
+  --side: #1d4ed8;
+  --face: #2563eb;
+  --radius: 24px;
+}
+
+.hs-shadow {
+  position: absolute;
+  inset: -14%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(11, 27, 58, 0.22), rgba(11, 27, 58, 0));
+  transform: translateZ(1px);
+  animation: hs-shadow 5s ease-in-out var(--d) infinite;
+}
+
+.hs-drop {
+  position: absolute;
+  inset: 0;
+  animation: hs-drop 1s cubic-bezier(0.2, 0.9, 0.25, 1.15) var(--drop) both;
+}
+
+.hs-bob {
+  position: absolute;
+  inset: 0;
+  animation: hs-bob 5s ease-in-out var(--d) infinite;
+}
+
+.hs-tile--hub .hs-bob {
+  animation-name: hs-bob-hub;
+}
+
+.hs-layer,
+.hs-top {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+  transform: translateZ(calc(var(--i) * 3px));
+}
+
+.hs-layer {
+  background: var(--side);
+}
+
+.hs-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--face);
+  border: 1px solid rgba(11, 27, 58, 0.06);
+}
+
+/* Counter-rotate icons so they read upright on the isometric face */
+.hs-top svg {
+  transform: rotateZ(42deg);
+}
+
+.hs-card {
+  position: absolute;
+  z-index: 2;
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: 0 12px 32px rgba(11, 27, 58, 0.1);
+  translate: calc(var(--px) * -16px) calc(var(--py) * -12px);
+}
+
+.hs-card--proof {
+  left: 0;
+  top: 10%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px 12px 12px;
+  animation: hs-card-in 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 1.2s both, hs-float 6s ease-in-out 2s infinite;
+}
+
+.hs-card--chat {
+  right: 0;
+  bottom: 8%;
+  width: 232px;
+  padding: 16px;
+  animation: hs-card-in 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 1.5s both, hs-float 7s ease-in-out 2.4s infinite;
+}
+
+@media (max-width: 639px) {
+  .hs-card--chat { display: none; }
+  .hs-card--proof { top: 4%; }
+}
+
+.hs-bubble {
+  max-width: 88%;
+  padding: 8px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.hs-bubble--in {
+  background: var(--color-cloud);
+  color: var(--color-navy);
+  border-bottom-left-radius: 4px;
+}
+
+.hs-bubble--out {
+  margin-top: 8px;
+  margin-left: auto;
+  background: var(--color-cobalt);
+  color: #ffffff;
+  border-bottom-right-radius: 4px;
+}
+
+.hero-scene[data-paused="true"] *,
+.hero-scene[data-paused="true"] {
+  animation-play-state: paused !important;
+}
+
+@keyframes hs-enter {
+  from { transform: translateY(48px) rotateX(-18deg); }
+  to { transform: none; }
+}
+
+@keyframes hs-sway {
+  0%, 100% { transform: rotateX(56deg) rotateZ(-42deg); }
+  50% { transform: rotateX(52deg) rotateZ(-36deg); }
+}
+
+@keyframes hs-drop {
+  from { transform: translateZ(140px) scale(0.6); }
+  to { transform: none; }
+}
+
+@keyframes hs-bob {
+  0%, 100% { transform: translateZ(16px); }
+  50% { transform: translateZ(30px); }
+}
+
+@keyframes hs-bob-hub {
+  0%, 100% { transform: translateZ(22px); }
+  50% { transform: translateZ(40px); }
+}
+
+@keyframes hs-shadow {
+  0%, 100% { transform: translateZ(1px) scale(1); opacity: 1; }
+  50% { transform: translateZ(1px) scale(0.84); opacity: 0.7; }
+}
+
+@keyframes hs-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes hs-flow {
+  to { stroke-dashoffset: 20; }
+}
+
+@keyframes hs-card-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes hs-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-scene *,
+  .scroll-cue-line {
+    animation: none !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

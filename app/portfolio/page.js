@@ -7,9 +7,9 @@ import ProjectCard from "@/components/ProjectCard";
 export const revalidate = 60;
 
 export const metadata = {
-  title: "Projects — Trevolk",
+  title: "Portfolio — Trevolk",
   description:
-    "Explore the projects built by Trevolk — from modern web applications to AI-powered automation systems.",
+    "Things Trevolk has built that you can open and try: AI automations and the websites around them.",
 };
 
 async function getAllProjects() {
@@ -45,9 +45,9 @@ function EmptyState() {
   );
 }
 
-/* ─── Projects Page ─── */
+/* ─── Portfolio Page ─── */
 
-export default async function ProjectsPage() {
+export default async function PortfolioPage() {
   const projects = await getAllProjects();
 
   return (
@@ -68,10 +68,10 @@ export default async function ProjectsPage() {
             Our Work
           </span>
           <h1 className="text-[32px] sm:text-5xl mt-3 mb-4">
-            All <span className="highlight">Projects</span>
+            Our <span className="highlight">Portfolio</span>
           </h1>
           <p className="max-w-xl mx-auto text-slate text-lg">
-            Everything we&apos;ve built — from client solutions to internal tools. Each project reflects our commitment to quality and innovation.
+            Things we&apos;ve built that you can open and try, from client work to our own tools.
           </p>
         </div>
 

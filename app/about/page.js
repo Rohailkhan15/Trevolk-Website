@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ArrowLeft, Heart, Code, Workflow, MessageCircle, Mail } from "lucide-react";
+import { ArrowLeft, Heart, Code, Workflow } from "lucide-react";
+import ContactSection from "@/components/ContactSection";
 
 export const metadata = {
   title: "About Us — Trevolk",
@@ -113,8 +114,9 @@ const socialLinks = [
 
 export default function AboutPage() {
   return (
-    <section className="relative min-h-screen bg-white">
-      <div className="relative z-10 max-w-[1120px] mx-auto px-6 pt-32 pb-24">
+    <>
+    <section className="relative bg-white">
+      <div className="relative z-10 max-w-[1120px] mx-auto px-6 pt-32 pb-4">
         {/* Back Link */}
         <Link
           href="/"
@@ -256,53 +258,6 @@ export default function AboutPage() {
           </div>
         </div>
 
-        {/* Contact Section */}
-        <div className="rounded-card border border-[#F3E4C2] bg-cream p-8 sm:p-12 mb-20">
-          <div className="text-center max-w-xl mx-auto mb-10">
-            <span className="eyebrow">
-              Get In Touch
-            </span>
-            <h2 className="text-[28px] sm:text-[32px] mt-2 mb-3">
-              Contact <span className="highlight">Details</span>
-            </h2>
-            <p className="text-slate text-sm sm:text-base">
-              Have a project in mind or want to collaborate? Reach out to us directly through WhatsApp or email.
-            </p>
-          </div>
-
-          <div className="grid sm:grid-cols-2 gap-6 max-w-2xl mx-auto">
-            {/* WhatsApp */}
-            <a
-              href="https://wa.me/923158674564"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-primary p-6 flex items-center gap-4 group"
-            >
-              <div className="w-12 h-12 rounded-button bg-white/15 flex items-center justify-center shrink-0">
-                <MessageCircle size={24} strokeWidth={2} aria-hidden="true" />
-              </div>
-              <div>
-                <div className="text-xs uppercase tracking-wider text-white/85">WhatsApp</div>
-                <div className="font-semibold text-base sm:text-lg">0315 8674564</div>
-              </div>
-            </a>
-
-            {/* Email */}
-            <a
-              href="mailto:trevolk.official@gmail.com"
-              className="btn-secondary p-6 flex items-center gap-4 group"
-            >
-              <div className="icon-tile w-12! h-12!">
-                <Mail size={24} strokeWidth={2} aria-hidden="true" />
-              </div>
-              <div className="overflow-hidden">
-                <div className="text-xs uppercase tracking-wider text-slate">Email</div>
-                <div className="font-semibold text-sm sm:text-base truncate">trevolk.official@gmail.com</div>
-              </div>
-            </a>
-          </div>
-        </div>
-
         {/* Social Media Links */}
         <div className="mb-20">
           <div className="text-center mb-10">
@@ -370,5 +325,8 @@ export default function AboutPage() {
 
       </div>
     </section>
+
+    <ContactSection source="about" className="bg-cream" />
+    </>
   );
 }
