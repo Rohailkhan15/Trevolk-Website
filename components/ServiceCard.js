@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { X } from "lucide-react";
+import { X, ArrowRight } from "lucide-react";
 
 export default function ServiceCard({ service, index, tall = false }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -37,16 +37,18 @@ export default function ServiceCard({ service, index, tall = false }) {
             setIsOpen(true);
           }
         }}
-        className={`card card-interactive p-8 group flex flex-col w-full overflow-hidden cursor-pointer ${
+        className={`card card-lift p-8 group flex flex-col w-full overflow-hidden cursor-pointer ${
           tall ? "h-[25.2rem]" : "h-[24rem]"
         }`}
       >
         {/* Service number badge */}
-        <div className="flex items-center gap-3 mb-6">
+        <div className="flex items-center gap-3 mb-5">
           <span className="eyebrow text-xs">
             SERVICE {String(index + 1).padStart(2, "0")}
           </span>
-          <div className="flex-1 h-px bg-border" />
+          <span className="card-arrow ml-auto" aria-hidden="true">
+            <ArrowRight size={18} strokeWidth={2} />
+          </span>
         </div>
 
         {/* Name */}

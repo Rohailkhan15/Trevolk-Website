@@ -7,9 +7,9 @@ import ProjectCard from "@/components/ProjectCard";
 export const revalidate = 60;
 
 export const metadata = {
-  title: "Projects — Trevolk",
+  title: "Portfolio — Trevolk",
   description:
-    "Explore the projects built by Trevolk — from modern web applications to AI-powered automation systems.",
+    "Projects built by Trevolk: AI automations, AI agents, and websites, with live links and code.",
 };
 
 async function getAllProjects() {
@@ -30,9 +30,9 @@ function EmptyState() {
       <div className="flex justify-center mb-6">
         <span className="icon-tile"><FolderOpen size={24} strokeWidth={2} aria-hidden="true" /></span>
       </div>
-      <h2 className="text-[22px] mb-3">No Projects Yet</h2>
+      <h2 className="text-[22px] mb-3">Nothing here yet</h2>
       <p className="text-slate leading-relaxed mb-8">
-        We&apos;re working on exciting projects behind the scenes. Check back soon!
+        New projects are on the way. Message us on WhatsApp and we&apos;ll show you a live demo in the meantime.
       </p>
       <Link
         href="/"
@@ -45,9 +45,9 @@ function EmptyState() {
   );
 }
 
-/* ─── Projects Page ─── */
+/* ─── Portfolio Page ─── */
 
-export default async function ProjectsPage() {
+export default async function PortfolioPage() {
   const projects = await getAllProjects();
 
   return (
@@ -68,10 +68,10 @@ export default async function ProjectsPage() {
             Our Work
           </span>
           <h1 className="text-[32px] sm:text-5xl mt-3 mb-4">
-            All <span className="highlight">Projects</span>
+            Our <span className="highlight">Portfolio</span>
           </h1>
           <p className="max-w-xl mx-auto text-slate text-lg">
-            Everything we&apos;ve built — from client solutions to internal tools. Each project reflects our commitment to quality and innovation.
+            Client work and our own tools. Open any project to see the stack and the links.
           </p>
         </div>
 

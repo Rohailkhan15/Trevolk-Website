@@ -1,10 +1,11 @@
 import Link from "next/link";
-import { ArrowLeft, Heart, Code, Workflow, MessageCircle, Mail } from "lucide-react";
+import { ArrowLeft, Heart, Code, Workflow } from "lucide-react";
+import ContactSection from "@/components/ContactSection";
 
 export const metadata = {
   title: "About Us — Trevolk",
   description:
-    "Learn about Trevolk's mission to empower talent through technology, our services in web development and AI automations, and how to get in touch.",
+    "Trevolk is a small team that builds AI automations and websites for businesses, creators, and solopreneurs. Meet the founders and see what we stand for.",
 };
 
 /* ─── SVG Icons ─── */
@@ -80,31 +81,31 @@ const socialLinks = [
   {
     name: "YouTube",
     icon: <YouTubeIcon />,
-    description: "Tech news, opinions & general tech updates",
+    description: "Tech news and our take on it, in plain words",
     url: "https://youtube.com/@trevolk-official?si=U8mOrgHAmhg15GJ_",
   },
   {
     name: "LinkedIn",
     icon: <LinkedInIcon />,
-    description: "Professional updates & startup milestones",
+    description: "What we're building and what we're learning",
     url: "https://www.linkedin.com/in/trevolk-team-85759b423/?skipRedirect=true",
   },
   {
     name: "X (Twitter)",
     icon: <XIcon />,
-    description: "Real-time tech commentary & thoughts",
+    description: "Quick thoughts on tech and AI",
     url: "https://x.com/trevolkOfficial",
   },
   {
     name: "Facebook",
     icon: <FacebookIcon />,
-    description: "Community updates & project highlights",
+    description: "Project updates and community news",
     url: "https://www.facebook.com/profile.php?id=61592346680742&sfnsn=wa",
   },
   {
     name: "Instagram",
     icon: <InstagramIcon />,
-    description: "Behind the scenes & visual stories",
+    description: "Behind the scenes and short demos",
     url: "https://www.instagram.com/trevolk_official?igsh=MWNwbXRmbjB2eXhyZA==",
   },
 ];
@@ -113,8 +114,9 @@ const socialLinks = [
 
 export default function AboutPage() {
   return (
-    <section className="relative min-h-screen bg-white">
-      <div className="relative z-10 max-w-[1120px] mx-auto px-6 pt-32 pb-24">
+    <>
+    <section className="relative bg-white">
+      <div className="relative z-10 max-w-[1120px] mx-auto px-6 pt-32 pb-4">
         {/* Back Link */}
         <Link
           href="/"
@@ -127,13 +129,13 @@ export default function AboutPage() {
         {/* Page Header */}
         <div className="text-center mb-20">
           <span className="eyebrow">
-            Who We Are
+            Who we are
           </span>
           <h1 className="text-[32px] sm:text-5xl mt-3 mb-6">
             About <span className="highlight">Trevolk</span>
           </h1>
           <p className="max-w-2xl mx-auto text-slate text-lg leading-relaxed">
-            A technology startup driven by passion, engineering excellence, and a purpose to empower talent and build impactful digital products.
+            Trevolk started with three university classmates and friends. Today we build AI automations and websites for clients worldwide, with one goal in mind: a leading AI agency, from Pakistan to the world.
           </p>
         </div>
 
@@ -145,13 +147,13 @@ export default function AboutPage() {
             </span>
             <div>
               <span className="badge">
-                Our Purpose
+                Why we exist
               </span>
               <h2 className="text-[28px] sm:text-[32px] mt-3 mb-4">
-                Our Mission
+                Our mission
               </h2>
               <p className="text-slate text-base sm:text-lg leading-relaxed">
-                Empowering talented people by giving them access to modern tech education, project support, internships, and opportunities to grow. We believe technology should be a equalizer, not a privilege. Through our work in web development and AI, we build solutions that push boundaries and create real impact.
+                Help businesses use AI to grow, with creative, reliable solutions to complex problems. Beyond client work, we give talented people access to modern tech education, project support, internships, and room to grow. Part of what we earn goes back into that.
               </p>
             </div>
           </div>
@@ -161,10 +163,10 @@ export default function AboutPage() {
         <div className="mb-20">
           <div className="text-center mb-12">
             <span className="eyebrow">
-              The Team
+              The team
             </span>
             <h2 className="text-[28px] sm:text-[32px] mt-2">
-              The <span className="highlight">Team</span>
+              Meet the <span className="highlight">founders</span>
             </h2>
           </div>
 
@@ -206,10 +208,10 @@ export default function AboutPage() {
         <div className="mb-20">
           <div className="text-center mb-12">
             <span className="eyebrow">
-              Our Capabilities
+              Our work
             </span>
             <h2 className="text-[28px] sm:text-[32px] mt-2">
-              What We <span className="highlight">Do</span>
+              What we <span className="highlight">do</span>
             </h2>
           </div>
 
@@ -218,18 +220,18 @@ export default function AboutPage() {
               <span className="icon-tile mb-6">
                 <Code size={24} strokeWidth={2} aria-hidden="true" />
               </span>
-              <h3 className="text-[22px] mb-3">1. Services</h3>
+              <h3 className="text-[22px] mb-3">Client work</h3>
               <p className="text-slate leading-relaxed mb-4">
-                We build high-performance modern websites and intelligent AI automations for clients looking to establish a strong digital presence.
+                Automations that take over routine work, and websites that give a business a proper home online.
               </p>
               <ul className="space-y-2 text-sm text-navy">
                 <li className="flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-cobalt" />
-                  Web Development (Next.js, Django, Node.js)
+                  AI automations and agents
                 </li>
                 <li className="flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-cobalt" />
-                  AI Automations & Agents
+                  Websites built with Next.js, Django, and Node.js
                 </li>
               </ul>
             </div>
@@ -238,68 +240,21 @@ export default function AboutPage() {
               <span className="icon-tile mb-6">
                 <Workflow size={24} strokeWidth={2} aria-hidden="true" />
               </span>
-              <h3 className="text-[22px] mb-3">2. Own Products</h3>
+              <h3 className="text-[22px] mb-3">Our own products</h3>
               <p className="text-slate leading-relaxed mb-4">
-                We design and launch original online products that solve specific real-world problems.
+                We also build online products of our own, each one aimed at a specific, real problem.
               </p>
               <ul className="space-y-2 text-sm text-navy">
                 <li className="flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-cobalt" />
-                  Solving Real-World Problems
+                  One clear problem per product
                 </li>
                 <li className="flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-cobalt" />
-                  Funding Our Social Impact Mission
+                  Earnings that fund our community work
                 </li>
               </ul>
             </div>
-          </div>
-        </div>
-
-        {/* Contact Section */}
-        <div className="rounded-card border border-[#F3E4C2] bg-cream p-8 sm:p-12 mb-20">
-          <div className="text-center max-w-xl mx-auto mb-10">
-            <span className="eyebrow">
-              Get In Touch
-            </span>
-            <h2 className="text-[28px] sm:text-[32px] mt-2 mb-3">
-              Contact <span className="highlight">Details</span>
-            </h2>
-            <p className="text-slate text-sm sm:text-base">
-              Have a project in mind or want to collaborate? Reach out to us directly through WhatsApp or email.
-            </p>
-          </div>
-
-          <div className="grid sm:grid-cols-2 gap-6 max-w-2xl mx-auto">
-            {/* WhatsApp */}
-            <a
-              href="https://wa.me/923158674564"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-primary p-6 flex items-center gap-4 group"
-            >
-              <div className="w-12 h-12 rounded-button bg-white/15 flex items-center justify-center shrink-0">
-                <MessageCircle size={24} strokeWidth={2} aria-hidden="true" />
-              </div>
-              <div>
-                <div className="text-xs uppercase tracking-wider text-white/85">WhatsApp</div>
-                <div className="font-semibold text-base sm:text-lg">0315 8674564</div>
-              </div>
-            </a>
-
-            {/* Email */}
-            <a
-              href="mailto:trevolk.official@gmail.com"
-              className="btn-secondary p-6 flex items-center gap-4 group"
-            >
-              <div className="icon-tile w-12! h-12!">
-                <Mail size={24} strokeWidth={2} aria-hidden="true" />
-              </div>
-              <div className="overflow-hidden">
-                <div className="text-xs uppercase tracking-wider text-slate">Email</div>
-                <div className="font-semibold text-sm sm:text-base truncate">trevolk.official@gmail.com</div>
-              </div>
-            </a>
           </div>
         </div>
 
@@ -307,10 +262,10 @@ export default function AboutPage() {
         <div className="mb-20">
           <div className="text-center mb-10">
             <span className="eyebrow">
-              Connect With Us
+              Social
             </span>
             <h2 className="text-[28px] sm:text-[32px] mt-2">
-              Social <span className="highlight">Platforms</span>
+              Follow <span className="highlight">our work</span>
             </h2>
           </div>
 
@@ -370,5 +325,8 @@ export default function AboutPage() {
 
       </div>
     </section>
+
+    <ContactSection source="about" className="bg-cream" />
+    </>
   );
 }

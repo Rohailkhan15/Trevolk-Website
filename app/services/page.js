@@ -10,7 +10,7 @@ export const revalidate = 60;
 export const metadata = {
   title: "Services — Trevolk",
   description:
-    "AI automations that take repetitive work off your team, plus websites built to match. See what Trevolk builds.",
+    "AI automations, customer support chatbots, and websites from Trevolk, with what each one includes.",
 };
 
 async function getAllServices() {
@@ -31,7 +31,7 @@ function EmptyState() {
       <div className="flex justify-center mb-6">
         <span className="icon-tile"><Sparkles size={24} strokeWidth={2} aria-hidden="true" /></span>
       </div>
-      <h2 className="text-[22px] mb-3">No Services Yet</h2>
+      <h2 className="text-[22px] mb-3">Nothing here yet</h2>
       <p className="text-slate leading-relaxed mb-8">
         Our service list is being updated. Message us on WhatsApp and we&apos;ll walk you through what we build.
       </p>
@@ -73,7 +73,7 @@ export default async function ServicesPage() {
             Our <span className="highlight">Services</span>
           </h1>
           <p className="max-w-xl mx-auto text-slate text-lg">
-            Everything we build, plus straight answers to the questions people ask before they start.
+            Each service in detail. Tap a card to see what it includes.
           </p>
         </div>
 
