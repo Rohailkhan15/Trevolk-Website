@@ -18,7 +18,6 @@ import StatCounter from "@/components/StatCounter";
 import SectionLabel from "@/components/SectionLabel";
 import Reveal from "@/components/Reveal";
 import StaggerIn from "@/components/StaggerIn";
-import Marquee from "@/components/Marquee";
 import { FAQList } from "@/components/FAQ";
 import ContactSection from "@/components/ContactSection";
 import { experts } from "@/lib/experts";
@@ -429,7 +428,6 @@ export default async function Home() {
     <>
       <HeroSection />
       <StatsSection />
-      <Marquee />
       <ServicesSection services={services} />
       <PortfolioSection projects={projects} />
       <HowItWorksSection />
