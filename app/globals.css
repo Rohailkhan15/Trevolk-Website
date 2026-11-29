@@ -1799,3 +1799,93 @@
   border-color: transparent;
   box-shadow: none;
 }
+
+/* ─── About page ─── */
+
+/* Orbit rings behind the About title, from the hero hub graphic */
+.about-orbits {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(820px, 140vw);
+  aspect-ratio: 1;
+  translate: -50% -38%;
+  overflow: visible;
+  pointer-events: none;
+  mask-image: radial-gradient(circle, #000 45%, transparent 72%);
+}
+
+.about-orbit-spin {
+  transform-box: view-box;
+  transform-origin: center;
+  animation: hs-spin 40s linear infinite;
+}
+
+/* Oversized quote mark in the mission panel */
+.mission-quote {
+  position: absolute;
+  top: -40px;
+  right: 32px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 260px;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.05);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Links on navy cards: white, Amber on hover */
+.navy-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 14px;
+  font-weight: 500;
+  color: #ffffff;
+  transition: border-color 0.3s ease, color 0.3s ease, background-color 0.3s ease;
+}
+
+.navy-link:hover {
+  border-color: var(--color-amber);
+  color: var(--color-amber);
+}
+
+.arrow-link:hover .lucide-arrow-up-right {
+  transform: translate(2px, -2px);
+}
+
+/* Tiny node-and-line mark used as a list bullet */
+.node-bullet {
+  position: relative;
+  flex-shrink: 0;
+  width: 14px;
+  height: 2px;
+  border-radius: 9999px;
+  background: #c7d6f7;
+  transform: rotate(-35deg);
+}
+
+.node-bullet::before,
+.node-bullet::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  translate: 0 -50%;
+  background: var(--color-cobalt);
+}
+
+.node-bullet::before { left: -3px; }
+.node-bullet::after { right: -3px; background: var(--color-amber); }
+
+@media (prefers-reduced-motion: reduce) {
+  .about-orbit-spin {
+    animation: none !important;
+  }
+}

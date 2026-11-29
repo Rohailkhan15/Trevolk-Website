@@ -1,6 +1,9 @@
 import Link from "next/link";
-import { ArrowLeft, Heart, Code, Workflow } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Heart, Code, Workflow } from "lucide-react";
 import ContactSection from "@/components/ContactSection";
+import SectionLabel from "@/components/SectionLabel";
+import Reveal from "@/components/Reveal";
+import StaggerIn from "@/components/StaggerIn";
 
 export const metadata = {
   title: "About Us — Trevolk",
@@ -112,221 +115,220 @@ const socialLinks = [
 
 /* ─── Main Page ─── */
 
+// First and last initial, shown until a photo is added.
+const initials = (name) => {
+  const words = name.trim().split(/\s+/);
+  return (words[0][0] + (words.length > 1 ? words[words.length - 1][0] : "")).toUpperCase();
+};
+
+/* Shared section intro, matching the home page: label row, then the heading. */
+function Intro({ label, index, children }) {
+  return (
+    <div className="mb-12">
+      <SectionLabel label={label} index={index} className="mb-8" />
+      <Reveal>
+        <h2 className="text-[28px] sm:text-[40px] leading-tight">{children}</h2>
+      </Reveal>
+    </div>
+  );
+}
+
+const work = [
+  {
+    icon: Code,
+    title: "Client work",
+    body: "Automations that take over routine work, and websites that give a business a proper home online.",
+    points: ["AI automations and agents", "Websites built with Next.js, Django, and Node.js"],
+  },
+  {
+    icon: Workflow,
+    title: "Our own products",
+    body: "We also build online products of our own, each one aimed at a specific, real problem.",
+    points: ["One clear problem per product", "Earnings that fund our community work"],
+  },
+];
+
 export default function AboutPage() {
   return (
     <>
-    <section className="relative bg-white">
-      <div className="relative z-10 max-w-[1120px] mx-auto px-6 pt-32 pb-4">
-        {/* Back Link */}
-        <Link
-          href="/"
-          className="text-link text-sm mb-8 group"
-        >
+    {/* ─── Header ─── */}
+    <section className="framed bg-grain relative overflow-hidden bg-cream px-6 pt-32 pb-20 sm:pb-28">
+      <div className="hero-field hero-field--cobalt" aria-hidden="true" />
+      <div className="hero-field hero-field--amber" aria-hidden="true" />
+      <div className="line-grid pointer-events-none absolute inset-0" aria-hidden="true" />
+      {/* Orbit rings behind the title, echoing the hub graphic on the home page */}
+      <svg className="about-orbits" viewBox="0 0 600 600" aria-hidden="true">
+        <circle cx="300" cy="300" r="290" className="hs-ring hs-ring--faint" />
+        <circle cx="300" cy="300" r="220" className="hs-ring hs-ring--dash" />
+        <circle cx="300" cy="300" r="150" className="hs-ring hs-ring--faint" />
+        <g className="about-orbit-spin">
+          <circle cx="300" cy="80" r="6" className="hs-pulse" />
+          <circle cx="510" cy="300" r="4" className="hs-pulse" />
+          <circle cx="90" cy="300" r="5" className="hs-pulse hs-pulse--amber" />
+        </g>
+      </svg>
+
+      <div className="relative z-10 mx-auto max-w-[1120px]">
+        <Link href="/" className="text-link arrow-back text-sm mb-12 group">
           <ArrowLeft size={20} strokeWidth={2} aria-hidden="true" />
           <span>Back to Home</span>
         </Link>
 
-        {/* Page Header */}
-        <div className="text-center mb-20">
-          <span className="eyebrow">
+        <div className="text-center">
+          <span className="badge animate-fade-in-up gap-2 border border-amber/30" style={{ opacity: 0 }}>
+            <span className="live-dot" aria-hidden="true" />
             Who we are
           </span>
-          <h1 className="text-[32px] sm:text-5xl mt-3 mb-6">
-            About <span className="highlight">Trevolk</span>
+          <h1 className="animate-fade-in-up delay-100 text-[36px] sm:text-6xl mt-6 mb-6 tracking-tight" style={{ opacity: 0 }}>
+            About <span className="highlight hero-highlight">Trevolk</span>
           </h1>
-          <p className="max-w-2xl mx-auto text-slate text-lg leading-relaxed">
+          <p className="animate-fade-in-up delay-200 max-w-2xl mx-auto text-slate text-lg leading-relaxed" style={{ opacity: 0 }}>
             Trevolk started one year ago from a university classroom. Today we build AI automations and websites for clients worldwide, with one goal in mind: a leading AI agency, from Pakistan to the world.
           </p>
         </div>
+      </div>
+    </section>
 
-        {/* Mission Statement */}
-        <div className="rounded-card border border-[#F3E4C2] bg-cream p-8 sm:p-12 mb-16">
-          <div className="flex flex-col sm:flex-row gap-6 items-start">
-            <span className="icon-tile bg-amber! text-navy!">
+    {/* ─── Mission: a navy panel with the blueprint grid ─── */}
+    <section className="framed relative bg-white px-6 py-16 sm:py-24">
+      <div className="mx-auto max-w-[1120px]">
+        <Reveal className="on-navy bg-grain-dark relative overflow-hidden rounded-card bg-navy p-8 sm:p-14 shadow-[0_24px_60px_rgba(11,27,58,0.22)]">
+          <div className="stats-glow" aria-hidden="true" />
+          <div className="line-grid pointer-events-none absolute inset-0" style={{ "--grid-color": "rgba(255, 255, 255, 0.05)" }} aria-hidden="true" />
+          <span className="mission-quote hidden sm:block" aria-hidden="true">&ldquo;</span>
+          <div className="relative flex flex-col sm:flex-row gap-6 sm:gap-10 items-start">
+            <span className="icon-tile-amber">
               <Heart size={24} strokeWidth={2} aria-hidden="true" />
             </span>
             <div>
               <span className="badge">
                 Why we exist
               </span>
-              <h2 className="text-[28px] sm:text-[32px] mt-3 mb-4">
+              <h2 className="text-[28px] sm:text-[40px] text-white mt-4 mb-4">
                 Our mission
               </h2>
-              <p className="text-slate text-base sm:text-lg leading-relaxed">
+              <p className="text-white/75 text-base sm:text-xl leading-relaxed max-w-3xl">
                 Help businesses use AI to grow, with creative, reliable solutions to complex problems. Beyond client work, we give talented people access to modern tech education, project support, internships, and room to grow. Part of what we earn goes back into that.
               </p>
             </div>
           </div>
-        </div>
-
-        {/* The Team */}
-        <div className="mb-20">
-          <div className="text-center mb-12">
-            <span className="eyebrow">
-              The team
-            </span>
-            <h2 className="text-[28px] sm:text-[32px] mt-2">
-              Meet the <span className="highlight">Founders</span>
-            </h2>
-          </div>
-
-          <div className="grid sm:grid-cols-3 gap-8">
-            {teamMembers.map((member, i) => (
-              <div key={i} className="card p-8">
-                <h3 className="text-[22px] mb-5">{member.name}</h3>
-                <span className="text-xs font-medium uppercase tracking-widest text-slate mb-2 block">Skills</span>
-                <div className="flex flex-wrap gap-2">
-                  {member.skills.map((skill, j) => (
-                    <span key={j} className="chip">{skill}</span>
-                  ))}
-                </div>
-                <span className="text-xs font-medium uppercase tracking-widest text-slate mt-5 mb-2 block">Connect on</span>
-                <div className="flex flex-wrap gap-2">
-                  <a
-                    href={member.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-link text-sm"
-                  >
-                    GitHub
-                  </a>
-                  <a
-                    href={member.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-link text-sm"
-                  >
-                    LinkedIn
-                  </a>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* What We Do */}
-        <div className="mb-20">
-          <div className="text-center mb-12">
-            <span className="eyebrow">
-              Our work
-            </span>
-            <h2 className="text-[28px] sm:text-[32px] mt-2">
-              What We <span className="highlight">Do</span>
-            </h2>
-          </div>
-
-          <div className="grid sm:grid-cols-2 gap-8">
-            <div className="card p-8">
-              <span className="icon-tile mb-6">
-                <Code size={24} strokeWidth={2} aria-hidden="true" />
-              </span>
-              <h3 className="text-[22px] mb-3">Client work</h3>
-              <p className="text-slate leading-relaxed mb-4">
-                Automations that take over routine work, and websites that give a business a proper home online.
-              </p>
-              <ul className="space-y-2 text-sm text-navy">
-                <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-cobalt" />
-                  AI automations and agents
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-cobalt" />
-                  Websites built with Next.js, Django, and Node.js
-                </li>
-              </ul>
-            </div>
-
-            <div className="card p-8">
-              <span className="icon-tile mb-6">
-                <Workflow size={24} strokeWidth={2} aria-hidden="true" />
-              </span>
-              <h3 className="text-[22px] mb-3">Our own products</h3>
-              <p className="text-slate leading-relaxed mb-4">
-                We also build online products of our own, each one aimed at a specific, real problem.
-              </p>
-              <ul className="space-y-2 text-sm text-navy">
-                <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-cobalt" />
-                  One clear problem per product
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-cobalt" />
-                  Earnings that fund our community work
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        {/* Social Media Links */}
-        <div className="mb-20">
-          <div className="text-center mb-10">
-            <span className="eyebrow">
-              Social
-            </span>
-            <h2 className="text-[28px] sm:text-[32px] mt-2">
-              Follow <span className="highlight">Our Work</span>
-            </h2>
-          </div>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {socialLinks.map((social, i) => (
-              <a
-                key={i}
-                href={social.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="card card-interactive p-6 flex items-start gap-4"
-              >
-                <div className="icon-tile">
-                  {social.icon}
-                </div>
-                <div>
-                  <h3 className="text-base">{social.name}</h3>
-                  <p className="text-slate text-sm mt-1 leading-relaxed">{social.description}</p>
-                </div>
-              </a>
-            ))}
-          </div>
-        </div>
-
-        {/* ─── Team Section Placeholder (Commented out for future expansion) ─── */}
-        {/*
-        <div className="mb-20">
-          <div className="text-center mb-12">
-            <span className="eyebrow">Founders</span>
-            <h2 className="text-[28px] sm:text-[32px] mt-2">Meet the <span className="highlight">Team</span></h2>
-          </div>
-
-          <div className="grid sm:grid-cols-3 gap-8">
-            <div className="glass-card rounded-2xl p-6 text-center">
-              <div className="w-20 h-20 rounded-full bg-neon-blue/10 border border-neon-blue/30 mx-auto mb-4 flex items-center justify-center font-bold text-xl text-neon-blue">RKS</div>
-              <h3 className="text-lg font-bold text-white">Rohail Khan Shinwari</h3>
-              <p className="text-xs text-neon-blue mb-2">Co-Founder & Backend Lead</p>
-              <p className="text-xs text-zinc-400">Python, Django, REST API, AI Automations</p>
-            </div>
-
-            <div className="glass-card rounded-2xl p-6 text-center">
-              <div className="w-20 h-20 rounded-full bg-neon-purple/10 border border-neon-purple/30 mx-auto mb-4 flex items-center justify-center font-bold text-xl text-neon-purple">IK</div>
-              <h3 className="text-lg font-bold text-white">Ishmal Khalid</h3>
-              <p className="text-xs text-neon-purple mb-2">Co-Founder & Fullstack Developer</p>
-              <p className="text-xs text-zinc-400">Node.js, Express, REST API, AI Automations</p>
-            </div>
-
-            <div className="glass-card rounded-2xl p-6 text-center">
-              <div className="w-20 h-20 rounded-full bg-neon-magenta/10 border border-neon-magenta/30 mx-auto mb-4 flex items-center justify-center font-bold text-xl text-neon-magenta">MM</div>
-              <h3 className="text-lg font-bold text-white">Muhammad Musa</h3>
-              <p className="text-xs text-neon-magenta mb-2">Co-Founder & Fullstack Developer</p>
-              <p className="text-xs text-zinc-400">Node.js, Express, REST API, AI Automations</p>
-            </div>
-          </div>
-        </div>
-        */}
-
+          <span className="card-node" aria-hidden="true" />
+        </Reveal>
       </div>
     </section>
 
-    <ContactSection source="about" className="bg-cream" />
+    {/* ─── Founders: navy profile cards, as on the home page ─── */}
+    <section className="framed bg-grain relative bg-cream px-6 py-16 sm:py-24">
+      <div className="mx-auto max-w-[1120px]">
+        <Intro label="The team" index="01">
+          Meet the <span className="highlight">Founders</span>
+        </Intro>
+
+        <StaggerIn as="ul" className="grid sm:grid-cols-3 gap-6 sm:gap-8">
+          {teamMembers.map((member) => (
+            <li key={member.name} className="card-navy p-8 text-center">
+              <div className="relative mx-auto mb-6 h-24 w-24">
+                <span className="absolute -inset-1.5 rounded-full border-2 border-amber" aria-hidden="true" />
+                <span className="avatar-orbit" aria-hidden="true" />
+                <div className="flex h-full w-full items-center justify-center rounded-full bg-white/10">
+                  <span className="font-heading text-[28px] text-white/80" aria-hidden="true">{initials(member.name)}</span>
+                </div>
+              </div>
+              <h3 className="text-[22px] mb-5">{member.name}</h3>
+              <span className="text-xs font-medium uppercase tracking-widest text-white/50 mb-3 block">Skills</span>
+              <div className="flex flex-wrap justify-center gap-2">
+                {member.skills.map((skill) => (
+                  <span key={skill} className="chip-navy">{skill}</span>
+                ))}
+              </div>
+              <span className="text-xs font-medium uppercase tracking-widest text-white/50 mt-6 mb-3 block">Connect on</span>
+              <div className="flex justify-center gap-3">
+                {[["GitHub", member.github], ["LinkedIn", member.linkedin]].map(([label, href]) => (
+                  <a
+                    key={label}
+                    href={href.trim()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="navy-link arrow-link"
+                  >
+                    {label}
+                    <ArrowUpRight size={16} strokeWidth={2} aria-hidden="true" />
+                  </a>
+                ))}
+              </div>
+            </li>
+          ))}
+        </StaggerIn>
+      </div>
+    </section>
+
+    {/* ─── What we do ─── */}
+    <section className="framed relative bg-white px-6 py-16 sm:py-24">
+      <div className="mx-auto max-w-[1120px]">
+        <Intro label="Our work" index="02">
+          What We <span className="highlight">Do</span>
+        </Intro>
+
+        <StaggerIn className="grid sm:grid-cols-2 gap-8">
+          {work.map(({ icon: Icon, title, body, points }, i) => (
+            <div key={title} className="card card-lift overflow-hidden p-8 sm:p-10">
+              <span className="card-dots" aria-hidden="true" />
+              <span className="ghost-numeral" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+              <span className="icon-tile icon-tile-ring mb-6">
+                <Icon size={24} strokeWidth={2} aria-hidden="true" />
+              </span>
+              <h3 className="text-[22px] mb-3">{title}</h3>
+              <p className="text-slate leading-relaxed mb-6">{body}</p>
+              <ul className="space-y-3 text-sm text-navy">
+                {points.map((point) => (
+                  <li key={point} className="flex items-center gap-3">
+                    <span className="node-bullet" aria-hidden="true" />
+                    {point}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </StaggerIn>
+      </div>
+    </section>
+
+    {/* ─── Social ─── */}
+    <section className="framed bg-grain relative bg-cream px-6 py-16 sm:py-24">
+      <div className="mx-auto max-w-[1120px]">
+        <Intro label="Social" index="03">
+          Follow <span className="highlight">Our Work</span>
+        </Intro>
+
+        <StaggerIn className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {socialLinks.map((social) => (
+            <a
+              key={social.name}
+              href={social.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="card card-lift overflow-hidden p-6 flex items-start gap-4"
+            >
+              <span className="card-dots" aria-hidden="true" />
+              <div className="icon-tile icon-tile-ring">
+                {social.icon}
+              </div>
+              <div className="flex-1">
+                <h3 className="text-base">{social.name}</h3>
+                <p className="text-slate text-sm mt-1 leading-relaxed">{social.description}</p>
+              </div>
+              <span className="card-arrow shrink-0" aria-hidden="true">
+                <ArrowRight size={18} strokeWidth={2} />
+              </span>
+            </a>
+          ))}
+        </StaggerIn>
+      </div>
+    </section>
+
+    {/* ─── Team Section Placeholder (Commented out for future expansion) ─── */}
+
+    <ContactSection source="about" index="04" className="bg-white" />
     </>
   );
 }
