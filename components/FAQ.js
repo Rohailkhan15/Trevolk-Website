@@ -23,13 +23,13 @@ export function FAQList({ faqs }) {
       {faqs.map((faq, i) => (
         <details key={faq.question} className="faq-item card group">
           <summary className="flex cursor-pointer list-none items-center gap-4 p-5 sm:p-6 rounded-card">
-            <span className="hidden sm:inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-tint text-xs font-medium text-cobalt">
+            <span className="hidden sm:inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-amber-tint text-xs font-medium text-navy">
               {String(i + 1).padStart(2, "0")}
             </span>
             <span className="flex-1 text-left text-sm sm:text-base font-semibold leading-snug text-navy group-hover:text-cobalt transition-colors">
               {faq.question}
             </span>
-            <span className="faq-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-button text-cobalt transition-colors">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-button text-cobalt transition-colors group-hover:bg-blue-tint">
               <Plus className="faq-icon" size={20} strokeWidth={2} aria-hidden="true" />
             </span>
           </summary>
