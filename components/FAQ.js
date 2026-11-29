@@ -23,7 +23,7 @@ export function FAQList({ faqs }) {
       {faqs.map((faq, i) => (
         <details key={faq.question} className="faq-item card group">
           <summary className="flex cursor-pointer list-none items-center gap-4 p-5 sm:p-6 rounded-card">
-            <span className="hidden sm:inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-tint text-xs font-medium text-cobalt">
+            <span className="hidden sm:inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-amber-tint text-xs font-medium text-navy transition-colors duration-300 group-hover:bg-amber group-open:bg-amber">
               {String(i + 1).padStart(2, "0")}
             </span>
             <span className="flex-1 text-left text-sm sm:text-base font-semibold leading-snug text-navy group-hover:text-cobalt transition-colors">
