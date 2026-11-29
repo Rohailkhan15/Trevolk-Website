@@ -3,6 +3,7 @@ import Link from "next/link";
 import Logo from "@/components/Logo";
 import SiteFooter from "@/components/SiteFooter";
 import NavCta from "@/components/NavCta";
+import Spotlight from "@/components/Spotlight";
 import "./globals.css";
 
 const heading = Plus_Jakarta_Sans({
@@ -55,6 +56,7 @@ function Navbar() {
           <NavCta />
         </div>
       </nav>
+      <span className="scroll-progress" aria-hidden="true" />
     </header>
   );
 }
@@ -69,6 +71,7 @@ export default function RootLayout({ children }) {
         <Navbar />
         <main className="flex-1">{children}</main>
         <SiteFooter />
+        <Spotlight />
       </body>
     </html>
   );

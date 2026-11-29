@@ -33,7 +33,7 @@ const intros = {
 
 export default function ContactSection({ index, source = "home", className = "bg-white" }) {
   return (
-    <section id="contact" className={`relative scroll-mt-20 py-16 sm:py-24 px-6 ${className}`}>
+    <section id="contact" className={`framed relative scroll-mt-20 py-16 sm:py-24 px-6 ${className}`}>
       <div className="max-w-[1120px] mx-auto">
         {index && <SectionLabel label="Contact us" index={index} className="mb-12" />}
 
@@ -79,7 +79,7 @@ export default function ContactSection({ index, source = "home", className = "bg
             </ul>
           </Reveal>
 
-          <Reveal delay={120}>
+          <Reveal delay={120} className="form-frame">
             <ContactForm source={source} />
           </Reveal>
         </div>

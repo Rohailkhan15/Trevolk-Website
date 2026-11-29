@@ -1,45 +1,57 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
+import { animate, inView } from "motion";
 
-/* Counts up to `value` once it scrolls into view. Shows the final value without JS or with reduced motion. */
-export default function StatCounter({ value, prefix = "", suffix = "", duration = 1400 }) {
-  const ref = useRef(null);
-  const [display, setDisplay] = useState(value);
+/*
+ * Counts up to `value` once the number scrolls into view.
+ * The server renders the final value, so it reads correctly without JS,
+ * for search engines, and with reduced motion. An invisible copy of the
+ * final value holds the width, so the count never nudges the layout.
+ */
+export default function StatCounter({ value, prefix = "", suffix = "", duration = 0.5 }) {
+  const numRef = useRef(null);
 
   useEffect(() => {
-    const el = ref.current;
+    const el = numRef.current;
     if (!el) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    let raf = 0;
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        io.disconnect();
-        const start = performance.now();
-        const step = (now) => {
-          const t = Math.min(1, (now - start) / duration);
-          const eased = 1 - Math.pow(1 - t, 3);
-          setDisplay(Math.round(value * eased));
-          if (t < 1) raf = requestAnimationFrame(step);
-        };
-        setDisplay(0);
-        raf = requestAnimationFrame(step);
+    // Already on screen when the page loads (say, a reload halfway down): leave the final value alone.
+    const r = el.getBoundingClientRect();
+    if (r.top < window.innerHeight && r.bottom > 0) return;
+
+    el.textContent = "0";
+    let controls;
+    const stop = inView(
+      el,
+      () => {
+        controls = animate(0, value, {
+          duration,
+          ease: [0.2, 0.7, 0.2, 1],
+          onUpdate: (v) => {
+            el.textContent = String(Math.round(v));
+          },
+        });
+        stop();
       },
-      { threshold: 0.6 }
+      { amount: 0.6 }
     );
-    io.observe(el);
+
     return () => {
-      io.disconnect();
-      cancelAnimationFrame(raf);
+      stop();
+      controls?.stop();
+      el.textContent = String(value);
     };
   }, [value, duration]);
 
   return (
-    <span ref={ref}>
+    <span className="tabular-nums">
       {prefix}
-      {display}
+      <span className="inline-grid">
+        <span className="invisible col-start-1 row-start-1" aria-hidden="true">{value}</span>
+        <span ref={numRef} className="col-start-1 row-start-1 text-right">{value}</span>
+      </span>
       {suffix}
     </span>
   );
