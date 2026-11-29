@@ -1,12 +1,9 @@
-import { Workflow, MessagesSquare, MonitorSmartphone, BarChart3, Mail, CalendarCheck, Database, Bot, Search, Smartphone, FileText, LineChart } from "lucide-react";
-
 /*
  * Made, not sourced: a small visual at the top of each service card, picked
  * from the service name so new Sanity services get one with no new asset.
- * Nothing in it claims a real result.
- *
- * TEMPORARY: three directions (diagram, orbit, window) so Rohail can compare
- * them on the preview. Keep one, delete the rest.
+ * A blueprint-style diagram: automation (the fallback for any name that
+ * matches nothing else), chat/support, web, or data. Nothing in it claims a
+ * real result.
  */
 export function serviceKind(name = "") {
   if (/chat|support|bot|assistant/i.test(name)) return "chat";
@@ -15,7 +12,7 @@ export function serviceKind(name = "") {
   return "flow";
 }
 
-/* ─── A: blueprint diagram ─── */
+
 function Diagram({ kind }) {
   const node = "sv-node";
   return (
@@ -78,95 +75,6 @@ function Diagram({ kind }) {
   );
 }
 
-/* ─── B: navy orbit with an Amber core and three related satellites ─── */
-const ORBIT = {
-  flow: [Workflow, [Mail, CalendarCheck, Database]],
-  chat: [MessagesSquare, [Bot, Smartphone, Mail]],
-  web: [MonitorSmartphone, [Search, Smartphone, FileText]],
-  data: [BarChart3, [Database, LineChart, FileText]],
-};
-
-function Orbit({ kind }) {
-  const [Core, sats] = ORBIT[kind];
-  return (
-    <div className="sv-orbit-panel" aria-hidden="true">
-      <div className="line-grid pointer-events-none absolute inset-0" style={{ "--grid-color": "rgba(255, 255, 255, 0.06)" }} />
-      <span className="sv-ring sv-ring--outer" />
-      <span className="sv-ring sv-ring--inner" />
-      <div className="sv-orbit-spin">
-        {sats.map((Icon, i) => (
-          <span key={i} className={`sv-sat sv-sat--${i}`}>
-            <Icon size={16} strokeWidth={2} />
-          </span>
-        ))}
-      </div>
-      <span className="sv-core">
-        <Core size={24} strokeWidth={2} />
-      </span>
-    </div>
-  );
-}
-
-/* ─── C: a small app window, the same frame as the portfolio cards ─── */
-function Window({ kind }) {
-  return (
-    <div className="bp" aria-hidden="true">
-      <div className="bp-bar">
-        <span className="bp-dot" />
-        <span className="bp-dot" />
-        <span className="bp-dot" />
-        <span className="bp-url">trevolk.app</span>
-      </div>
-      <div className="bp-screen">
-        {kind === "flow" && (
-          <div className="flex h-full items-center justify-between gap-3">
-            <div className="sv-box"><div className="bp-line w-3/4" /></div>
-            <span className="sv-link" />
-            <div className="sv-box sv-box--amber"><Workflow size={18} strokeWidth={2} /></div>
-            <span className="sv-link" />
-            <div className="flex flex-col gap-2">
-              <div className="sv-box"><div className="bp-line w-2/3" /></div>
-              <div className="sv-box"><div className="bp-line w-1/2" /></div>
-            </div>
-          </div>
-        )}
-        {kind === "chat" && (
-          <div className="flex h-full flex-col justify-end gap-2">
-            <div className="bp-bubble w-[55%]" />
-            <div className="bp-bubble bp-bubble--out w-[48%]" />
-            <div className="bp-typing self-start">
-              {[0, 1, 2].map((i) => <span key={i} style={{ "--i": i }} />)}
-            </div>
-          </div>
-        )}
-        {kind === "web" && (
-          <>
-            <div className="bp-line bp-line--strong mb-3 w-[46%]" />
-            <div className="bp-line mb-2 w-[40%]" />
-            <div className="bp-line mb-4 w-[30%]" />
-            <div className="bp-pill" />
-            <div className="bp-float">
-              <div className="mb-2 h-6 rounded bg-blue-tint" />
-              <div className="bp-line w-2/3" />
-            </div>
-          </>
-        )}
-        {kind === "data" && (
-          <>
-            <div className="bp-line bp-line--strong mb-4 w-24" />
-            <div className="bp-bars w-[55%]">
-              {[38, 56, 44, 70, 92, 64].map((h, i) => <span key={i} style={{ "--h": `${h}%`, "--i": i }} />)}
-            </div>
-          </>
-        )}
-      </div>
-    </div>
-  );
-}
-
-export default function ServiceVisual({ name, variant = "diagram" }) {
-  const kind = serviceKind(name);
-  if (variant === "orbit") return <Orbit kind={kind} />;
-  if (variant === "window") return <Window kind={kind} />;
-  return <Diagram kind={kind} />;
+export default function ServiceVisual({ name }) {
+  return <Diagram kind={serviceKind(name)} />;
 }

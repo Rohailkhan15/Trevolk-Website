@@ -92,7 +92,7 @@ export default async function ServicesPage() {
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               {services.map((service, i) => (
-                <ServiceCard key={i} service={service} index={i} tall />
+                <ServiceCard key={i} service={service} />
               ))}
             </div>
           </>
