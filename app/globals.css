@@ -13,6 +13,7 @@
   --color-highlighter: #F7C45C;
   --color-amber-tint: #FEF3DC;
   --color-border: #E3E8F0;
+  --breakpoint-wide: 90rem;
   --radius-button: 12px;
   --radius-card: 16px;
   --shadow-card: 0 4px 16px rgba(11, 27, 58, 0.06);
@@ -568,6 +569,12 @@
 
 @media (min-width: 1280px) {
   .hero-scene { --scale: 0.98; }
+}
+
+/* From 1440px the headline gets a wide column for two lines, so the scene
+   sits in a fixed 460px column at a slightly smaller scale. */
+@media (min-width: 1440px) {
+  .hero-scene { --scale: 0.86; }
 }
 
 .hs-viewport {
