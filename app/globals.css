@@ -1339,6 +1339,12 @@
   transition: color 0.3s ease;
 }
 
+/* Amber icon tiles with a navy icon on the cream band */
+.marquee-item .icon-tile {
+  background: var(--color-amber);
+  color: var(--color-navy);
+}
+
 .marquee-item:nth-child(even) {
   color: transparent;
   -webkit-text-stroke: 1px rgba(11, 27, 58, 0.45);
