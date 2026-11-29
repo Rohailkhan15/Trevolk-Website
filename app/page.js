@@ -161,8 +161,8 @@ function ServicesSection({ services }) {
         {services.length > 0 ? (
           <StaggerIn className="grid gap-8 md:grid-cols-2">
             {services.map((service, i) => (
-              <div key={i}>
-                <ServiceCard service={service} index={i} />
+              <div key={i} className="h-full">
+                <ServiceCard service={service} />
               </div>
             ))}
           </StaggerIn>

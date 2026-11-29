@@ -2,22 +2,13 @@
 
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { X, ArrowRight, Workflow, MessagesSquare, MonitorSmartphone, BarChart3 } from "lucide-react";
+import ServiceVisual from "@/components/ServiceVisual";
+import { X, ArrowRight } from "lucide-react";
 
-// Pick a Lucide icon from the service name, so new Sanity services get one without a code change.
-function ServiceIcon({ name = "" }) {
-  const props = { size: 22, strokeWidth: 2, "aria-hidden": true };
-  if (/chat|support|bot|assistant/i.test(name)) return <MessagesSquare {...props} />;
-  if (/web|site|store|shop|landing/i.test(name)) return <MonitorSmartphone {...props} />;
-  if (/data|report|analytic/i.test(name)) return <BarChart3 {...props} />;
-  return <Workflow {...props} />;
-}
-
-export default function ServiceCard({ service, index, tall = false }) {
+export default function ServiceCard({ service }) {
   const [isOpen, setIsOpen] = useState(false);
 
   const keywords = (service.keywords || []).filter(Boolean);
-  const number = String(index + 1).padStart(2, "0");
 
   // Lock body scroll + close on Escape while the modal is open
   useEffect(() => {
@@ -35,7 +26,7 @@ export default function ServiceCard({ service, index, tall = false }) {
 
   return (
     <>
-      {/* Card — fixed height, content clamped so long text never resizes it */}
+      {/* Card: diagram, name with arrow, three-line description, keywords. Grows with its row so nothing is squeezed. */}
       <div
         role="button"
         tabIndex={0}
@@ -48,34 +39,24 @@ export default function ServiceCard({ service, index, tall = false }) {
             setIsOpen(true);
           }
         }}
-        className={`card card-lift p-8 group flex flex-col w-full overflow-hidden cursor-pointer ${
-          tall ? "h-[25.2rem]" : "h-[24rem]"
-        }`}
+        className="card card-lift p-8 group flex flex-col w-full h-full overflow-hidden cursor-pointer [&>*]:shrink-0"
       >
-        {/* Pointer-lit dot pattern and a large outlined number behind the content */}
         <span className="card-dots" aria-hidden="true" />
-        <span className="ghost-numeral" aria-hidden="true">{number}</span>
 
-        {/* Icon, service number and arrow */}
-        <div className="flex items-center gap-4 mb-6">
-          <span className="icon-tile icon-tile-ring">
-            <ServiceIcon name={service.name} />
-          </span>
-          <span className="eyebrow text-xs">
-            SERVICE {number}
-          </span>
-          <span className="card-arrow ml-auto" aria-hidden="true">
+        <div className="mb-6">
+          <ServiceVisual name={service.name} />
+        </div>
+        <div className="mb-3 flex items-start gap-4">
+          <h3 className="text-[22px] group-hover:text-cobalt transition-colors line-clamp-3">
+            {service.name}
+          </h3>
+          <span className="card-arrow ml-auto shrink-0" aria-hidden="true">
             <ArrowRight size={18} strokeWidth={2} />
           </span>
         </div>
 
-        {/* Name */}
-        <h3 className="text-[22px] mb-3 group-hover:text-cobalt transition-colors line-clamp-2">
-          {service.name}
-        </h3>
-
-        {/* Description — clamped to keep the card size constant */}
-        <p className="text-slate leading-relaxed mb-6 line-clamp-4">
+        {/* Description, three lines on the card; the full text is in the modal */}
+        <p className="text-slate leading-relaxed mb-6 line-clamp-3">
           {service.description}
         </p>
 
