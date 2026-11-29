@@ -67,7 +67,7 @@ function FamilyBand({ family, tone }) {
         </h2>
         <p className="max-w-2xl text-slate text-base sm:text-lg mb-10">{family.line}</p>
 
-        <StaggerIn className={`grid md:grid-cols-2 gap-8 ${family.services.length === 4 ? "" : "lg:grid-cols-3"}`}>
+        <StaggerIn className={`grid grid-cols-1 md:grid-cols-2 gap-8 ${family.services.length === 4 ? "" : "lg:grid-cols-3"}`}>
           {family.services.map((service) => (
             <div key={service.name} className="h-full">
               <ServiceCard service={service} eyebrow={family.title} />
