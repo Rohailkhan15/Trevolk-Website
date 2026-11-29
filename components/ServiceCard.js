@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { X, ArrowRight, Workflow, MessagesSquare, MonitorSmartphone, BarChart3 } from "lucide-react";
 
 // Pick a Lucide icon from the service name, so new Sanity services get one without a code change.
@@ -91,7 +92,9 @@ export default function ServiceCard({ service, index, tall = false }) {
       </div>
 
       {/* Details modal */}
-      {isOpen && (
+      {/* Rendered on <body> so a transformed card wrapper (scroll reveal) cannot pull it off centre */}
+      {isOpen &&
+        createPortal(
         <div
           className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
           role="dialog"
@@ -145,8 +148,9 @@ export default function ServiceCard({ service, index, tall = false }) {
               </div>
             )}
           </div>
-        </div>
-      )}
+        </div>,
+          document.body
+        )}
     </>
   );
 }

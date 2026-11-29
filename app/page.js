@@ -36,10 +36,10 @@ async function safeFetch(query, fallback) {
 }
 
 /* Shared left-aligned section intro: label row, heading, sub-line, optional link */
-function SectionIntro({ label, index, title, sub, link }) {
+function SectionIntro({ label, title, sub, link }) {
   return (
     <div className="mb-12 sm:mb-16">
-      <SectionLabel label={label} index={index} className="mb-8" />
+      <SectionLabel label={label} className="mb-8" />
       <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <Reveal className="max-w-2xl">
           <h2 className="text-[28px] sm:text-[40px] leading-tight mb-4">{title}</h2>
@@ -153,7 +153,6 @@ function ServicesSection({ services }) {
       <div className="mx-auto max-w-[1120px]">
         <SectionIntro
           label="What we do"
-          index="01"
           title={<>Our <span className="highlight">Services</span></>}
           sub="Most of what we build is automation. When a business needs a home online to go with it, we build the website too."
           link={{ href: "/services", label: "See all services" }}
@@ -185,7 +184,6 @@ function PortfolioSection({ projects }) {
       <div className="mx-auto max-w-[1120px]">
         <SectionIntro
           label="What We Have Built"
-          index="02"
           title={<>Our <span className="highlight">Portfolio</span></>}
           sub="Things we've shipped, with links to the live version or the code."
           link={{ href: "/portfolio", label: "See full portfolio" }}
@@ -194,7 +192,7 @@ function PortfolioSection({ projects }) {
         {projects.length > 0 ? (
           <StaggerIn className="grid gap-8 md:grid-cols-2">
             {projects.map((project, i) => (
-              <div key={i}>
+              <div key={i} className="h-full">
                 <ProjectCard project={project} index={i} tall />
               </div>
             ))}
@@ -223,7 +221,6 @@ function HowItWorksSection() {
       <div className="mx-auto max-w-[1120px]">
         <SectionIntro
           label="Our process"
-          index="03"
           title={<>How it <span className="highlight">works</span></>}
           sub="Three steps, no surprises. Usually 1 to 2 weeks from start to finish."
         />
@@ -271,7 +268,7 @@ function WhyChooseUsSection() {
   return (
     <section id="why-us" className="framed bg-grain relative bg-cream px-6 py-16 sm:py-24">
       <div className="mx-auto max-w-[1120px]">
-        <SectionLabel label="Why Trevolk" index="04" className="mb-12" />
+        <SectionLabel label="Why Trevolk" className="mb-12" />
 
         <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
           <Reveal>
@@ -329,7 +326,6 @@ function ExpertsSection() {
       <div className="mx-auto max-w-[1120px]">
         <SectionIntro
           label="Our team"
-          index="05"
           title={<>Meet our <span className="highlight">Experts</span></>}
           sub="The people who plan, build, and look after your automations."
           link={{ href: "/about", label: "More about us" }}
@@ -403,7 +399,7 @@ function FAQSection() {
     <section id="faqs" className="framed bg-grain relative overflow-hidden bg-cream px-6 py-16 sm:py-24">
       <span className="faq-glyph hidden lg:block" style={{ fontSize: 420, left: "max(8px, calc(50% - 600px))", bottom: -30 }} aria-hidden="true">?</span>
       <div className="relative mx-auto max-w-[1120px]">
-        <SectionLabel label="Questions" index="06" className="mb-12" />
+        <SectionLabel label="Questions" className="mb-12" />
         <div className="grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
           <Reveal>
             <h2 className="mb-4 text-[28px] leading-tight sm:text-[40px]">
@@ -440,7 +436,7 @@ export default async function Home() {
       <WhyChooseUsSection />
       <ExpertsSection />
       <FAQSection />
-      <ContactSection index="07" />
+      <ContactSection />
     </>
   );
 }

@@ -350,13 +350,6 @@
   flex-shrink: 0;
 }
 
-.section-label .index {
-  margin-left: auto;
-  font-size: 14px;
-  font-variant-numeric: tabular-nums;
-  color: var(--color-slate);
-}
-
 .on-navy .section-label {
   border-color: rgba(255, 255, 255, 0.12);
 }
@@ -986,7 +979,7 @@
 .card-node {
   position: absolute;
   right: 20px;
-  bottom: 20px;
+  bottom: 12px;
   width: 44px;
   height: 2px;
   border-radius: 9999px;
@@ -1327,47 +1320,84 @@
   to { transform: translateX(-100%); }
 }
 
-.marquee-item {
+/* ─── Marquee rows ─── */
+.marquee-track--reverse {
+  animation-direction: reverse;
+}
+
+.mq-rows .marquee {
+  --gap: 32px;
+}
+
+.mq-rule {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 12px;
+  height: 1px;
+  background: rgba(11, 27, 58, 0.08);
+}
+
+.mq-rule--bottom {
+  top: auto;
+  bottom: 12px;
+}
+
+.mq-row-word {
   display: inline-flex;
   align-items: center;
-  gap: 16px;
+  gap: 20px;
   white-space: nowrap;
   font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: clamp(22px, 3vw, 34px);
+  font-weight: 800;
+  font-size: clamp(24px, 3.4vw, 44px);
+  line-height: 1.25;
+  letter-spacing: -0.03em;
   color: var(--color-navy);
-  transition: color 0.3s ease;
+  transition: color 0.3s ease, -webkit-text-stroke-color 0.3s ease;
 }
 
-.marquee-item:nth-child(even) {
+.mq-row-word:hover {
+  color: var(--color-cobalt);
+}
+
+.mq-row-word--outline {
   color: transparent;
-  -webkit-text-stroke: 1px rgba(11, 27, 58, 0.45);
+  -webkit-text-stroke: 1.2px rgba(37, 99, 235, 0.6);
 }
 
-.marquee-sep {
-  width: 28px;
-  height: 2px;
+.mq-row-word--outline:hover {
+  color: transparent;
+  -webkit-text-stroke-color: var(--color-cobalt);
+}
+
+.mq-row-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 0.78em;
+  height: 0.78em;
   border-radius: 9999px;
-  background: #c7d6f7;
-  transform: rotate(-35deg);
-  position: relative;
-  flex-shrink: 0;
+  background: var(--color-amber);
+  color: var(--color-navy);
+  transition: transform 0.4s ease;
 }
 
-.marquee-sep::before,
-.marquee-sep::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  width: 7px;
-  height: 7px;
+.mq-row-icon svg {
+  width: 52%;
+  height: 52%;
+}
+
+.mq-row-word:hover .mq-row-icon {
+  transform: rotate(-15deg) scale(1.08);
+}
+
+.mq-row-dot {
+  width: 0.22em;
+  height: 0.22em;
   border-radius: 9999px;
-  translate: 0 -50%;
-  background: var(--color-cobalt);
+  background: var(--color-amber);
 }
-
-.marquee-sep::before { left: -3px; }
-.marquee-sep::after { right: -3px; }
 
 /* ─── Light cards: big ghost number and pointer-lit dot pattern ─── */
 .ghost-numeral {
@@ -1784,6 +1814,10 @@
 
   .marquee-track[aria-hidden="true"] {
     display: none;
+  }
+
+  .mq-row-word:hover .mq-row-icon {
+    transform: none;
   }
 
   .marquee {
