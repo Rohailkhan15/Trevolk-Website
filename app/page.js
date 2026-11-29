@@ -60,21 +60,21 @@ function SectionIntro({ label, title, sub, link }) {
 
 function HeroSection() {
   return (
-    <section id="hero" className="framed bg-grain relative flex min-h-[100svh] items-center overflow-hidden bg-cream pt-20">
+    <section id="hero" className="framed bg-grain relative flex min-h-[100svh] items-center overflow-hidden bg-cream pt-20 lg:items-stretch">
       {/* Two soft colour fields drift behind the scene, over a fine blueprint grid */}
       <div className="hero-field hero-field--cobalt" aria-hidden="true" />
       <div className="hero-field hero-field--amber" aria-hidden="true" />
       <div className="line-grid pointer-events-none absolute inset-0" aria-hidden="true" />
       <div className="dot-grid pointer-events-none absolute inset-0" aria-hidden="true" />
 
-      <div className="relative z-10 mx-auto grid w-full max-w-[1120px] items-center gap-8 px-6 py-12 lg:grid-cols-[1fr_1.05fr] lg:gap-4 lg:py-0">
-        <div className="text-center lg:text-left">
+      <div className="relative z-10 mx-auto grid w-full max-w-[1120px] items-center gap-8 px-6 py-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:min-h-[calc(100svh-5rem)] lg:gap-4 lg:gap-x-12 lg:py-0 wide:max-w-[1360px] wide:grid-cols-[minmax(0,1fr)_420px] wide:gap-x-4">
+        <div className="text-center lg:self-end lg:pb-14 lg:pt-10 lg:text-left">
           <span className="badge animate-fade-in-up gap-2 border border-amber/30" style={{ opacity: 0 }}>
             <span className="live-dot" aria-hidden="true" />
             AI automations · Web development
           </span>
 
-          <h1 className="animate-fade-in-up delay-100 mt-6 mb-6 text-[36px] tracking-tight sm:text-5xl lg:text-[56px] lg:leading-[1.1]" style={{ opacity: 0 }}>
+          <h1 className="animate-fade-in-up delay-100 mt-6 mb-6 text-[36px] tracking-tight sm:text-5xl lg:text-[44px] lg:leading-[1.1] xl:text-[48px] wide:text-[54px]" style={{ opacity: 0 }}>
             We build AI automations that take <span className="highlight hero-highlight">repetitive work</span> off your plate
           </h1>
 
