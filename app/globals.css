@@ -986,7 +986,7 @@
 .card-node {
   position: absolute;
   right: 20px;
-  bottom: 20px;
+  bottom: 12px;
   width: 44px;
   height: 2px;
   border-radius: 9999px;
@@ -1327,159 +1327,38 @@
   to { transform: translateX(-100%); }
 }
 
-.marquee-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 16px;
-  white-space: nowrap;
-  font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: clamp(22px, 3vw, 34px);
-  color: var(--color-navy);
-  transition: color 0.3s ease;
-}
-
-/* Amber icon tiles with a navy icon on the cream band */
-.marquee-item .icon-tile {
-  background: var(--color-amber);
-  color: var(--color-navy);
-}
-
-.marquee-item:nth-child(even) {
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(11, 27, 58, 0.45);
-}
-
-.marquee-sep {
-  width: 28px;
-  height: 2px;
-  border-radius: 9999px;
-  background: #c7d6f7;
-  transform: rotate(-35deg);
-  position: relative;
-  flex-shrink: 0;
-}
-
-.marquee-sep::before,
-.marquee-sep::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  width: 7px;
-  height: 7px;
-  border-radius: 9999px;
-  translate: 0 -50%;
-  background: var(--color-cobalt);
-}
-
-.marquee-sep::before { left: -3px; }
-.marquee-sep::after { right: -3px; }
-
-/* ─── Marquee design options (TEMPORARY: keep one) ─── */
+/* ─── Marquee rows ─── */
 .marquee-track--reverse {
   animation-direction: reverse;
 }
 
-/* A: crossed tapes */
-.mq-tape {
-  position: relative;
-  width: 112%;
-  margin-left: -6%;
+.mq-rows .marquee {
+  --gap: 32px;
 }
 
-.mq-tape--amber {
-  background: var(--color-amber);
-  padding: 14px 0;
-  transform: rotate(4deg);
-}
-
-.mq-tape--navy {
-  z-index: 1;
-  margin-top: -80px;
-  background: var(--color-navy);
-  padding: 22px 0;
-  transform: rotate(-3deg);
-  box-shadow: 0 24px 48px -24px rgba(11, 27, 58, 0.55);
-}
-
-.mq-tape .marquee {
-  mask-image: none;
-}
-
-.mq-tape-small {
-  display: inline-flex;
-  align-items: center;
-  gap: 24px;
-  white-space: nowrap;
-  font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: 15px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--color-navy);
-}
-
-.mq-star {
-  font-size: 14px;
-}
-
-.mq-tape-big {
-  display: inline-flex;
-  align-items: center;
-  gap: 28px;
-  white-space: nowrap;
-  font-family: var(--font-heading);
-  font-weight: 800;
-  font-size: clamp(32px, 5vw, 64px);
-  letter-spacing: -0.02em;
-  color: #fff;
-  transition: color 0.3s ease;
-}
-
-.mq-outline-light {
-  color: transparent;
-  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.7);
-}
-
-.mq-tape-big:hover {
-  color: var(--color-amber);
-  -webkit-text-stroke: 0;
-}
-
-.mq-inline-icon {
-  width: 0.62em;
-  height: 0.62em;
-  transition: transform 0.4s ease;
-}
-
-.mq-tape-big:hover .mq-inline-icon {
-  transform: rotate(-12deg) scale(1.15);
-}
-
-/* B: two big rows on cream */
 .mq-rule {
   position: absolute;
   left: 0;
   right: 0;
-  top: 20px;
+  top: 12px;
   height: 1px;
   background: rgba(11, 27, 58, 0.08);
 }
 
 .mq-rule--bottom {
   top: auto;
-  bottom: 20px;
+  bottom: 12px;
 }
 
 .mq-row-word {
   display: inline-flex;
   align-items: center;
-  gap: 32px;
+  gap: 20px;
   white-space: nowrap;
   font-family: var(--font-heading);
   font-weight: 800;
-  font-size: clamp(36px, 6.5vw, 88px);
-  line-height: 1.05;
+  font-size: clamp(24px, 3.4vw, 44px);
+  line-height: 1.25;
   letter-spacing: -0.03em;
   color: var(--color-navy);
   transition: color 0.3s ease, -webkit-text-stroke-color 0.3s ease;
@@ -1491,7 +1370,7 @@
 
 .mq-row-word--outline {
   color: transparent;
-  -webkit-text-stroke: 1.5px rgba(37, 99, 235, 0.55);
+  -webkit-text-stroke: 1.2px rgba(37, 99, 235, 0.6);
 }
 
 .mq-row-word--outline:hover {
@@ -1525,63 +1404,6 @@
   height: 0.22em;
   border-radius: 9999px;
   background: var(--color-amber);
-}
-
-/* C: navy chips */
-.mq-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  white-space: nowrap;
-  padding: 10px 26px 10px 10px;
-  border-radius: 9999px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(255, 255, 255, 0.06);
-  font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: clamp(18px, 2.2vw, 26px);
-  color: #fff;
-  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
-}
-
-.mq-chip--ghost {
-  background: transparent;
-  color: rgba(255, 255, 255, 0.7);
-  border-style: dashed;
-}
-
-.mq-chip:hover {
-  background: var(--color-amber);
-  border-color: var(--color-amber);
-  color: var(--color-navy);
-  transform: translateY(-3px);
-}
-
-.mq-chip-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 9999px;
-  background: var(--color-amber);
-  color: var(--color-navy);
-  transition: background-color 0.3s ease, color 0.3s ease;
-}
-
-.mq-chip-icon svg {
-  width: 22px;
-  height: 22px;
-}
-
-.mq-chip--ghost .mq-chip-icon {
-  background: rgba(37, 99, 235, 0.25);
-  color: #fff;
-}
-
-.mq-chip:hover .mq-chip-icon {
-  background: var(--color-navy);
-  color: var(--color-amber);
 }
 
 /* ─── Light cards: big ghost number and pointer-lit dot pattern ─── */
@@ -2001,9 +1823,7 @@
     display: none;
   }
 
-  .mq-tape-big:hover .mq-inline-icon,
-  .mq-row-word:hover .mq-row-icon,
-  .mq-chip:hover {
+  .mq-row-word:hover .mq-row-icon {
     transform: none;
   }
 
