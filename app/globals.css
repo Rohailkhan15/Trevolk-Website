@@ -239,6 +239,15 @@
   transition: transform 0.25s ease;
 }
 
+/* The plus tile warms to Amber with a navy plus on hover and while open,
+   matching the Why Trevolk icons. */
+.faq-item summary:hover .faq-icon-tile,
+.faq-item summary:focus-visible .faq-icon-tile,
+.faq-item[open] .faq-icon-tile {
+  background: var(--color-amber);
+  color: var(--color-navy);
+}
+
 /* Animations (subtle entrance only) */
 @keyframes fade-in-up {
   from {

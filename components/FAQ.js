@@ -29,7 +29,7 @@ export function FAQList({ faqs }) {
             <span className="flex-1 text-left text-sm sm:text-base font-semibold leading-snug text-navy group-hover:text-cobalt transition-colors">
               {faq.question}
             </span>
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-button text-cobalt transition-colors group-hover:bg-blue-tint">
+            <span className="faq-icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-button text-cobalt transition-colors">
               <Plus className="faq-icon" size={20} strokeWidth={2} aria-hidden="true" />
             </span>
           </summary>
