@@ -563,18 +563,16 @@
   .hero-scene { --scale: 0.86; aspect-ratio: 1 / 1; }
 }
 
+/* From 1024px the headline takes the wider share of the hero, so the scene
+   runs a little smaller than its natural size. */
 @media (min-width: 1024px) {
-  .hero-scene { --scale: 0.9; }
-}
-
-@media (min-width: 1280px) {
-  .hero-scene { --scale: 0.98; }
+  .hero-scene { --scale: 0.82; }
 }
 
 /* From 1440px the headline gets a wide column for two lines, so the scene
-   sits in a fixed 460px column at a slightly smaller scale. */
+   sits in a fixed 420px column. */
 @media (min-width: 1440px) {
-  .hero-scene { --scale: 0.86; }
+  .hero-scene { --scale: 0.8; }
 }
 
 .hs-viewport {
