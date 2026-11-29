@@ -159,9 +159,9 @@ function ServicesSection({ services }) {
         />
 
         {services.length > 0 ? (
-          <StaggerIn className="grid gap-8 md:grid-cols-2">
+          <StaggerIn className="grid grid-cols-1 gap-8 md:grid-cols-2">
             {services.map((service, i) => (
-              <div key={i} className="h-full">
+              <div key={i} className="h-full min-w-0">
                 <ServiceCard service={service} />
               </div>
             ))}
@@ -190,9 +190,9 @@ function PortfolioSection({ projects }) {
         />
 
         {projects.length > 0 ? (
-          <StaggerIn className="grid gap-8 md:grid-cols-2">
+          <StaggerIn className="grid grid-cols-1 gap-8 md:grid-cols-2">
             {projects.map((project, i) => (
-              <div key={i} className="h-full">
+              <div key={i} className="h-full min-w-0">
                 <ProjectCard project={project} index={i} tall />
               </div>
             ))}

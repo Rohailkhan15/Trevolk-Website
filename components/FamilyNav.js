@@ -14,6 +14,8 @@ function useActiveFamily(ids) {
       (entries) => {
         const hit = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
         if (hit) setActive(hit.target.id);
+        // Back above the first band (a fling or tap to the top): light the first link again.
+        else if (els[0].getBoundingClientRect().top > 160) setActive(els[0].id);
       },
       { rootMargin: "-160px 0px -55% 0px" }
     );
