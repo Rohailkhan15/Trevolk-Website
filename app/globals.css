@@ -350,13 +350,6 @@
   flex-shrink: 0;
 }
 
-.section-label .index {
-  margin-left: auto;
-  font-size: 14px;
-  font-variant-numeric: tabular-nums;
-  color: var(--color-slate);
-}
-
 .on-navy .section-label {
   border-color: rgba(255, 255, 255, 0.12);
 }
