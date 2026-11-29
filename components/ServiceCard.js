@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import ServiceVisual from "@/components/ServiceVisual";
 import { X, ArrowRight } from "lucide-react";
 
-export default function ServiceCard({ service }) {
+export default function ServiceCard({ service, eyebrow = "Service" }) {
   const [isOpen, setIsOpen] = useState(false);
 
   const keywords = (service.keywords || []).filter(Boolean);
@@ -101,9 +101,7 @@ export default function ServiceCard({ service }) {
             </button>
 
             {/* Header */}
-            <span className="eyebrow text-xs">
-              SERVICE {String(index + 1).padStart(2, "0")}
-            </span>
+            <span className="eyebrow text-xs">{eyebrow}</span>
             <h3 className="text-2xl sm:text-[32px] mt-2 mb-6 pr-8">
               {service.name}
             </h3>
