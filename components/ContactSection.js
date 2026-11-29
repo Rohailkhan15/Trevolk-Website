@@ -31,16 +31,14 @@ const intros = {
   about: "Want to work with us, or ask about our internships? Send a message and one of the founders will get back to you.",
 };
 
-export default function ContactSection({ index, source = "home", className = "bg-white" }) {
+export default function ContactSection({ label = "Get in touch", source = "home", className = "bg-white" }) {
   return (
     <section id="contact" className={`framed relative scroll-mt-20 py-16 sm:py-24 px-6 ${className}`}>
       <div className="max-w-[1120px] mx-auto">
-        {index && <SectionLabel label="Contact us" index={index} className="mb-12" />}
-
         <div className="grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-16 items-start">
           <Reveal>
-            {!index && <span className="eyebrow">Get in touch</span>}
-            <h2 className="text-[28px] sm:text-[40px] leading-tight mt-3 mb-4">
+            <SectionLabel label={label} className="mb-4" />
+            <h2 className="text-[28px] sm:text-[40px] leading-tight mb-4">
               Ready to build something amazing? Let&apos;s <span className="highlight">Get In Touch</span>
             </h2>
             <p className="text-slate text-lg max-w-md mb-10">

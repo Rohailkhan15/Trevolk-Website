@@ -121,12 +121,12 @@ const initials = (name) => {
   return (words[0][0] + (words.length > 1 ? words[words.length - 1][0] : "")).toUpperCase();
 };
 
-/* Shared section intro, matching the home page: label row, then the heading. */
-function Intro({ label, index, children }) {
+/* Shared section intro, matching the home page: small tag tight above the heading. */
+function Intro({ label, children }) {
   return (
     <div className="mb-12">
-      <SectionLabel label={label} index={index} className="mb-8" />
       <Reveal>
+        <SectionLabel label={label} className="mb-4" />
         <h2 className="text-[28px] sm:text-[40px] leading-tight">{children}</h2>
       </Reveal>
     </div>
@@ -220,7 +220,7 @@ export default function AboutPage() {
     {/* ─── Founders: navy profile cards, as on the home page ─── */}
     <section className="framed bg-grain relative bg-cream px-6 py-16 sm:py-24">
       <div className="mx-auto max-w-[1120px]">
-        <Intro label="The team" index="01">
+        <Intro label="The team">
           Meet the <span className="highlight">Founders</span>
         </Intro>
 
@@ -265,7 +265,7 @@ export default function AboutPage() {
     {/* ─── What we do ─── */}
     <section className="framed relative bg-white px-6 py-16 sm:py-24">
       <div className="mx-auto max-w-[1120px]">
-        <Intro label="Our work" index="02">
+        <Intro label="Our work">
           What We <span className="highlight">Do</span>
         </Intro>
 
@@ -296,7 +296,7 @@ export default function AboutPage() {
     {/* ─── Social ─── */}
     <section className="framed bg-grain relative bg-cream px-6 py-16 sm:py-24">
       <div className="mx-auto max-w-[1120px]">
-        <Intro label="Social" index="03">
+        <Intro label="Social">
           Follow <span className="highlight">Our Work</span>
         </Intro>
 
@@ -328,7 +328,7 @@ export default function AboutPage() {
 
     {/* ─── Team Section Placeholder (Commented out for future expansion) ─── */}
 
-    <ContactSection source="about" index="04" className="bg-white" />
+    <ContactSection source="about" className="bg-white" />
     </>
   );
 }

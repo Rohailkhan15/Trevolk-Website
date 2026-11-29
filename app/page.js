@@ -35,23 +35,25 @@ async function safeFetch(query, fallback) {
   }
 }
 
-/* Shared left-aligned section intro: label row, heading, sub-line, optional link */
-function SectionIntro({ label, index, title, sub, link }) {
+/* Shared section header: tag tight above the heading on the left, explanation and link in a narrower column on the right (stacked on phones). */
+function SectionIntro({ label, title, sub, link }) {
   return (
-    <div className="mb-12 sm:mb-16">
-      <SectionLabel label={label} index={index} className="mb-8" />
-      <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-        <Reveal className="max-w-2xl">
-          <h2 className="text-[28px] sm:text-[40px] leading-tight mb-4">{title}</h2>
-          {sub && <p className="text-slate text-lg">{sub}</p>}
+    <div className="mb-12 grid gap-6 sm:mb-16 md:grid-cols-[1.15fr_1fr] md:items-end md:gap-16">
+      <Reveal>
+        <SectionLabel label={label} className="mb-4" />
+        <h2 className="text-[28px] leading-tight sm:text-[40px]">{title}</h2>
+      </Reveal>
+      {(sub || link) && (
+        <Reveal delay={100} className="md:pb-1.5">
+          {sub && <p className="max-w-md text-lg text-slate">{sub}</p>}
+          {link && (
+            <Link href={link.href} className="text-link arrow-link mt-4 inline-flex">
+              {link.label}
+              <ArrowRight size={20} strokeWidth={2} aria-hidden="true" />
+            </Link>
+          )}
         </Reveal>
-        {link && (
-          <Link href={link.href} className="text-link arrow-link shrink-0">
-            {link.label}
-            <ArrowRight size={20} strokeWidth={2} aria-hidden="true" />
-          </Link>
-        )}
-      </div>
+      )}
     </div>
   );
 }
@@ -127,7 +129,7 @@ function StatsSection() {
       <div className="stats-glow" aria-hidden="true" />
       <div className="line-grid pointer-events-none absolute inset-0" style={{ "--grid-color": "rgba(255, 255, 255, 0.05)" }} aria-hidden="true" />
       <div className="relative mx-auto max-w-[1120px]">
-        <SectionLabel label="Trevolk at a glance" className="mb-12" />
+        <SectionLabel label="Trevolk at a glance" className="mb-10" />
         <ul className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-4">
           {stats.map((s, i) => (
             <Reveal as="li" key={s.label} delay={i * 100} className="stat-cell border-white/12 lg:px-8 lg:[&:not(:first-child)]:border-l lg:first:pl-0">
@@ -153,7 +155,6 @@ function ServicesSection({ services }) {
       <div className="mx-auto max-w-[1120px]">
         <SectionIntro
           label="What we do"
-          index="01"
           title={<>Our <span className="highlight">Services</span></>}
           sub="Most of what we build is automation. When a business needs a home online to go with it, we build the website too."
           link={{ href: "/services", label: "See all services" }}
@@ -185,7 +186,6 @@ function PortfolioSection({ projects }) {
       <div className="mx-auto max-w-[1120px]">
         <SectionIntro
           label="What We Have Built"
-          index="02"
           title={<>Our <span className="highlight">Portfolio</span></>}
           sub="Things we've shipped, with links to the live version or the code."
           link={{ href: "/portfolio", label: "See full portfolio" }}
@@ -223,7 +223,6 @@ function HowItWorksSection() {
       <div className="mx-auto max-w-[1120px]">
         <SectionIntro
           label="Our process"
-          index="03"
           title={<>How it <span className="highlight">works</span></>}
           sub="Three steps, no surprises. Usually 1 to 2 weeks from start to finish."
         />
@@ -271,10 +270,10 @@ function WhyChooseUsSection() {
   return (
     <section id="why-us" className="framed bg-grain relative bg-cream px-6 py-16 sm:py-24">
       <div className="mx-auto max-w-[1120px]">
-        <SectionLabel label="Why Trevolk" index="04" className="mb-12" />
 
         <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
           <Reveal>
+            <SectionLabel label="Why Trevolk" className="mb-4" />
             <h2 className="mb-4 text-[28px] leading-tight sm:text-[40px]">
               Why <span className="highlight">Businesses Choose Us</span>
             </h2>
@@ -329,7 +328,6 @@ function ExpertsSection() {
       <div className="mx-auto max-w-[1120px]">
         <SectionIntro
           label="Our team"
-          index="05"
           title={<>Meet our <span className="highlight">Experts</span></>}
           sub="The people who plan, build, and look after your automations."
           link={{ href: "/about", label: "More about us" }}
@@ -403,9 +401,9 @@ function FAQSection() {
     <section id="faqs" className="framed bg-grain relative overflow-hidden bg-cream px-6 py-16 sm:py-24">
       <span className="faq-glyph hidden lg:block" style={{ fontSize: 420, left: "max(8px, calc(50% - 600px))", bottom: -30 }} aria-hidden="true">?</span>
       <div className="relative mx-auto max-w-[1120px]">
-        <SectionLabel label="Questions" index="06" className="mb-12" />
         <div className="grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
           <Reveal>
+            <SectionLabel label="Questions" className="mb-4" />
             <h2 className="mb-4 text-[28px] leading-tight sm:text-[40px]">
               Frequently Asked <span className="highlight">Questions</span>
             </h2>
@@ -440,7 +438,7 @@ export default async function Home() {
       <WhyChooseUsSection />
       <ExpertsSection />
       <FAQSection />
-      <ContactSection index="07" />
+      <ContactSection label="Contact us" />
     </>
   );
 }
