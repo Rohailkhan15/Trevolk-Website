@@ -1,8 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowDown } from "lucide-react";
-import ServiceVisual from "@/components/ServiceVisual";
 
 /* Tracks which family band is on screen, for the active state. */
 function useActiveFamily(ids) {
@@ -26,8 +24,8 @@ function useActiveFamily(ids) {
   return active;
 }
 
-/* Option A: one slim row of three links that sticks under the header while you scroll. */
-export function FamilyBar({ families }) {
+/* One slim row of three links that sticks under the header while you scroll. */
+export default function FamilyBar({ families }) {
   const active = useActiveFamily(families.map((f) => f.id));
 
   return (
@@ -49,29 +47,6 @@ export function FamilyBar({ families }) {
           })}
         </ul>
       </div>
-    </nav>
-  );
-}
-
-/* Option B: an index of three tiles under the page title, each with its family's diagram and services. */
-export function FamilyTiles({ families }) {
-  return (
-    <nav aria-label="Service families" className={`grid gap-4 sm:gap-6 ${families.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
-      {families.map((f) => (
-        <a key={f.id} href={`#${f.id}`} className="family-tile card card-lift group">
-          <span className="card-dots" aria-hidden="true" />
-          <div className="family-tile-visual">
-            <ServiceVisual name={f.services[0]?.name} />
-          </div>
-          <div className="flex items-center gap-3">
-            <h2 className="text-lg text-navy group-hover:text-cobalt transition-colors">{f.title}</h2>
-            <span className="card-arrow ml-auto shrink-0" aria-hidden="true">
-              <ArrowDown size={18} strokeWidth={2} />
-            </span>
-          </div>
-          <p className="mt-2 text-sm text-slate leading-relaxed">{f.services.map((s) => s.name).join(" · ")}</p>
-        </a>
-      ))}
     </nav>
   );
 }

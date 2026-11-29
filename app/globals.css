@@ -2009,7 +2009,7 @@
   border-top: 1px solid #F3E4C2;
 }
 
-/* Option A: slim sticky row under the header */
+/* Slim sticky row of jump links under the header */
 .family-bar {
   background: rgba(255, 255, 255, 0.9);
   backdrop-filter: blur(8px);
@@ -2074,23 +2074,4 @@
 @media (max-width: 639px) {
   .family-bar-link { height: 40px; padding: 0 8px; font-size: 13px; gap: 6px; }
   .family-bar-count { display: none; }
-}
-
-/* Option B: index tiles under the page title */
-.family-tile {
-  display: block;
-  padding: 20px;
-}
-
-.family-tile-visual { margin-bottom: 18px; }
-.family-tile-visual .sv-panel { height: 112px; }
-
-/* PREVIEW ONLY: labels the two options on the preview */
-.option-tag {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-slate);
-  padding: 10px 0;
 }

@@ -5,7 +5,7 @@ import ServiceCard from "@/components/ServiceCard";
 import ChatbotFAQ from "@/components/ChatbotFAQ";
 import SectionLabel from "@/components/SectionLabel";
 import StaggerIn from "@/components/StaggerIn";
-import { FamilyBar, FamilyTiles } from "@/components/FamilyNav";
+import FamilyBar from "@/components/FamilyNav";
 import { groupByFamily } from "@/lib/serviceFamilies";
 
 // Re-fetch from Sanity at most once a minute so published edits go live without a redeploy.
@@ -102,7 +102,7 @@ export default async function ServicesPage() {
         </Link>
 
         {/* Page header */}
-        <div className="text-center mb-12">
+        <div className="text-center">
           <span className="eyebrow">
             What We Do
           </span>
@@ -114,24 +114,12 @@ export default async function ServicesPage() {
           </p>
         </div>
 
-        {groups.length > 0 ? (
-          <>
-            {/* PREVIEW ONLY: option B. Remove the losing option before merge. */}
-            <p className="option-tag">Option B · index tiles</p>
-            <FamilyTiles families={groups} />
-          </>
-        ) : (
-          <EmptyState />
-        )}
+        {groups.length === 0 && <EmptyState />}
       </div>
     </section>
 
     {groups.length > 0 && (
       <div className="relative">
-        {/* PREVIEW ONLY: option A. */}
-        <div className="bg-cream">
-          <p className="option-tag mx-auto max-w-[1120px] px-6">Option A · sticky bar</p>
-        </div>
         <FamilyBar families={groups} />
         {groups.map((family, i) => (
           <FamilyBand key={family.id} family={family} tone={toneAt(i)} />
