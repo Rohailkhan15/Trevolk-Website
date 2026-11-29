@@ -35,13 +35,14 @@ const faqs = [
   },
 ];
 
-export default function ChatbotFAQ() {
+export default function ChatbotFAQ({ className }) {
   return (
     <FAQ
       eyebrow="Before You Ask"
       title={<>Questions about our <span className="highlight">chatbots</span></>}
       subtitle="What our support chatbots can do, and where a person still needs to step in."
       faqs={faqs}
+      className={className}
     />
   );
 }
