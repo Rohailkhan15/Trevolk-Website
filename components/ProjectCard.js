@@ -11,6 +11,72 @@ function GitHubIcon() {
   );
 }
 
+/* Hostname for the preview's address bar: the live site, else the repo, else a slug of the title. */
+function previewUrl(project) {
+  for (const link of [project.liveLink, project.githubLink]) {
+    if (!link) continue;
+    try {
+      const u = new URL(link);
+      return (u.hostname + (u.hostname === "github.com" ? u.pathname : "")).replace(/^www\./, "").replace(/\/$/, "");
+    } catch {}
+  }
+  return (project.title || "project").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + ".app";
+}
+
+/* A small drawn browser window. The screen inside is abstract, picked from the
+   project title: a chat for bots and support, bars for data and reports, and
+   a landing page for everything else. Nothing in it claims a real result. */
+function BrowserPreview({ project }) {
+  const title = project.title || "";
+  const kind = /chat|bot|support|agent/i.test(title) ? "chat" : /data|analytic|report|dashboard/i.test(title) ? "chart" : "site";
+
+  return (
+    <div className="bp mb-6" aria-hidden="true">
+      <div className="bp-bar">
+        <span className="bp-dot" />
+        <span className="bp-dot" />
+        <span className="bp-dot" />
+        <span className="bp-url">{previewUrl(project)}</span>
+      </div>
+      <div className="bp-screen">
+        {kind === "chat" && (
+          <div className="flex h-full flex-col justify-end gap-2">
+            <div className="bp-bubble w-[55%]" />
+            <div className="bp-bubble bp-bubble--out w-[48%]" />
+            <div className="bp-typing self-start">
+              {[0, 1, 2].map((i) => <span key={i} style={{ "--i": i }} />)}
+            </div>
+          </div>
+        )}
+        {kind === "chart" && (
+          <>
+            <div className="bp-line bp-line--strong mb-4 w-24" />
+            <div className="bp-bars w-[55%]">
+              {[38, 56, 44, 70, 92, 64].map((h, i) => <span key={i} style={{ "--h": `${h}%`, "--i": i }} />)}
+            </div>
+            <div className="bp-float">
+              <div className="bp-line mb-2 w-3/4" />
+              <div className="bp-line w-1/2" />
+            </div>
+          </>
+        )}
+        {kind === "site" && (
+          <>
+            <div className="bp-line bp-line--strong mb-3 w-[46%]" />
+            <div className="bp-line mb-2 w-[40%]" />
+            <div className="bp-line mb-4 w-[30%]" />
+            <div className="bp-pill" />
+            <div className="bp-float">
+              <div className="mb-2 h-6 rounded bg-blue-tint" />
+              <div className="bp-line w-2/3" />
+            </div>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
 export default function ProjectCard({ project, index, tall = false }) {
   const [isOpen, setIsOpen] = useState(false);
 
@@ -46,9 +112,13 @@ export default function ProjectCard({ project, index, tall = false }) {
           }
         }}
         className={`card card-lift p-8 group flex flex-col w-full overflow-hidden cursor-pointer ${
-          tall ? "h-[25.2rem]" : "h-[24rem]"
+          tall ? "h-[32rem]" : "h-[31rem]"
         }`}
       >
+        <span className="card-dots" aria-hidden="true" />
+
+        <BrowserPreview project={project} />
+
         {/* Project number badge */}
         <div className="flex items-center gap-3 mb-5">
           <span className="eyebrow text-xs">

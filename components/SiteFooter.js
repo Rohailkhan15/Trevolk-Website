@@ -25,8 +25,9 @@ const columns = [
 
 export default function SiteFooter() {
   return (
-    <footer className="bg-navy px-6 text-white/70">
-      <div className="mx-auto max-w-[1120px] pt-16 pb-8 sm:pt-24">
+    <footer className="framed framed-dark bg-grain-dark relative overflow-hidden bg-navy px-6 text-white/70">
+      <div className="footer-glow" aria-hidden="true" />
+      <div className="relative mx-auto max-w-[1120px] pt-16 pb-8 sm:pt-24">
         <div className="grid gap-12 lg:grid-cols-[1.3fr_2fr]">
           {/* Brand */}
           <div>
@@ -101,6 +102,9 @@ export default function SiteFooter() {
           </div>
         </div>
       </div>
+
+      {/* Oversized outlined wordmark, cropped by the bottom edge */}
+      <p className="footer-word relative -mb-[0.12em] mt-4" aria-hidden="true">Trevolk</p>
     </footer>
   );
 }

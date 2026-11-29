@@ -1,12 +1,22 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { X, ArrowRight } from "lucide-react";
+import { X, ArrowRight, Workflow, MessagesSquare, MonitorSmartphone, BarChart3 } from "lucide-react";
+
+// Pick a Lucide icon from the service name, so new Sanity services get one without a code change.
+function ServiceIcon({ name = "" }) {
+  const props = { size: 22, strokeWidth: 2, "aria-hidden": true };
+  if (/chat|support|bot|assistant/i.test(name)) return <MessagesSquare {...props} />;
+  if (/web|site|store|shop|landing/i.test(name)) return <MonitorSmartphone {...props} />;
+  if (/data|report|analytic/i.test(name)) return <BarChart3 {...props} />;
+  return <Workflow {...props} />;
+}
 
 export default function ServiceCard({ service, index, tall = false }) {
   const [isOpen, setIsOpen] = useState(false);
 
   const keywords = (service.keywords || []).filter(Boolean);
+  const number = String(index + 1).padStart(2, "0");
 
   // Lock body scroll + close on Escape while the modal is open
   useEffect(() => {
@@ -41,10 +51,17 @@ export default function ServiceCard({ service, index, tall = false }) {
           tall ? "h-[25.2rem]" : "h-[24rem]"
         }`}
       >
-        {/* Service number badge */}
-        <div className="flex items-center gap-3 mb-5">
+        {/* Pointer-lit dot pattern and a large outlined number behind the content */}
+        <span className="card-dots" aria-hidden="true" />
+        <span className="ghost-numeral" aria-hidden="true">{number}</span>
+
+        {/* Icon, service number and arrow */}
+        <div className="flex items-center gap-4 mb-6">
+          <span className="icon-tile icon-tile-ring">
+            <ServiceIcon name={service.name} />
+          </span>
           <span className="eyebrow text-xs">
-            SERVICE {String(index + 1).padStart(2, "0")}
+            SERVICE {number}
           </span>
           <span className="card-arrow ml-auto" aria-hidden="true">
             <ArrowRight size={18} strokeWidth={2} />

@@ -18,6 +18,7 @@ import StatCounter from "@/components/StatCounter";
 import SectionLabel from "@/components/SectionLabel";
 import Reveal from "@/components/Reveal";
 import StaggerIn from "@/components/StaggerIn";
+import Marquee from "@/components/Marquee";
 import { FAQList } from "@/components/FAQ";
 import ContactSection from "@/components/ContactSection";
 import { experts } from "@/lib/experts";
@@ -59,17 +60,22 @@ function SectionIntro({ label, index, title, sub, link }) {
 
 function HeroSection() {
   return (
-    <section id="hero" className="relative flex min-h-[100svh] items-center overflow-hidden bg-cream pt-20">
+    <section id="hero" className="framed bg-grain relative flex min-h-[100svh] items-center overflow-hidden bg-cream pt-20">
+      {/* Two soft colour fields drift behind the scene, over a fine blueprint grid */}
+      <div className="hero-field hero-field--cobalt" aria-hidden="true" />
+      <div className="hero-field hero-field--amber" aria-hidden="true" />
+      <div className="line-grid pointer-events-none absolute inset-0" aria-hidden="true" />
       <div className="dot-grid pointer-events-none absolute inset-0" aria-hidden="true" />
 
       <div className="relative z-10 mx-auto grid w-full max-w-[1120px] items-center gap-8 px-6 py-12 lg:grid-cols-[1fr_1.05fr] lg:gap-4 lg:py-0">
         <div className="text-center lg:text-left">
-          <span className="badge animate-fade-in-up" style={{ opacity: 0 }}>
+          <span className="badge animate-fade-in-up gap-2 border border-amber/30" style={{ opacity: 0 }}>
+            <span className="live-dot" aria-hidden="true" />
             AI automations · Web development
           </span>
 
           <h1 className="animate-fade-in-up delay-100 mt-6 mb-6 text-[36px] tracking-tight sm:text-5xl lg:text-[56px] lg:leading-[1.1]" style={{ opacity: 0 }}>
-            We build AI automations that take <span className="highlight">repetitive work</span> off your plate
+            We build AI automations that take <span className="highlight hero-highlight">repetitive work</span> off your plate
           </h1>
 
           <p className="animate-fade-in-up delay-200 mx-auto mb-10 max-w-xl text-lg leading-relaxed text-slate lg:mx-0" style={{ opacity: 0 }}>
@@ -117,17 +123,19 @@ function StatsSection() {
   ];
 
   return (
-    <section id="stats" className="on-navy relative bg-navy px-6 py-16 sm:py-24">
-      <div className="mx-auto max-w-[1120px]">
+    <section id="stats" className="on-navy framed bg-grain-dark relative overflow-hidden bg-navy px-6 py-16 sm:py-24">
+      <div className="stats-glow" aria-hidden="true" />
+      <div className="line-grid pointer-events-none absolute inset-0" style={{ "--grid-color": "rgba(255, 255, 255, 0.05)" }} aria-hidden="true" />
+      <div className="relative mx-auto max-w-[1120px]">
         <SectionLabel label="Trevolk at a glance" className="mb-12" />
         <ul className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-4">
           {stats.map((s, i) => (
-            <Reveal as="li" key={s.label} delay={i * 100} className="border-white/12 lg:px-8 lg:[&:not(:first-child)]:border-l lg:first:pl-0">
+            <Reveal as="li" key={s.label} delay={i * 100} className="stat-cell border-white/12 lg:px-8 lg:[&:not(:first-child)]:border-l lg:first:pl-0">
               <div className="stat-number text-4xl text-white sm:text-[56px]">
                 <StatCounter value={s.value} prefix={s.prefix} suffix={s.suffix} />
                 {s.unit && <span className="ml-2 font-sans text-base sm:text-lg font-medium text-amber">{s.unit}</span>}
               </div>
-              <div className="mt-3 h-0.5 w-8 rounded-full bg-amber" aria-hidden="true" />
+              <div className="stat-bar mt-3 h-0.5 w-8 rounded-full bg-amber" aria-hidden="true" />
               <p className="mt-4 max-w-[220px] text-sm leading-relaxed text-white/75">{s.label}</p>
             </Reveal>
           ))}
@@ -141,7 +149,7 @@ function StatsSection() {
 
 function ServicesSection({ services }) {
   return (
-    <section id="services" className="relative bg-white px-6 py-16 sm:py-24">
+    <section id="services" className="framed relative bg-white px-6 py-16 sm:py-24">
       <div className="mx-auto max-w-[1120px]">
         <SectionIntro
           label="What we do"
@@ -173,7 +181,7 @@ function ServicesSection({ services }) {
 
 function PortfolioSection({ projects }) {
   return (
-    <section id="portfolio" className="relative bg-cream px-6 py-16 sm:py-24">
+    <section id="portfolio" className="framed bg-grain relative bg-cream px-6 py-16 sm:py-24">
       <div className="mx-auto max-w-[1120px]">
         <SectionIntro
           label="What We Have Built"
@@ -211,7 +219,7 @@ const steps = [
 
 function HowItWorksSection() {
   return (
-    <section id="how-it-works" className="relative bg-white px-6 py-16 sm:py-24">
+    <section id="how-it-works" className="framed relative bg-white px-6 py-16 sm:py-24">
       <div className="mx-auto max-w-[1120px]">
         <SectionIntro
           label="Our process"
@@ -223,7 +231,7 @@ function HowItWorksSection() {
         {/* Steps come in one after another, slower than the other grids, so the order reads as a sequence. */}
         <StaggerIn as="ol" items=":scope > li" step={0.16} className="relative grid gap-6 md:grid-cols-3 md:gap-8">
           {/* Node-and-line connector between the steps, behind the cards */}
-          <span className="absolute left-[16.66%] right-[16.66%] top-[56px] hidden border-t-2 border-dashed border-[#c7d6f7] md:block" aria-hidden="true" />
+          <span className="flow-line left-[16.66%] right-[16.66%] top-[56px] hidden md:block" aria-hidden="true" />
           {steps.map(({ icon: Icon, title, body }, i) => (
             <li key={title} className="card-navy p-8 pb-12">
               <span className="step-numeral" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
@@ -261,7 +269,7 @@ const values = [
 
 function WhyChooseUsSection() {
   return (
-    <section id="why-us" className="relative bg-cream px-6 py-16 sm:py-24">
+    <section id="why-us" className="framed bg-grain relative bg-cream px-6 py-16 sm:py-24">
       <div className="mx-auto max-w-[1120px]">
         <SectionLabel label="Why Trevolk" index="04" className="mb-12" />
 
@@ -274,10 +282,10 @@ function WhyChooseUsSection() {
               Plenty of agencies can build automations. Here&apos;s what working with us feels like.
             </p>
 
-            <ul className="space-y-6">
+            <ul className="reason-rail space-y-6">
               {reasons.map((r) => (
                 <li key={r.title} className="flex gap-4">
-                  <span className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cobalt text-white">
+                  <span className="relative mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cobalt text-white ring-4 ring-cream">
                     <Check size={16} strokeWidth={2.5} aria-hidden="true" />
                   </span>
                   <div>
@@ -291,8 +299,9 @@ function WhyChooseUsSection() {
 
           <div className="grid gap-6 sm:grid-cols-2">
             {values.map(({ icon: Icon, title, body }, i) => (
-              <Reveal key={title} delay={i * 100} className={`card p-8 ${i % 2 === 1 ? "sm:translate-y-8" : ""}`}>
-                <span className="icon-tile mb-6">
+              <Reveal key={title} delay={i * 100} className={`card value-card p-8 ${i % 2 === 1 ? "sm:translate-y-8" : ""}`}>
+                <Icon className="value-watermark" size={150} strokeWidth={1.25} aria-hidden="true" />
+                <span className="icon-tile icon-tile-ring mb-6">
                   <Icon size={24} strokeWidth={2} aria-hidden="true" />
                 </span>
                 <h3 className="mb-2 text-[22px]">{title}</h3>
@@ -316,7 +325,7 @@ const initials = (name) => {
 
 function ExpertsSection() {
   return (
-    <section id="experts" className="relative bg-white px-6 py-16 sm:py-24">
+    <section id="experts" className="framed relative bg-white px-6 py-16 sm:py-24">
       <div className="mx-auto max-w-[1120px]">
         <SectionIntro
           label="Our team"
@@ -332,6 +341,7 @@ function ExpertsSection() {
               <div className="relative mx-auto mb-6 h-20 w-20 sm:h-28 sm:w-28">
                 {/* Amber ring: the one spark on each profile card */}
                 <span className="absolute -inset-1.5 rounded-full border-2 border-amber" aria-hidden="true" />
+                <span className="avatar-orbit" aria-hidden="true" />
                 <div className="flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-white/10">
                   {person.photo ? (
                     // eslint-disable-next-line @next/next/no-img-element
@@ -390,8 +400,9 @@ const faqs = [
 
 function FAQSection() {
   return (
-    <section id="faqs" className="relative bg-cream px-6 py-16 sm:py-24">
-      <div className="mx-auto max-w-[1120px]">
+    <section id="faqs" className="framed bg-grain relative overflow-hidden bg-cream px-6 py-16 sm:py-24">
+      <span className="faq-glyph hidden lg:block" style={{ fontSize: 420, left: "max(8px, calc(50% - 600px))", bottom: -30 }} aria-hidden="true">?</span>
+      <div className="relative mx-auto max-w-[1120px]">
         <SectionLabel label="Questions" index="06" className="mb-12" />
         <div className="grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
           <Reveal>
@@ -422,6 +433,7 @@ export default async function Home() {
     <>
       <HeroSection />
       <StatsSection />
+      <Marquee />
       <ServicesSection services={services} />
       <PortfolioSection projects={projects} />
       <HowItWorksSection />

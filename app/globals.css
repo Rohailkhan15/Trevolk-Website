@@ -68,7 +68,10 @@
 
 /* Amber marker highlight: one key phrase per section */
 .highlight {
-  box-shadow: inset 0 -0.35em 0 var(--color-highlighter);
+  background-image: linear-gradient(var(--color-highlighter), var(--color-highlighter));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 0.35em;
 }
 
 /* On navy backgrounds the highlight word is Amber text instead */
@@ -387,14 +390,17 @@
     border-color 0.4s ease;
 }
 
-/* Light Blue wash that rises from the bottom */
+/* Light Blue wash that follows the pointer (components/Spotlight.js sets
+   --mx/--my). Without a pointer it sits at the bottom, like a rising wash. */
 .card-lift::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  background: linear-gradient(180deg, rgba(234, 240, 253, 0) 0%, var(--color-blue-tint) 100%);
+  background:
+    radial-gradient(420px circle at var(--mx, 50%) var(--my, 110%), rgba(37, 99, 235, 0.1), transparent 60%),
+    linear-gradient(180deg, rgba(234, 240, 253, 0) 40%, rgba(234, 240, 253, 0.7) 100%);
   opacity: 0;
   transition: opacity 0.4s ease;
 }
@@ -904,13 +910,14 @@
   content: "";
   position: absolute;
   z-index: -1;
-  top: -40%;
-  right: -30%;
+  left: var(--mx, 90%);
+  top: var(--my, 0%);
   width: 80%;
   aspect-ratio: 1;
   border-radius: 9999px;
   background: radial-gradient(circle, rgba(37, 99, 235, 0.45) 0%, rgba(37, 99, 235, 0) 70%);
   opacity: 0.55;
+  translate: -50% -50%;
   transition: opacity 0.4s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
@@ -1033,4 +1040,762 @@
   .card-navy:focus-within {
     transform: none;
   }
+}
+
+/* ═════════════════════════════════════════════════════════════
+   Craft layer (2026-11-29)
+   One idea ties these together: a blueprint of the build. Faint
+   frame lines and crosshair marks run down the page, grids and
+   node lines sit behind sections, and paper grain gives the flat
+   fills some texture. Colour stays inside the palette, glows stay
+   soft, and everything that moves stops for reduced motion.
+   ═════════════════════════════════════════════════════════════ */
+
+/* Paper grain. A tiny SVG noise tile, layered under the content. */
+.bg-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .04 0 0 0 0 .1 0 0 0 0 .23 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.bg-grain-dark {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Frame lines: two hairlines on the content edges, with a crosshair
+   where each section starts. Add .framed to a positioned section. */
+.framed {
+  --frame-x: max(24px, calc(50% - 560px));
+  --frame-line: rgba(11, 27, 58, 0.07);
+  --frame-mark: rgba(37, 99, 235, 0.45);
+}
+
+.framed.on-navy,
+.framed.framed-dark {
+  --frame-line: rgba(255, 255, 255, 0.07);
+  --frame-mark: rgba(255, 255, 255, 0.4);
+}
+
+.framed::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--frame-x);
+  right: var(--frame-x);
+  border-left: 1px solid var(--frame-line);
+  border-right: 1px solid var(--frame-line);
+  pointer-events: none;
+}
+
+.framed::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: -6px;
+  height: 13px;
+  left: calc(var(--frame-x) - 6px);
+  right: calc(var(--frame-x) - 6px);
+  background:
+    linear-gradient(var(--frame-mark), var(--frame-mark)) 6px 0 / 1px 13px no-repeat,
+    linear-gradient(var(--frame-mark), var(--frame-mark)) 0 6px / 13px 1px no-repeat,
+    linear-gradient(var(--frame-mark), var(--frame-mark)) calc(100% - 6px) 0 / 1px 13px no-repeat,
+    linear-gradient(var(--frame-mark), var(--frame-mark)) 100% 6px / 13px 1px no-repeat;
+  pointer-events: none;
+}
+
+@media (max-width: 639px) {
+  .framed::before { display: none; }
+}
+
+/* Blueprint grid of fine lines, faded toward the edges */
+.line-grid {
+  background-image:
+    linear-gradient(var(--grid-color, rgba(37, 99, 235, 0.07)) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-color, rgba(37, 99, 235, 0.07)) 1px, transparent 1px);
+  background-size: 64px 64px;
+  background-position: center top;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 80%);
+}
+
+/* ─── Hero: soft colour fields that drift behind the scene ─── */
+.hero-field {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(60px);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.hero-field--cobalt {
+  top: 8%;
+  right: -8%;
+  width: min(620px, 70vw);
+  aspect-ratio: 1;
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.2), rgba(37, 99, 235, 0) 65%);
+  animation: field-drift 18s ease-in-out infinite;
+}
+
+.hero-field--amber {
+  bottom: -18%;
+  left: -10%;
+  width: min(520px, 80vw);
+  aspect-ratio: 1;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.16), rgba(245, 158, 11, 0) 65%);
+  animation: field-drift 22s ease-in-out -6s infinite reverse;
+}
+
+@keyframes field-drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-4%, 6%) scale(1.08); }
+}
+
+/* Small "live" pill above the hero headline */
+.live-dot {
+  position: relative;
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: var(--color-amber);
+}
+
+.live-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--color-amber);
+  animation: live-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes live-ping {
+  75%, 100% { transform: scale(2.4); opacity: 0; }
+}
+
+/* Highlighter that draws itself in when its heading appears */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .reveal .highlight {
+    background-size: 0% 0.35em;
+    transition: background-size 0.8s cubic-bezier(0.65, 0, 0.35, 1) 0.35s;
+  }
+
+  .reveal.is-visible .highlight {
+    background-size: 100% 0.35em;
+  }
+
+  .hero-highlight {
+    animation: highlight-draw 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.7s both;
+  }
+}
+
+@keyframes highlight-draw {
+  from { background-size: 0% 0.35em; }
+  to { background-size: 100% 0.35em; }
+}
+
+/* Primary buttons: a light sweep crosses on hover */
+.btn-primary,
+.btn-amber {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn-primary::after,
+.btn-amber::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.28) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.btn-primary:hover::after,
+.btn-amber:hover::after {
+  transform: translateX(120%);
+}
+
+/* ─── Header scroll progress: a Cobalt hairline that fills as you read ─── */
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-cobalt), #60a5fa);
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    animation: progress-grow linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+@supports not (animation-timeline: scroll()) {
+  .scroll-progress { display: none; }
+}
+
+@keyframes progress-grow {
+  to { transform: scaleX(1); }
+}
+
+/* Section label underline: a Cobalt stroke draws across as the section scrolls in */
+.section-label {
+  position: relative;
+}
+
+.section-label::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, var(--color-cobalt), rgba(37, 99, 235, 0) 45%);
+  transform-origin: left center;
+}
+
+.on-navy .section-label::after {
+  background: linear-gradient(90deg, var(--color-amber), rgba(245, 158, 11, 0) 35%);
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .section-label::after {
+      animation: progress-grow linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 35%;
+      transform: scaleX(0);
+    }
+  }
+}
+
+/* ─── Stats band ─── */
+.stats-glow {
+  position: absolute;
+  top: -40%;
+  left: 50%;
+  width: 900px;
+  max-width: 120vw;
+  aspect-ratio: 2 / 1;
+  translate: -50% 0;
+  background: radial-gradient(ellipse at center, rgba(37, 99, 235, 0.35), rgba(37, 99, 235, 0) 65%);
+  pointer-events: none;
+}
+
+.stat-cell {
+  position: relative;
+}
+
+.stat-cell .stat-bar {
+  transition: width 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.stat-cell:hover .stat-bar {
+  width: 64px;
+}
+
+/* ─── Marquee band ─── */
+.marquee {
+  --gap: 48px;
+  display: flex;
+  overflow: hidden;
+  user-select: none;
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--gap);
+  padding-right: var(--gap);
+  min-width: 100%;
+  animation: marquee 40s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  to { transform: translateX(-100%); }
+}
+
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  white-space: nowrap;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(22px, 3vw, 34px);
+  color: var(--color-navy);
+  transition: color 0.3s ease;
+}
+
+.marquee-item:nth-child(even) {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(11, 27, 58, 0.45);
+}
+
+.marquee-sep {
+  width: 28px;
+  height: 2px;
+  border-radius: 9999px;
+  background: #c7d6f7;
+  transform: rotate(-35deg);
+  position: relative;
+  flex-shrink: 0;
+}
+
+.marquee-sep::before,
+.marquee-sep::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  translate: 0 -50%;
+  background: var(--color-cobalt);
+}
+
+.marquee-sep::before { left: -3px; }
+.marquee-sep::after { right: -3px; }
+
+/* ─── Light cards: big ghost number and pointer-lit dot pattern ─── */
+.ghost-numeral {
+  position: absolute;
+  right: 20px;
+  bottom: -18px;
+  z-index: -1;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 120px;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(37, 99, 235, 0.14);
+  pointer-events: none;
+  transition: -webkit-text-stroke-color 0.4s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.card-lift:hover .ghost-numeral {
+  -webkit-text-stroke-color: rgba(37, 99, 235, 0.32);
+  transform: translateY(-6px);
+}
+
+.card-dots {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background-image: radial-gradient(rgba(37, 99, 235, 0.22) 1px, transparent 1px);
+  background-size: 18px 18px;
+  mask-image: radial-gradient(220px circle at var(--mx, 50%) var(--my, 110%), #000, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.card-lift:hover .card-dots {
+  opacity: 1;
+}
+
+/* Icon tile with a soft ring that brightens on card hover */
+.icon-tile-ring {
+  position: relative;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.icon-tile-ring::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 16px;
+  border: 1px dashed rgba(37, 99, 235, 0.3);
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.3s ease;
+}
+
+.card-lift:hover .icon-tile-ring,
+.card:hover .icon-tile-ring {
+  background: var(--color-cobalt);
+  color: #ffffff;
+}
+
+.card-lift:hover .icon-tile-ring::after,
+.card:hover .icon-tile-ring::after {
+  transform: rotate(45deg) scale(1.08);
+  border-color: rgba(37, 99, 235, 0.55);
+}
+
+/* ─── Portfolio: browser window preview drawn in the card ─── */
+.bp {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid var(--color-border);
+  background: #ffffff;
+  box-shadow: 0 8px 20px rgba(11, 27, 58, 0.06);
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.5s ease;
+}
+
+.card-lift:hover .bp {
+  transform: translateY(-2px) rotate(-0.6deg);
+  box-shadow: 0 14px 28px rgba(37, 99, 235, 0.14);
+}
+
+.bp-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-cloud);
+}
+
+.bp-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: #d5dceb;
+}
+
+.bp-dot:first-child { background: var(--color-amber); }
+
+.bp-url {
+  margin-left: 8px;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 2px 10px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  font-size: 11px;
+  color: var(--color-slate);
+}
+
+.bp-screen {
+  position: relative;
+  height: 124px;
+  padding: 14px 16px;
+  background:
+    radial-gradient(260px circle at 85% 0%, rgba(37, 99, 235, 0.14), transparent 70%),
+    linear-gradient(180deg, #ffffff, var(--color-blue-tint));
+}
+
+.bp-line {
+  height: 7px;
+  border-radius: 9999px;
+  background: #d3ddf3;
+}
+
+.bp-line--strong { height: 10px; background: var(--color-navy); opacity: 0.85; }
+.bp-pill { height: 16px; width: 64px; border-radius: 6px; background: var(--color-cobalt); }
+
+.bp-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  height: 70px;
+}
+
+.bp-bars span {
+  flex: 1;
+  border-radius: 4px 4px 0 0;
+  background: #c7d6f7;
+  height: var(--h);
+  transform-origin: bottom;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(var(--i) * 50ms);
+}
+
+.bp-bars span:nth-child(5) { background: var(--color-cobalt); }
+.card-lift:hover .bp-bars span { transform: scaleY(1.15); }
+
+.bp-bubble {
+  max-width: 62%;
+  height: 22px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+}
+
+.bp-bubble--out {
+  margin-left: auto;
+  background: var(--color-cobalt);
+  border-color: var(--color-cobalt);
+}
+
+.bp-typing {
+  display: inline-flex;
+  gap: 4px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+}
+
+.bp-typing span {
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background: #9db6ee;
+  animation: typing 1.2s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.15s);
+  animation-play-state: paused;
+}
+
+.card-lift:hover .bp-typing span { animation-play-state: running; }
+
+@keyframes typing {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
+  30% { transform: translateY(-3px); opacity: 1; }
+}
+
+.bp-float {
+  position: absolute;
+  right: 16px;
+  bottom: 14px;
+  width: 38%;
+  padding: 8px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  box-shadow: 0 6px 14px rgba(11, 27, 58, 0.08);
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.card-lift:hover .bp-float { transform: translateY(-6px); }
+
+/* ─── How it works: connector with flowing dashes and a travelling pulse ─── */
+.flow-line {
+  position: absolute;
+  height: 2px;
+  background-image: linear-gradient(90deg, #9db6ee 50%, transparent 50%);
+  background-size: 12px 2px;
+  animation: flow-dash 1s linear infinite;
+}
+
+.flow-line::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  translate: -50% -50%;
+  background: var(--color-cobalt);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.18);
+  animation: flow-pulse 4.5s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes flow-dash {
+  to { background-position: 12px 0; }
+}
+
+@keyframes flow-pulse {
+  0% { left: 0; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+
+/* ─── Why choose us: reasons on a node line, values with a watermark icon ─── */
+.reason-rail {
+  position: relative;
+}
+
+.reason-rail::before {
+  content: "";
+  position: absolute;
+  left: 13px;
+  top: 14px;
+  bottom: 14px;
+  width: 2px;
+  background: repeating-linear-gradient(180deg, #c7d6f7 0 6px, transparent 6px 12px);
+}
+
+.reason-rail li {
+  position: relative;
+  border-radius: var(--radius-card);
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.reason-rail li:hover {
+  transform: translateX(4px);
+}
+
+.value-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.value-watermark {
+  position: absolute;
+  right: -28px;
+  bottom: -28px;
+  z-index: -1;
+  color: rgba(37, 99, 235, 0.06);
+  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), color 0.4s ease;
+  pointer-events: none;
+}
+
+.value-card:hover .value-watermark {
+  transform: rotate(-12deg) scale(1.08);
+  color: rgba(37, 99, 235, 0.11);
+}
+
+/* ─── Experts: an orbit ring spins around the avatar on hover ─── */
+.avatar-orbit {
+  position: absolute;
+  inset: -12px;
+  border-radius: 9999px;
+  border: 1px dashed rgba(255, 255, 255, 0.22);
+  transition: border-color 0.4s ease;
+}
+
+.avatar-orbit::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -4px;
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  translate: 0 -50%;
+  background: #60a5fa;
+}
+
+.card-navy:hover .avatar-orbit {
+  border-color: rgba(255, 255, 255, 0.4);
+  animation: hs-spin 8s linear infinite;
+}
+
+/* ─── FAQ: open question gets a Cobalt edge ─── */
+.faq-item {
+  position: relative;
+  overflow: hidden;
+}
+
+.faq-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 16px;
+  bottom: 16px;
+  width: 3px;
+  border-radius: 0 9999px 9999px 0;
+  background: var(--color-cobalt);
+  transform: scaleY(0);
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.faq-item[open]::before {
+  transform: scaleY(1);
+}
+
+.faq-glyph {
+  position: absolute;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(37, 99, 235, 0.12);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ─── Contact: the form sits in a framed panel with a soft gradient edge ─── */
+.form-frame {
+  position: relative;
+  border-radius: 20px;
+  padding: 1px;
+  background: linear-gradient(140deg, rgba(37, 99, 235, 0.45), rgba(227, 232, 240, 0.9) 35%, rgba(227, 232, 240, 0.9) 65%, rgba(245, 158, 11, 0.45));
+  box-shadow: 0 24px 60px rgba(11, 27, 58, 0.1);
+}
+
+.form-frame > * {
+  border-radius: 19px;
+}
+
+.form-frame-tag {
+  position: absolute;
+  top: -12px;
+  left: 24px;
+  z-index: 2;
+}
+
+/* ─── Footer: oversized outlined wordmark along the bottom ─── */
+.footer-word {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(88px, 21vw, 300px);
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  text-align: center;
+  color: transparent;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0) 75%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  user-select: none;
+  pointer-events: none;
+}
+
+.footer-glow {
+  position: absolute;
+  bottom: -30%;
+  left: 50%;
+  width: 1000px;
+  max-width: 140vw;
+  aspect-ratio: 2 / 1;
+  translate: -50% 0;
+  background: radial-gradient(ellipse at center, rgba(37, 99, 235, 0.28), rgba(37, 99, 235, 0) 65%);
+  pointer-events: none;
+}
+
+/* ─── Motion off for people who ask for less ─── */
+@media (prefers-reduced-motion: reduce) {
+  .hero-field,
+  .live-dot::after,
+  .marquee-track,
+  .flow-line,
+  .flow-line::after,
+  .bp-typing span,
+  .card-navy:hover .avatar-orbit {
+    animation: none !important;
+  }
+
+  .marquee-track {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 16px;
+  }
+
+  .marquee-track[aria-hidden="true"] {
+    display: none;
+  }
+
+  .marquee {
+    mask-image: none;
+  }
+
+  .flow-line::after {
+    display: none;
+  }
+}
+
+.form-frame > .card {
+  border-color: transparent;
+  box-shadow: none;
 }
