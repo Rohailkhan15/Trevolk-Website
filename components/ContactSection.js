@@ -50,7 +50,7 @@ export default function ContactSection({ source = "home", className = "bg-white"
               {channels.map(({ icon: Icon, label, value, href, external }) => {
                 const inner = (
                   <>
-                    <span className="icon-tile transition-colors group-hover:bg-cobalt group-hover:text-white">
+                    <span className="icon-tile !bg-amber !text-navy">
                       <Icon size={22} strokeWidth={2} aria-hidden="true" />
                     </span>
                     <span>
