@@ -99,7 +99,7 @@ export default function ProjectCard({ project, index, tall = false }) {
 
   return (
     <>
-      {/* Card — fixed height, content clamped so long text never resizes it */}
+      {/* Card: same minimum height for all, grows with its row so nothing is squeezed or clipped. Tech stack lives in the modal. */}
       <div
         role="button"
         tabIndex={0}
@@ -112,8 +112,8 @@ export default function ProjectCard({ project, index, tall = false }) {
             setIsOpen(true);
           }
         }}
-        className={`card card-lift p-8 group flex flex-col w-full overflow-hidden cursor-pointer ${
-          tall ? "h-[32rem]" : "h-[31rem]"
+        className={`card card-lift p-8 group flex flex-col w-full h-full overflow-hidden cursor-pointer [&>*]:shrink-0 ${
+          tall ? "min-h-[32rem]" : "min-h-[31rem]"
         }`}
       >
         <span className="card-dots" aria-hidden="true" />
@@ -131,7 +131,7 @@ export default function ProjectCard({ project, index, tall = false }) {
         </div>
 
         {/* Title */}
-        <h3 className="text-[22px] mb-3 group-hover:text-cobalt transition-colors line-clamp-2">
+        <h3 className="text-[22px] mb-3 group-hover:text-cobalt transition-colors line-clamp-3">
           {project.title}
         </h3>
 
@@ -139,17 +139,6 @@ export default function ProjectCard({ project, index, tall = false }) {
         <p className="text-slate leading-relaxed mb-6 line-clamp-3">
           {project.description}
         </p>
-
-        {/* Tech stack tags — fixed area, extras are clipped */}
-        {techStack.length > 0 && (
-          <div className="flex flex-wrap gap-2 mb-6 max-h-16 overflow-hidden">
-            {techStack.map((tech, j) => (
-              <span key={j} className="chip">
-                {tech}
-              </span>
-            ))}
-          </div>
-        )}
 
         {/* Action buttons */}
         <div className="flex gap-3 mt-auto pt-2">
@@ -159,7 +148,7 @@ export default function ProjectCard({ project, index, tall = false }) {
               target="_blank"
               rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}
-              className="btn-secondary flex-1 justify-center inline-flex items-center gap-2 px-5 py-3"
+              className="btn-secondary flex-1 justify-center inline-flex items-center gap-2 whitespace-nowrap px-4 py-3"
             >
               <GitHubIcon />
               GitHub
@@ -171,7 +160,7 @@ export default function ProjectCard({ project, index, tall = false }) {
               target="_blank"
               rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}
-              className="btn-primary flex-1 justify-center inline-flex items-center gap-2 px-5 py-3"
+              className="btn-primary flex-1 justify-center inline-flex items-center gap-2 whitespace-nowrap px-4 py-3"
             >
               <ExternalLink size={20} strokeWidth={2} aria-hidden="true" />
               Live Site

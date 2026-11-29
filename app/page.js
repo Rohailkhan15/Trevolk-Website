@@ -192,7 +192,7 @@ function PortfolioSection({ projects }) {
         {projects.length > 0 ? (
           <StaggerIn className="grid gap-8 md:grid-cols-2">
             {projects.map((project, i) => (
-              <div key={i}>
+              <div key={i} className="h-full">
                 <ProjectCard project={project} index={i} tall />
               </div>
             ))}
