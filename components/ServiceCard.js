@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import ServiceVisual from "@/components/ServiceVisual";
 import { X, ArrowRight, Workflow, MessagesSquare, MonitorSmartphone, BarChart3 } from "lucide-react";
 
 // Pick a Lucide icon from the service name, so new Sanity services get one without a code change.
@@ -13,7 +14,7 @@ function ServiceIcon({ name = "" }) {
   return <Workflow {...props} />;
 }
 
-export default function ServiceCard({ service, index, tall = false }) {
+export default function ServiceCard({ service, index, tall = false, visual }) {
   const [isOpen, setIsOpen] = useState(false);
 
   const keywords = (service.keywords || []).filter(Boolean);
@@ -49,33 +50,55 @@ export default function ServiceCard({ service, index, tall = false }) {
           }
         }}
         className={`card card-lift p-8 group flex flex-col w-full overflow-hidden cursor-pointer ${
-          tall ? "h-[25.2rem]" : "h-[24rem]"
+          visual ? "h-full [&>*]:shrink-0" : tall ? "h-[25.2rem]" : "h-[24rem]"
         }`}
       >
-        {/* Pointer-lit dot pattern and a large outlined number behind the content */}
         <span className="card-dots" aria-hidden="true" />
-        <span className="ghost-numeral" aria-hidden="true">{number}</span>
 
-        {/* Icon, service number and arrow */}
-        <div className="flex items-center gap-4 mb-6">
-          <span className="icon-tile icon-tile-ring">
-            <ServiceIcon name={service.name} />
-          </span>
-          <span className="eyebrow text-xs">
-            SERVICE {number}
-          </span>
-          <span className="card-arrow ml-auto" aria-hidden="true">
-            <ArrowRight size={18} strokeWidth={2} />
-          </span>
-        </div>
+        {visual ? (
+          /* Made visual on top, then the name with the arrow */
+          <>
+            <div className="mb-6">
+              <ServiceVisual name={service.name} variant={visual} />
+            </div>
+            <div className="mb-3 flex items-start gap-4">
+              <h3 className="text-[22px] group-hover:text-cobalt transition-colors line-clamp-2">
+                {service.name}
+              </h3>
+              <span className="card-arrow ml-auto shrink-0" aria-hidden="true">
+                <ArrowRight size={18} strokeWidth={2} />
+              </span>
+            </div>
+          </>
+        ) : (
+          <>
+            {/* Large outlined number behind the content */}
+            <span className="ghost-numeral" aria-hidden="true">{number}</span>
+
+            {/* Icon, service number and arrow */}
+            <div className="flex items-center gap-4 mb-6">
+              <span className="icon-tile icon-tile-ring">
+                <ServiceIcon name={service.name} />
+              </span>
+              <span className="eyebrow text-xs">
+                SERVICE {number}
+              </span>
+              <span className="card-arrow ml-auto" aria-hidden="true">
+                <ArrowRight size={18} strokeWidth={2} />
+              </span>
+            </div>
+          </>
+        )}
 
         {/* Name */}
-        <h3 className="text-[22px] mb-3 group-hover:text-cobalt transition-colors line-clamp-2">
-          {service.name}
-        </h3>
+        {!visual && (
+          <h3 className="text-[22px] mb-3 group-hover:text-cobalt transition-colors line-clamp-2">
+            {service.name}
+          </h3>
+        )}
 
         {/* Description — clamped to keep the card size constant */}
-        <p className="text-slate leading-relaxed mb-6 line-clamp-4">
+        <p className={`text-slate leading-relaxed mb-6 ${visual ? "line-clamp-3" : "line-clamp-4"}`}>
           {service.description}
         </p>
 

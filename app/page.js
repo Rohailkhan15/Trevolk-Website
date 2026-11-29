@@ -159,13 +159,25 @@ function ServicesSection({ services }) {
         />
 
         {services.length > 0 ? (
-          <StaggerIn className="grid gap-8 md:grid-cols-2">
-            {services.map((service, i) => (
-              <div key={i}>
-                <ServiceCard service={service} index={i} />
+          /* TEMPORARY: three card visual options for Rohail to compare. Keep one. */
+          <div className="space-y-12">
+            {[
+              ["diagram", "Option A: Blueprint diagram"],
+              ["orbit", "Option B: Navy orbit"],
+              ["window", "Option C: App window"],
+            ].map(([visual, name]) => (
+              <div key={visual}>
+                <p className="mb-4 rounded-lg bg-amber-tint px-4 py-2 text-center text-sm font-semibold text-navy">{name}</p>
+                <StaggerIn className="grid gap-8 md:grid-cols-2">
+                  {services.map((service, i) => (
+                    <div key={i} className="h-full">
+                      <ServiceCard service={service} index={i} visual={visual} />
+                    </div>
+                  ))}
+                </StaggerIn>
               </div>
             ))}
-          </StaggerIn>
+          </div>
         ) : (
           <div className="card p-12 text-center">
             <p className="text-lg text-slate">Our service list is being updated. Message us on WhatsApp and we&apos;ll walk you through it.</p>
