@@ -60,19 +60,19 @@ function InstagramIcon() {
 const teamMembers = [
   {
     name: "Ishmal Khalid",
-    skills: ["Node.js", "Express", "REST APIs", "AI Automations"],
+    skills: ["Node.js", "Express", "REST APIs", "AI Automations", "Python"],
     github: "https://github.com/ishmal-codes",
     linkedin: "https://www.linkedin.com/in/ishmal-khalid-505424413/?isSelfProfile=true",
   },
   {
     name: "Muhammad Musa",
-    skills: ["Node.js", "Express", "REST APIs", "AI Automations"],
+    skills: ["Node.js", "Express", "Python", "AI Automations"],
     github: " https://github.com/musa8868973-web",
     linkedin: "https://www.linkedin.com/in/muhammad-musa-b72007304?utm_source=share_via&utm_content=profile&utm_medium=member_android",
   },
   {
     name: "Rohail Khan Shinwari",
-    skills: ["Python", "Django", "REST APIs", "AI Automations"],
+    skills: ["Python", "Django", "AI Automations"],
     github: "https://github.com/Rohailkhan15",
     linkedin: "https://www.linkedin.com/in/rohail-khan-shinwari-968561316/",
   },
