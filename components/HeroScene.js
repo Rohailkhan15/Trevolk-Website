@@ -140,7 +140,7 @@ export default function HeroScene() {
             {/* Satellites */}
             {satellites.map(({ icon: Icon, x, y, delay }, i) => (
               <Tile key={i} x={x} y={y} size={72} layers={6} variant="sat" delay={delay} drop={0.45 + i * 0.12}>
-                <Icon size={30} strokeWidth={2} color="#2563EB" />
+                <Icon size={30} strokeWidth={2} className="text-cobalt" />
               </Tile>
             ))}
           </div>
