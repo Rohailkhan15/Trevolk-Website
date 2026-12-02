@@ -4,6 +4,7 @@ import { contact } from "@/lib/contact";
 export const metadata = {
   title: "Privacy Policy — Trevolk",
   description: "How Trevolk handles the details you share through this website.",
+  alternates: { canonical: "/privacy" },
 };
 
 // DRAFT for Rohail to review: plain-language summary of what this site actually does. Not legal advice.

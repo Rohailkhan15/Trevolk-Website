@@ -4,6 +4,7 @@ import { contact } from "@/lib/contact";
 export const metadata = {
   title: "Terms of Service — Trevolk",
   description: "The terms for using the Trevolk website.",
+  alternates: { canonical: "/terms" },
 };
 
 // DRAFT for Rohail to review: covers use of the website only. Client projects are agreed separately. Not legal advice.

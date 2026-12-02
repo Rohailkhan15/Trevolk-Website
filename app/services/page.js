@@ -15,6 +15,7 @@ export const metadata = {
   title: "Services — Trevolk",
   description:
     "AI automation, model fine tuning and training, chatbots, websites, MVPs and business systems from Trevolk, with what each one includes.",
+  alternates: { canonical: "/services" },
 };
 
 async function getAllServices() {

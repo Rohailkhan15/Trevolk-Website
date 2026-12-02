@@ -9,6 +9,7 @@ export const metadata = {
   title: "About Us — Trevolk",
   description:
     "Trevolk is a small team that builds AI automations and websites for businesses, creators, and solopreneurs. Meet the founders and see what we stand for.",
+  alternates: { canonical: "/about" },
 };
 
 /* ─── SVG Icons ─── */

@@ -10,6 +10,7 @@ export const metadata = {
   title: "Portfolio — Trevolk",
   description:
     "Projects built by Trevolk: AI automations, AI agents, and websites, with live links and code.",
+  alternates: { canonical: "/portfolio" },
 };
 
 async function getAllProjects() {

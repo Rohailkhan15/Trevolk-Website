@@ -4,6 +4,7 @@ import Logo from "@/components/Logo";
 import SiteFooter from "@/components/SiteFooter";
 import NavCta from "@/components/NavCta";
 import Spotlight from "@/components/Spotlight";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const heading = Plus_Jakarta_Sans({
@@ -17,11 +18,24 @@ const body = Inter({
   subsets: ["latin"],
 });
 
+const siteTitle = "Trevolk - AI Automations for Modern Businesses";
+const siteDescription =
+  "Trevolk builds AI automations that take repetitive work off busy business owners, plus the websites around them. For businesses, creators, and solopreneurs worldwide.";
+
 export const metadata = {
-  title: "Trevolk - AI Automations for Modern Businesses",
-  description:
-    "Trevolk builds AI automations that take repetitive work off busy business owners, plus the websites around them. For businesses, creators, and solopreneurs worldwide.",
+  metadataBase: new URL(SITE_URL),
+  title: siteTitle,
+  description: siteDescription,
   icons: { icon: "/brand/trevolk-icon.svg" },
+  alternates: { canonical: "/" },
+  openGraph: {
+    siteName: "Trevolk",
+    type: "website",
+    url: "/",
+    title: siteTitle,
+    description: siteDescription,
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 const navLinks = [
