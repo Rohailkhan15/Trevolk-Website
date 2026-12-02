@@ -4,7 +4,7 @@
  *
  * Environment variables (set them in Vercel > Project > Settings > Environment Variables):
  *   RESEND_API_KEY      required. Without it the form tells visitors to use WhatsApp instead.
- *   CONTACT_TO_EMAIL    optional, defaults to trevolk.official@gmail.com
+ *   CONTACT_TO_EMAIL    optional, defaults to hello@trevolk.com
  *   CONTACT_FROM_EMAIL  optional, defaults to Resend's test sender. Change it once a domain is verified in Resend.
  */
 
@@ -71,7 +71,7 @@ export async function POST(request) {
       },
       body: JSON.stringify({
         from: process.env.CONTACT_FROM_EMAIL || "Trevolk Website <onboarding@resend.dev>",
-        to: [process.env.CONTACT_TO_EMAIL || "trevolk.official@gmail.com"],
+        to: [process.env.CONTACT_TO_EMAIL || "hello@trevolk.com"],
         reply_to: email,
         subject: `New enquiry from ${name}${company ? ` (${company})` : ""}`,
         text,
