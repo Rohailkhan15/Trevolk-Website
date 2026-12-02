@@ -67,15 +67,14 @@ export default async function OpengraphImage() {
             display: "flex",
             flexDirection: "column",
             justifyContent: "center",
-            paddingLeft: 120,
+            alignItems: "center",
             width: "100%",
             height: "100%",
           }}
         >
-          {/* The logo master has ~70 units of left padding; pull it back so the T lines up with the bar and text. */}
-          <img src={logoSrc} width={LOGO_WIDTH} height={LOGO_HEIGHT} alt="" style={{ marginLeft: -10 }} />
+          <img src={logoSrc} width={LOGO_WIDTH} height={LOGO_HEIGHT} alt="" />
           <div style={{ marginTop: 44, width: 88, height: 8, borderRadius: 4, background: amber }} />
-          <div style={{ marginTop: 32, fontSize: 40, color: slateOnNavy, letterSpacing: -0.5 }}>
+          <div style={{ marginTop: 32, fontSize: 40, color: slateOnNavy, letterSpacing: -0.5, textAlign: "center" }}>
             AI automations for modern businesses
           </div>
         </div>
@@ -83,8 +82,11 @@ export default async function OpengraphImage() {
         <div
           style={{
             position: "absolute",
-            right: 120,
+            left: 0,
+            right: 0,
             bottom: inset + 28,
+            justifyContent: "center",
+            display: "flex",
             fontSize: 22,
             color: "rgba(255, 255, 255, 0.5)",
             letterSpacing: 1,
