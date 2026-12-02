@@ -1,10 +1,22 @@
 import LegalPage from "@/components/LegalPage";
 import { contact } from "@/lib/contact";
 
+const pageTitle = "Terms of Service — Trevolk";
+const pageDescription = "The terms for using the Trevolk website.";
+
 export const metadata = {
-  title: "Terms of Service — Trevolk",
-  description: "The terms for using the Trevolk website.",
+  title: pageTitle,
+  description: pageDescription,
   alternates: { canonical: "/terms" },
+  openGraph: {
+    siteName: "Trevolk",
+    type: "website",
+    url: "/terms",
+    title: pageTitle,
+    description: pageDescription,
+    // A page-level openGraph replaces the root one, so point back at the shared card.
+    images: ["/opengraph-image"],
+  },
 };
 
 // DRAFT for Rohail to review: covers use of the website only. Client projects are agreed separately. Not legal advice.

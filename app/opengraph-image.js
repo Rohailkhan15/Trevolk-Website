@@ -72,8 +72,8 @@ export default async function OpengraphImage() {
             height: "100%",
           }}
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={logoSrc} width={LOGO_WIDTH} height={LOGO_HEIGHT} alt="" />
+          {/* The logo master has ~70 units of left padding; pull it back so the T lines up with the bar and text. */}
+          <img src={logoSrc} width={LOGO_WIDTH} height={LOGO_HEIGHT} alt="" style={{ marginLeft: -10 }} />
           <div style={{ marginTop: 44, width: 88, height: 8, borderRadius: 4, background: amber }} />
           <div style={{ marginTop: 32, fontSize: 40, color: slateOnNavy, letterSpacing: -0.5 }}>
             AI automations for modern businesses
