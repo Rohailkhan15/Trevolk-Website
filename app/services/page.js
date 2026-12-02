@@ -11,10 +11,23 @@ import { groupByFamily } from "@/lib/serviceFamilies";
 // Re-fetch from Sanity at most once a minute so published edits go live without a redeploy.
 export const revalidate = 60;
 
+const pageTitle = "Services — Trevolk";
+const pageDescription =
+  "AI automation, model fine tuning and training, chatbots, websites, MVPs and business systems from Trevolk, with what each one includes.";
+
 export const metadata = {
-  title: "Services — Trevolk",
-  description:
-    "AI automation, model fine tuning and training, chatbots, websites, MVPs and business systems from Trevolk, with what each one includes.",
+  title: pageTitle,
+  description: pageDescription,
+  alternates: { canonical: "/services" },
+  openGraph: {
+    siteName: "Trevolk",
+    type: "website",
+    url: "/services",
+    title: pageTitle,
+    description: pageDescription,
+    // A page-level openGraph replaces the root one, so point back at the shared card.
+    images: ["/opengraph-image"],
+  },
 };
 
 async function getAllServices() {

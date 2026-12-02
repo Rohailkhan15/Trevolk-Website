@@ -1,9 +1,22 @@
 import LegalPage from "@/components/LegalPage";
 import { contact } from "@/lib/contact";
 
+const pageTitle = "Privacy Policy — Trevolk";
+const pageDescription = "How Trevolk handles the details you share through this website.";
+
 export const metadata = {
-  title: "Privacy Policy — Trevolk",
-  description: "How Trevolk handles the details you share through this website.",
+  title: pageTitle,
+  description: pageDescription,
+  alternates: { canonical: "/privacy" },
+  openGraph: {
+    siteName: "Trevolk",
+    type: "website",
+    url: "/privacy",
+    title: pageTitle,
+    description: pageDescription,
+    // A page-level openGraph replaces the root one, so point back at the shared card.
+    images: ["/opengraph-image"],
+  },
 };
 
 // DRAFT for Rohail to review: plain-language summary of what this site actually does. Not legal advice.

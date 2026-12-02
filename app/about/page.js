@@ -5,10 +5,23 @@ import SectionLabel from "@/components/SectionLabel";
 import Reveal from "@/components/Reveal";
 import StaggerIn from "@/components/StaggerIn";
 
+const pageTitle = "About Us — Trevolk";
+const pageDescription =
+  "Trevolk is a small team that builds AI automations and websites for businesses, creators, and solopreneurs. Meet the founders and see what we stand for.";
+
 export const metadata = {
-  title: "About Us — Trevolk",
-  description:
-    "Trevolk is a small team that builds AI automations and websites for businesses, creators, and solopreneurs. Meet the founders and see what we stand for.",
+  title: pageTitle,
+  description: pageDescription,
+  alternates: { canonical: "/about" },
+  openGraph: {
+    siteName: "Trevolk",
+    type: "website",
+    url: "/about",
+    title: pageTitle,
+    description: pageDescription,
+    // A page-level openGraph replaces the root one, so point back at the shared card.
+    images: ["/opengraph-image"],
+  },
 };
 
 /* ─── SVG Icons ─── */

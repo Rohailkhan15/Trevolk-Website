@@ -6,10 +6,23 @@ import ProjectCard from "@/components/ProjectCard";
 // Re-fetch from Sanity at most once a minute so published edits go live without a redeploy.
 export const revalidate = 60;
 
+const pageTitle = "Portfolio — Trevolk";
+const pageDescription =
+  "Projects built by Trevolk: AI automations, AI agents, and websites, with live links and code.";
+
 export const metadata = {
-  title: "Portfolio — Trevolk",
-  description:
-    "Projects built by Trevolk: AI automations, AI agents, and websites, with live links and code.",
+  title: pageTitle,
+  description: pageDescription,
+  alternates: { canonical: "/portfolio" },
+  openGraph: {
+    siteName: "Trevolk",
+    type: "website",
+    url: "/portfolio",
+    title: pageTitle,
+    description: pageDescription,
+    // A page-level openGraph replaces the root one, so point back at the shared card.
+    images: ["/opengraph-image"],
+  },
 };
 
 async function getAllProjects() {
