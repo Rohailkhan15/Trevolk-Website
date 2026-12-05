@@ -18,6 +18,8 @@ import StatCounter from "@/components/StatCounter";
 import SectionLabel from "@/components/SectionLabel";
 import Reveal from "@/components/Reveal";
 import StaggerIn from "@/components/StaggerIn";
+import JsonLd from "@/components/JsonLd";
+import { faqPage } from "@/lib/structuredData";
 import { FAQList } from "@/components/FAQ";
 import ContactSection from "@/components/ContactSection";
 import { experts } from "@/lib/experts";
@@ -435,6 +437,7 @@ export default async function Home() {
       <ExpertsSection />
       <FAQSection />
       <ContactSection />
+      <JsonLd data={faqPage(faqs)} />
     </>
   );
 }

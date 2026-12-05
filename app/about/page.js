@@ -4,8 +4,10 @@ import ContactSection from "@/components/ContactSection";
 import SectionLabel from "@/components/SectionLabel";
 import Reveal from "@/components/Reveal";
 import StaggerIn from "@/components/StaggerIn";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumb } from "@/lib/structuredData";
 
-const pageTitle = "About Us — Trevolk";
+const pageTitle = "About Trevolk — Who We Are and How We Work";
 const pageDescription =
   "Trevolk is a small team that builds AI automations and websites for businesses, creators, and solopreneurs. Meet the founders and see what we stand for.";
 
@@ -342,6 +344,7 @@ export default function AboutPage() {
     {/* ─── Team Section Placeholder (Commented out for future expansion) ─── */}
 
     <ContactSection source="about" className="bg-white" />
+    <JsonLd data={breadcrumb("About", "/about")} />
     </>
   );
 }

@@ -1,4 +1,6 @@
 import Link from "next/link";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumb } from "@/lib/structuredData";
 import { ArrowLeft, FolderOpen } from "lucide-react";
 import { client, projectsQuery } from "@/lib/sanity";
 import ProjectCard from "@/components/ProjectCard";
@@ -6,7 +8,7 @@ import ProjectCard from "@/components/ProjectCard";
 // Re-fetch from Sanity at most once a minute so published edits go live without a redeploy.
 export const revalidate = 60;
 
-const pageTitle = "Portfolio — Trevolk";
+const pageTitle = "Portfolio: AI Automations and Websites We Built — Trevolk";
 const pageDescription =
   "Projects built by Trevolk: AI automations, AI agents, and websites, with live links and code.";
 
@@ -111,6 +113,7 @@ export default async function PortfolioPage() {
           <EmptyState />
         )}
       </div>
+      <JsonLd data={breadcrumb("Portfolio", "/portfolio")} />
     </section>
   );
 }

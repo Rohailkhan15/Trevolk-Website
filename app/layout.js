@@ -5,6 +5,8 @@ import SiteFooter from "@/components/SiteFooter";
 import NavCta from "@/components/NavCta";
 import Spotlight from "@/components/Spotlight";
 import { SITE_URL } from "@/lib/site";
+import JsonLd from "@/components/JsonLd";
+import { organization, website, SITE_DESCRIPTION } from "@/lib/structuredData";
 import "./globals.css";
 
 const heading = Plus_Jakarta_Sans({
@@ -18,9 +20,8 @@ const body = Inter({
   subsets: ["latin"],
 });
 
-const siteTitle = "Trevolk - AI Automations for Modern Businesses";
-const siteDescription =
-  "Trevolk builds AI automations that take repetitive work off busy business owners, plus the websites around them. For businesses, creators, and solopreneurs worldwide.";
+const siteTitle = "Trevolk — AI Automations for Modern Businesses";
+const siteDescription = SITE_DESCRIPTION;
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -36,6 +37,11 @@ export const metadata = {
     description: siteDescription,
   },
   twitter: { card: "summary_large_image" },
+  // Google Search Console's HTML-tag check. Set GOOGLE_SITE_VERIFICATION in Vercel to the code from the tag
+  // (only the content="..." value). Not needed if the domain is verified through DNS.
+  ...(process.env.GOOGLE_SITE_VERIFICATION && {
+    verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
+  }),
 };
 
 const navLinks = [
@@ -86,6 +92,7 @@ export default function RootLayout({ children }) {
         <main className="flex-1">{children}</main>
         <SiteFooter />
         <Spotlight />
+        <JsonLd data={[organization(), website()]} />
       </body>
     </html>
   );

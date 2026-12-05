@@ -22,7 +22,7 @@ export const metadata = {
 // DRAFT for Rohail to review: covers use of the website only. Client projects are agreed separately. Not legal advice.
 export default function TermsPage() {
   return (
-    <LegalPage title="Terms of Service" updated="November 28, 2026">
+    <LegalPage title="Terms of Service" path="/terms" updated="November 28, 2026">
       <p>These terms cover your use of the Trevolk website. By using the site, you agree to them.</p>
       <div>
         <h2>Our work with you</h2>
