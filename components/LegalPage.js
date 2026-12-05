@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumb } from "@/lib/structuredData";
 
 /* Simple layout for the Privacy Policy and Terms of Service pages. */
-export default function LegalPage({ title, updated, children }) {
+export default function LegalPage({ title, path, updated, children }) {
   return (
     <section className="bg-white">
       <div className="mx-auto max-w-3xl px-6 pt-32 pb-24">
@@ -16,6 +18,7 @@ export default function LegalPage({ title, updated, children }) {
           {children}
         </div>
       </div>
+      <JsonLd data={breadcrumb(title, path)} />
     </section>
   );
 }

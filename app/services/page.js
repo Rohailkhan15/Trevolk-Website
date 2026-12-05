@@ -2,7 +2,9 @@ import Link from "next/link";
 import { ArrowLeft, Sparkles } from "lucide-react";
 import { client, servicesQuery } from "@/lib/sanity";
 import ServiceCard from "@/components/ServiceCard";
-import ChatbotFAQ from "@/components/ChatbotFAQ";
+import ChatbotFAQ, { chatbotFaqs } from "@/components/ChatbotFAQ";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumb, faqPage, serviceList } from "@/lib/structuredData";
 import SectionLabel from "@/components/SectionLabel";
 import StaggerIn from "@/components/StaggerIn";
 import FamilyBar from "@/components/FamilyNav";
@@ -11,7 +13,7 @@ import { groupByFamily } from "@/lib/serviceFamilies";
 // Re-fetch from Sanity at most once a minute so published edits go live without a redeploy.
 export const revalidate = 60;
 
-const pageTitle = "Services — Trevolk";
+const pageTitle = "AI Automation and Web Development Services — Trevolk";
 const pageDescription =
   "AI automation, model fine tuning and training, chatbots, websites, MVPs and business systems from Trevolk, with what each one includes.";
 
@@ -141,6 +143,13 @@ export default async function ServicesPage() {
     )}
 
     <ChatbotFAQ className={faqTone === "cream" ? "bg-cream bg-grain" : "bg-white"} />
+    <JsonLd
+      data={[
+        breadcrumb("Services", "/services"),
+        faqPage(chatbotFaqs),
+        ...(services.length > 0 ? [serviceList(services)] : []),
+      ]}
+    />
     </>
   );
 }

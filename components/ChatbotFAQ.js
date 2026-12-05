@@ -2,7 +2,7 @@ import FAQ from "@/components/FAQ";
 
 /* Chatbot FAQ. Lives on the Services page, not Home: the home page stays broad (Brand Book v1.1, section 1). */
 
-const faqs = [
+export const chatbotFaqs = [
   {
     question: "What is a customer support chatbot?",
     answer:
@@ -41,7 +41,7 @@ export default function ChatbotFAQ({ className }) {
       eyebrow="Before You Ask"
       title={<>Questions about our <span className="highlight">chatbots</span></>}
       subtitle="What our support chatbots can do, and where a person still needs to step in."
-      faqs={faqs}
+      faqs={chatbotFaqs}
       className={className}
     />
   );

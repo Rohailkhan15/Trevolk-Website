@@ -9,11 +9,10 @@ const routes = [
   { path: "/terms", changeFrequency: "yearly", priority: 0.3 },
 ];
 
+// No lastModified: stamping every page with "now" on each request teaches Google to ignore the date.
 export default function sitemap() {
-  const lastModified = new Date();
   return routes.map(({ path, changeFrequency, priority }) => ({
     url: `${SITE_URL}${path}`,
-    lastModified,
     changeFrequency,
     priority,
   }));

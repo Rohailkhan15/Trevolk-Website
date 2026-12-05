@@ -22,7 +22,7 @@ export const metadata = {
 // DRAFT for Rohail to review: plain-language summary of what this site actually does. Not legal advice.
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy Policy" updated="November 28, 2026">
+    <LegalPage title="Privacy Policy" path="/privacy" updated="November 28, 2026">
       <p>
         This page explains what happens to the details you share with Trevolk through this website. We keep it short because we collect very little.
       </p>
