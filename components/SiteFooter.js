@@ -38,7 +38,7 @@ export default function SiteFooter() {
               We build AI automations for businesses, creators, and solopreneurs.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-2">
-              {socialLinks.map((social) => (
+              {socialLinks.filter((social) => social.href).map((social) => (
                 <a
                   key={social.name}
                   href={social.href}

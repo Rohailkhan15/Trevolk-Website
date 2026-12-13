@@ -10,7 +10,7 @@ export const revalidate = 60;
 
 const pageTitle = "Portfolio: AI Automations and Websites We Built — Trevolk";
 const pageDescription =
-  "Projects built by Trevolk: AI automations, AI agents, and websites, with live links and code.";
+  "Projects built by Trevolk: AI automations, AI agents, and websites, with links to the live versions.";
 
 export const metadata = {
   title: pageTitle,
