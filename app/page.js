@@ -186,7 +186,7 @@ function PortfolioSection({ projects }) {
         <SectionIntro
           label="What We Have Built"
           title={<>Our <span className="highlight">Portfolio</span></>}
-          sub="Things we've shipped, with links to the live version or the code."
+          sub="Things we've shipped, with links to the live version."
           link={{ href: "/portfolio", label: "See full portfolio" }}
         />
 
